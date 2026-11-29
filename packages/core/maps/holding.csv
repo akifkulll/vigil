@@ -1,0 +1,457 @@
+template_family,role_code,statement,part,row_2026_2,label_tr,canonical_item,files_2026_2
+holding,210015,BALANCE_SHEET,current_assets,4,Nakit ve Nakit Benzerleri,cash_and_equivalents,8
+holding,210015,BALANCE_SHEET,current_assets,6,Finansal Yatırımlar,financial_investments_current,6
+holding,210015,BALANCE_SHEET,current_assets,8,Vadeli Mevduatlar,-,2
+holding,210015,BALANCE_SHEET,current_assets,11,Gerçeğe Uygun Değer Farkı Kar/Zarara Yansıtılan Finansal Varlıklar,-,2
+holding,210015,BALANCE_SHEET,current_assets,13,Gerçeğe Uygun Değer Farkı Kar/Zarara Yansıtılarak Ölçülen Diğer Finansal Varlıklar,-,1
+holding,210015,BALANCE_SHEET,current_assets,16,Gerçeğe Uygun Değer Farkı Diğer Kapsamlı Gelire Yansıtılan Finansal Varlıklar,-,2
+holding,210015,BALANCE_SHEET,current_assets,17,Gerçeğe Uygun Değer Farkı Diğer Kapsamlı Gelire Yansıtılarak Ölçülen Finansal Varlıklar,-,1
+holding,210015,BALANCE_SHEET,current_assets,19,İtfa Edilmiş Maliyetiyle Ölçülen Finansal Varlıklar,-,2
+holding,210015,BALANCE_SHEET,current_assets,22,Ticari Alacaklar,trade_receivables_current,8
+holding,210015,BALANCE_SHEET,current_assets,23,İlişkili Taraflardan Ticari Alacaklar,-,7
+holding,210015,BALANCE_SHEET,current_assets,24,İlişkili Olmayan Taraflardan Ticari Alacaklar,-,8
+holding,210015,BALANCE_SHEET,current_assets,25,Finans Sektörü Faaliyetlerinden Alacaklar,-,4
+holding,210015,BALANCE_SHEET,current_assets,26,Finans Sektörü Faaliyetlerinden İlişkili Taraflardan Alacaklar,-,1
+holding,210015,BALANCE_SHEET,current_assets,27,Finans Sektörü Faaliyetlerinden İlişkili Olmayan Taraflardan Alacaklar,-,3
+holding,210015,BALANCE_SHEET,current_assets,28,Türkiye Cumhuriyet Merkez Bankası Hesabı,-,4
+holding,210015,BALANCE_SHEET,current_assets,29,Diğer Alacaklar,other_receivables_current,8
+holding,210015,BALANCE_SHEET,current_assets,30,İlişkili Taraflardan Diğer Alacaklar,-,4
+holding,210015,BALANCE_SHEET,current_assets,31,İlişkili Olmayan Taraflardan Diğer Alacaklar,-,7
+holding,210015,BALANCE_SHEET,current_assets,32,Müşteri Sözleşmelerinden Doğan Varlıklar,contract_assets_current,4
+holding,210015,BALANCE_SHEET,current_assets,33,Devam Eden İnşaat ve Taahhüt İşlerinden Doğan Sözleşme Varlıkları,-,1
+holding,210015,BALANCE_SHEET,current_assets,34,Mal ve Hizmet Satışlarından Doğan Sözleşme Varlıkları,-,1
+holding,210015,BALANCE_SHEET,current_assets,37,Türev Araçlar,-,6
+holding,210015,BALANCE_SHEET,current_assets,39,Riskten Korunma Amaçlı Türev Araçlar,-,1
+holding,210015,BALANCE_SHEET,current_assets,40,Stoklar,inventories,8
+holding,210015,BALANCE_SHEET,current_assets,42,Canlı Varlıklar,-,1
+holding,210015,BALANCE_SHEET,current_assets,43,Peşin Ödenmiş Giderler,prepaid_expenses_current,8
+holding,210015,BALANCE_SHEET,current_assets,44,İlişkili Taraflara Peşin Ödenmiş Giderler,-,1
+holding,210015,BALANCE_SHEET,current_assets,45,İlişkili Olmayan Taraflara Peşin Ödenmiş Giderler,-,4
+holding,210015,BALANCE_SHEET,current_assets,46,Ertelenmiş Sigortacılık Üretim Giderleri,-,1
+holding,210015,BALANCE_SHEET,current_assets,47,Cari Dönem Vergisiyle İlgili Varlıklar,current_tax_assets,7
+holding,210015,BALANCE_SHEET,current_assets,49,Diğer Dönen Varlıklar,-,8
+holding,210015,BALANCE_SHEET,current_assets,50,İlişkili Taraflardan Diğer Dönen Varlıklar,-,1
+holding,210015,BALANCE_SHEET,current_assets,51,İlişkili Olmayan Taraflardan Diğer Dönen Varlıklar,-,4
+holding,210015,BALANCE_SHEET,current_assets,52,ARA TOPLAM,-,8
+holding,210015,BALANCE_SHEET,current_assets,53,Satış Amaçlı Sınıflandırılan Duran Varlıklar,assets_held_for_sale,6
+holding,210015,BALANCE_SHEET,current_assets,55,TOPLAM DÖNEN VARLIKLAR,total_current_assets,8
+holding,210015,BALANCE_SHEET,noncurrent_assets,57,Finansal Yatırımlar,financial_investments_noncurrent,7
+holding,210015,BALANCE_SHEET,noncurrent_assets,59,Vadeli Mevduatlar,-,1
+holding,210015,BALANCE_SHEET,noncurrent_assets,62,Gerçeğe Uygun Değer Farkı Kar/Zarara Yansıtılan Finansal Varlıklar,-,2
+holding,210015,BALANCE_SHEET,noncurrent_assets,67,Gerçeğe Uygun Değer Farkı Diğer Kapsamlı Gelire Yansıtılan Finansal Varlıklar,-,2
+holding,210015,BALANCE_SHEET,noncurrent_assets,68,Gerçeğe Uygun Değer Farkı Diğer Kapsamlı Gelire Yansıtılarak Ölçülen Finansal Varlıklar,-,1
+holding,210015,BALANCE_SHEET,noncurrent_assets,70,İtfa Edilmiş Maliyetiyle Ölçülen Finansal Varlıklar,-,1
+holding,210015,BALANCE_SHEET,noncurrent_assets,73,Ticari Alacaklar,trade_receivables_noncurrent,7
+holding,210015,BALANCE_SHEET,noncurrent_assets,74,İlişkili Taraflardan Ticari Alacaklar,-,2
+holding,210015,BALANCE_SHEET,noncurrent_assets,75,İlişkili Olmayan Taraflardan Ticari Alacaklar,-,5
+holding,210015,BALANCE_SHEET,noncurrent_assets,76,Finans Sektörü Faaliyetlerinden Alacaklar,-,3
+holding,210015,BALANCE_SHEET,noncurrent_assets,78,Finans Sektörü Faaliyetlerinden İlişkili Olmayan Taraflardan Alacaklar,-,2
+holding,210015,BALANCE_SHEET,noncurrent_assets,79,Diğer Alacaklar,other_receivables_noncurrent,7
+holding,210015,BALANCE_SHEET,noncurrent_assets,80,İlişkili Taraflardan Diğer Alacaklar,-,2
+holding,210015,BALANCE_SHEET,noncurrent_assets,81,İlişkili Olmayan Taraflardan Diğer Alacaklar,-,6
+holding,210015,BALANCE_SHEET,noncurrent_assets,82,Müşteri Sözleşmelerinden Doğan Varlıklar,-,2
+holding,210015,BALANCE_SHEET,noncurrent_assets,84,Mal ve Hizmet Satışlarından Doğan Sözleşme Varlıkları,-,1
+holding,210015,BALANCE_SHEET,noncurrent_assets,87,Türev Araçlar,-,5
+holding,210015,BALANCE_SHEET,noncurrent_assets,89,Riskten Korunma Amaçlı Türev Araçlar,-,1
+holding,210015,BALANCE_SHEET,noncurrent_assets,91,Özkaynak Yöntemiyle Değerlenen Yatırımlar,equity_method_investments,7
+holding,210015,BALANCE_SHEET,noncurrent_assets,93,Yatırım Amaçlı Gayrimenkuller,investment_property,7
+holding,210015,BALANCE_SHEET,noncurrent_assets,95,Maddi Duran Varlıklar,property_plant_equipment,8
+holding,210015,BALANCE_SHEET,noncurrent_assets,97,Yeraltı ve Yerüstü Düzenlemeleri,-,1
+holding,210015,BALANCE_SHEET,noncurrent_assets,98,Binalar,-,1
+holding,210015,BALANCE_SHEET,noncurrent_assets,99,"Tesis, Makine ve Cihazlar",-,2
+holding,210015,BALANCE_SHEET,noncurrent_assets,100,Taşıtlar,-,1
+holding,210015,BALANCE_SHEET,noncurrent_assets,101,Mobilya ve Demirbaşlar,-,1
+holding,210015,BALANCE_SHEET,noncurrent_assets,102,Özel Maliyetler,-,1
+holding,210015,BALANCE_SHEET,noncurrent_assets,103,Taşıyıcı Bitkiler,-,1
+holding,210015,BALANCE_SHEET,noncurrent_assets,104,Özel Tükenmeye Tabi Varlıklar,-,1
+holding,210015,BALANCE_SHEET,noncurrent_assets,105,Yapılmakta Olan Yatırımlar,-,1
+holding,210015,BALANCE_SHEET,noncurrent_assets,107,Diğer Maddi Duran Varlıklar,-,1
+holding,210015,BALANCE_SHEET,noncurrent_assets,108,Kullanım Hakkı Varlıkları,right_of_use_assets,7
+holding,210015,BALANCE_SHEET,noncurrent_assets,109,Maddi Olmayan Duran Varlıklar,intangible_assets,8
+holding,210015,BALANCE_SHEET,noncurrent_assets,110,Şerefiye,goodwill,7
+holding,210015,BALANCE_SHEET,noncurrent_assets,115,Lisanslar,-,1
+holding,210015,BALANCE_SHEET,noncurrent_assets,116,Bilgisayar Yazılımları,-,1
+holding,210015,BALANCE_SHEET,noncurrent_assets,118,Diğer Maddi Olmayan Duran Varlıklar,-,8
+holding,210015,BALANCE_SHEET,noncurrent_assets,119,Peşin Ödenmiş Giderler,-,8
+holding,210015,BALANCE_SHEET,noncurrent_assets,120,İlişkili Taraflara Peşin Ödenmiş Giderler,-,1
+holding,210015,BALANCE_SHEET,noncurrent_assets,121,İlişkili Olmayan Taraflara Peşin Ödenmiş Giderler,-,4
+holding,210015,BALANCE_SHEET,noncurrent_assets,122,Ertelenmiş Vergi Varlığı,deferred_tax_assets,8
+holding,210015,BALANCE_SHEET,noncurrent_assets,125,Diğer Duran Varlıklar,-,7
+holding,210015,BALANCE_SHEET,noncurrent_assets,127,İlişkili Olmayan Taraflara İlişkin Diğer Duran Varlıklar,-,2
+holding,210015,BALANCE_SHEET,noncurrent_assets,128,TOPLAM DURAN VARLIKLAR,total_noncurrent_assets,8
+holding,210015,BALANCE_SHEET,noncurrent_assets,129,TOPLAM VARLIKLAR,total_assets,8
+holding,210015,BALANCE_SHEET,current_liabilities,132,Kısa Vadeli Borçlanmalar,short_term_borrowings,8
+holding,210015,BALANCE_SHEET,current_liabilities,133,İlişkili Taraflardan Kısa Vadeli Borçlanmalar,-,3
+holding,210015,BALANCE_SHEET,current_liabilities,134,Banka Kredileri,-,1
+holding,210015,BALANCE_SHEET,current_liabilities,135,Kiralama İşlemlerinden Borçlar,-,1
+holding,210015,BALANCE_SHEET,current_liabilities,136,İhraç Edilmiş Borçlanma Araçları,-,2
+holding,210015,BALANCE_SHEET,current_liabilities,138,İlişkili Olmayan Taraflardan Kısa Vadeli Borçlanmalar,-,5
+holding,210015,BALANCE_SHEET,current_liabilities,139,Banka Kredileri,-,5
+holding,210015,BALANCE_SHEET,current_liabilities,140,Kiralama İşlemlerinden Borçlar,-,4
+holding,210015,BALANCE_SHEET,current_liabilities,141,İhraç Edilmiş Borçlanma Araçları,-,3
+holding,210015,BALANCE_SHEET,current_liabilities,142,Diğer Kısa Vadeli Borçlanmalar,-,1
+holding,210015,BALANCE_SHEET,current_liabilities,143,Uzun Vadeli Borçlanmaların Kısa Vadeli Kısımları,current_portion_long_term_borrowings,8
+holding,210015,BALANCE_SHEET,current_liabilities,144,İlişkili Taraflardan Uzun Vadeli Borçlanmaların Kısa Vadeli Kısımları,-,3
+holding,210015,BALANCE_SHEET,current_liabilities,145,Banka Kredileri,-,1
+holding,210015,BALANCE_SHEET,current_liabilities,146,Kiralama İşlemlerinden Borçlar,-,1
+holding,210015,BALANCE_SHEET,current_liabilities,149,İlişkili Olmayan Taraflardan Uzun Vadeli Borçlanmaların Kısa Vadeli Kısımları,-,5
+holding,210015,BALANCE_SHEET,current_liabilities,150,Banka Kredileri,-,5
+holding,210015,BALANCE_SHEET,current_liabilities,151,Kiralama İşlemlerinden Borçlar,-,2
+holding,210015,BALANCE_SHEET,current_liabilities,152,İhraç Edilmiş Borçlanma Araçları,-,2
+holding,210015,BALANCE_SHEET,current_liabilities,154,Diğer Finansal Yükümlülükler,-,3
+holding,210015,BALANCE_SHEET,current_liabilities,158,Ticari Borçlar,trade_payables_current,8
+holding,210015,BALANCE_SHEET,current_liabilities,159,İlişkili Taraflara Ticari Borçlar,-,7
+holding,210015,BALANCE_SHEET,current_liabilities,160,İlişkili Olmayan Taraflara Ticari Borçlar,-,8
+holding,210015,BALANCE_SHEET,current_liabilities,161,Finans Sektörü Faaliyetlerinden Borçlar,-,3
+holding,210015,BALANCE_SHEET,current_liabilities,162,Finans Sektörü Faaliyetlerinden İlişkili Taraflara Borçlar,-,1
+holding,210015,BALANCE_SHEET,current_liabilities,163,Finans Sektörü Faaliyetlerinden İlişkili Olmayan Taraflara Borçlar,-,2
+holding,210015,BALANCE_SHEET,current_liabilities,164,Çalışanlara Sağlanan Faydalar Kapsamında Borçlar,employee_benefit_payables,7
+holding,210015,BALANCE_SHEET,current_liabilities,165,Diğer Borçlar,other_payables_current,8
+holding,210015,BALANCE_SHEET,current_liabilities,166,İlişkili Taraflara Diğer Borçlar,-,4
+holding,210015,BALANCE_SHEET,current_liabilities,167,İlişkili Olmayan Taraflara Diğer Borçlar,-,7
+holding,210015,BALANCE_SHEET,current_liabilities,168,Müşteri Sözleşmelerinden Doğan Yükümlülükler,contract_liabilities_current,4
+holding,210015,BALANCE_SHEET,current_liabilities,169,Devam Eden İnşaat ve Taahhüt İşlerinden Doğan Sözleşme Yükümlülükleri,-,1
+holding,210015,BALANCE_SHEET,current_liabilities,170,Mal ve Hizmet Satışlarından Doğan Sözleşme Yükümlülükleri,-,1
+holding,210015,BALANCE_SHEET,current_liabilities,173,Türev Araçlar,-,7
+holding,210015,BALANCE_SHEET,current_liabilities,175,Riskten Korunma Amaçlı Türev Araçlar,-,1
+holding,210015,BALANCE_SHEET,current_liabilities,176,Devlet Teşvik ve Yardımları,-,1
+holding,210015,BALANCE_SHEET,current_liabilities,177,Ertelenmiş Gelirler (Müşteri Sözleşmelerinden Doğan Yükümlülüklerin Dışında Kalanlar),-,6
+holding,210015,BALANCE_SHEET,current_liabilities,178,İlişkili Taraflardan Ertelenmiş Gelirler (Müşteri Sözleşmelerinden Doğan Yükümlülüklerin Dışında Kalanlar),-,2
+holding,210015,BALANCE_SHEET,current_liabilities,179,İlişkili Olmayan Taraflardan Ertelenmiş Gelirler (Müşteri Sözleşmelerinden Doğan Yükümlülüklerin Dışında Kalanlar),-,4
+holding,210015,BALANCE_SHEET,current_liabilities,180,Dönem Karı Vergi Yükümlülüğü,current_tax_liabilities,8
+holding,210015,BALANCE_SHEET,current_liabilities,181,Kısa Vadeli Karşılıklar,provisions_current,8
+holding,210015,BALANCE_SHEET,current_liabilities,182,Çalışanlara Sağlanan Faydalara İlişkin Kısa Vadeli Karşılıklar,-,6
+holding,210015,BALANCE_SHEET,current_liabilities,183,Sigortacılık Teknik Karşılıkları,-,1
+holding,210015,BALANCE_SHEET,current_liabilities,184,Diğer Kısa Vadeli Karşılıklar,-,6
+holding,210015,BALANCE_SHEET,current_liabilities,185,Diğer Kısa Vadeli Yükümlülükler,-,8
+holding,210015,BALANCE_SHEET,current_liabilities,187,İlişkili Olmayan Taraflara Diğer Kısa Vadeli Yükümlülükler,-,3
+holding,210015,BALANCE_SHEET,current_liabilities,188,ARA TOPLAM,-,8
+holding,210015,BALANCE_SHEET,current_liabilities,189,Satış Amaçlı Sınıflandırılan Varlık Gruplarına İlişkin Yükümlülükler,-,5
+holding,210015,BALANCE_SHEET,current_liabilities,191,TOPLAM KISA VADELİ YÜKÜMLÜLÜKLER,total_current_liabilities,8
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,193,Uzun Vadeli Borçlanmalar,long_term_borrowings,8
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,194,İlişkili Taraflardan Uzun Vadeli Borçlanmalar,-,3
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,195,Banka Kredileri,-,1
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,196,Kiralama İşlemlerinden Borçlar,-,2
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,197,İhraç Edilmiş Borçlanma Araçları,-,1
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,199,İlişkili Olmayan Taraflardan Uzun Vadeli Borçlanmalar,-,5
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,200,Banka Kredileri,-,5
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,201,Kiralama İşlemlerinden Borçlar,-,5
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,202,İhraç Edilmiş Borçlanma Araçları,-,2
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,204,Diğer Finansal Yükümlülükler,-,1
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,208,Ticari Borçlar,trade_payables_noncurrent,5
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,209,İlişkili Taraflara Ticari Borçlar,-,1
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,210,İlişkili Olmayan Taraflara Ticari Borçlar,-,4
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,211,Finans Sektörü Faaliyetlerinden Borçlar,-,2
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,213,Finans Sektörü Faaliyetlerinden İlişkili Olmayan Taraflara Borçlar,-,1
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,214,Çalışanlara Sağlanan Faydalar Kapsamında Borçlar,-,1
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,215,Diğer Borçlar,-,6
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,217,İlişkili Olmayan Taraflara Diğer Borçlar,-,4
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,218,Müşteri Sözleşmelerinden Doğan Yükümlülükler,-,2
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,220,Mal ve Hizmet Satışlarından Doğan Sözleşme Yükümlülükleri,-,1
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,223,Türev Araçlar,-,3
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,225,Riskten Korunma Amaçlı Türev Araçlar,-,1
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,226,Devlet Teşvik ve Yardımları,-,1
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,227,Ertelenmiş Gelirler (Müşteri Sözleşmelerinden Doğan Yükümlülüklerin Dışında Kalanlar),-,5
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,228,İlişkili Taraflardan Ertelenmiş Gelirler (Müşteri Sözleşmelerinden Doğan Yükümlülüklerin Dışında Kalanlar),-,2
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,229,İlişkili Olmayan Taraflardan Ertelenmiş Gelirler (Müşteri Sözleşmelerinden Doğan Yükümlülüklerin Dışında Kalanlar),-,3
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,230,Uzun Vadeli Karşılıklar,provisions_noncurrent,8
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,231,Çalışanlara Sağlanan Faydalara İlişkin Uzun Vadeli Karşılıklar,-,7
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,234,Sigortacılık Teknik Karşılıkları,-,1
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,235,Diğer Uzun Vadeli Karşılıklar,-,4
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,237,Ertelenmiş Vergi Yükümlülüğü,deferred_tax_liabilities,8
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,238,Diğer Uzun Vadeli Yükümlülükler,-,4
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,240,İlişkili Olmayan Taraflara Diğer Uzun Vadeli Yükümlülükler,-,1
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,241,TOPLAM UZUN VADELİ YÜKÜMLÜLÜKLER,total_noncurrent_liabilities,8
+holding,210015,BALANCE_SHEET,noncurrent_liabilities,242,TOPLAM YÜKÜMLÜLÜKLER,total_liabilities,8
+holding,210015,BALANCE_SHEET,equity,244,Ana Ortaklığa Ait Özkaynaklar,equity_parent,8
+holding,210015,BALANCE_SHEET,equity,245,Ödenmiş Sermaye,paid_in_capital,8
+holding,210015,BALANCE_SHEET,equity,246,Sermaye Düzeltme Farkları,capital_adjustment,8
+holding,210015,BALANCE_SHEET,equity,248,Pay Sahiplerinin İlave Sermaye Katkıları,-,1
+holding,210015,BALANCE_SHEET,equity,250,Geri Alınmış Paylar (-),-,6
+holding,210015,BALANCE_SHEET,equity,252,Paylara İlişkin Primler (İskontolar),share_premium,8
+holding,210015,BALANCE_SHEET,equity,253,Ortak Kontrole Tabi Teşebbüs veya İşletmeleri İçeren Birleşmelerin Etkisi,-,2
+holding,210015,BALANCE_SHEET,equity,254,Kontrol Gücü Olmayan Paylara İlişkin Satış Opsiyon Değerleme Fonu,-,1
+holding,210015,BALANCE_SHEET,equity,256,Kar veya Zararda Yeniden Sınıflandırılmayacak Birikmiş Diğer Kapsamlı Gelirler (Giderler),-,8
+holding,210015,BALANCE_SHEET,equity,257,Özkaynağa Dayalı Finansal Araçlara Yatırımlardan Kaynaklanan Kazançlar (Kayıplar),-,1
+holding,210015,BALANCE_SHEET,equity,258,Yeniden Değerleme ve Ölçüm Kazançları (Kayıpları),-,7
+holding,210015,BALANCE_SHEET,equity,259,Maddi Duran Varlık Yeniden Değerleme Artışları (Azalışları),-,3
+holding,210015,BALANCE_SHEET,equity,262,Tanımlanmış Fayda Planları Yeniden Ölçüm Kazançları (Kayıpları),-,6
+holding,210015,BALANCE_SHEET,equity,263,Diğer Yeniden Değerleme ve Ölçüm Kazançları (Kayıpları),-,1
+holding,210015,BALANCE_SHEET,equity,269,Kar veya Zararda Yeniden Sınıflandırılacak Birikmiş Diğer Kapsamlı Gelirler (Giderler),-,8
+holding,210015,BALANCE_SHEET,equity,270,Yabancı Para Çevrim Farkları,-,7
+holding,210015,BALANCE_SHEET,equity,271,Riskten Korunma Kazançları (Kayıpları),-,5
+holding,210015,BALANCE_SHEET,equity,272,Nakit Akış Riskinden Korunma Kazançları (Kayıpları),-,3
+holding,210015,BALANCE_SHEET,equity,273,Yurtdışındaki İşletmeye İlişkin Yatırım Riskinden Korunma Kazançları (Kayıpları),-,2
+holding,210015,BALANCE_SHEET,equity,275,Yeniden Değerleme ve Sınıflandırma Kazançları (Kayıpları),-,3
+holding,210015,BALANCE_SHEET,equity,276,Satılmaya Hazır Finansal Varlıkların Yeniden Değerleme ve/veya Sınıflandırma Kazançları (Kayıpları),-,1
+holding,210015,BALANCE_SHEET,equity,277,Gerçeğe Uygun Değer Farkı Diğer Kapsamlı Gelire Yansıtılan Finansal Varlıklardan Kazançlar (Kayıplar),-,1
+holding,210015,BALANCE_SHEET,equity,278,Diğer Yeniden Değerleme ve Sınıflandırma Kazançları (Kayıpları),-,1
+holding,210015,BALANCE_SHEET,equity,279,Opsiyonların Zaman Değerindeki Değişiklikler,-,1
+holding,210015,BALANCE_SHEET,equity,284,Kardan Ayrılan Kısıtlanmış Yedekler,restricted_reserves,8
+holding,210015,BALANCE_SHEET,equity,286,Yasal Yedekler,-,1
+holding,210015,BALANCE_SHEET,equity,293,Geçmiş Yıllar Karları veya Zararları,retained_earnings,8
+holding,210015,BALANCE_SHEET,equity,294,Net Dönem Karı veya Zararı,period_net_profit_equity,8
+holding,210015,BALANCE_SHEET,equity,295,Kontrol Gücü Olmayan Paylar,non_controlling_interests,7
+holding,210015,BALANCE_SHEET,equity,296,TOPLAM ÖZKAYNAKLAR,total_equity,8
+holding,210015,BALANCE_SHEET,equity,297,TOPLAM KAYNAKLAR,total_liabilities_and_equity,8
+holding,310004,INCOME_STATEMENT,profit_or_loss,3,Hasılat,revenue,7
+holding,310004,INCOME_STATEMENT,profit_or_loss,4,Finans Sektörü Faaliyetleri Hasılatı,finance_sector_revenue,3
+holding,310004,INCOME_STATEMENT,profit_or_loss,5,"Ücret, Prim, Komisyon ve Diğer Hizmet Gelirleri",-,1
+holding,310004,INCOME_STATEMENT,profit_or_loss,15,TOPLAM HASILAT,total_revenue,2
+holding,310004,INCOME_STATEMENT,profit_or_loss,16,Satışların Maliyeti,cost_of_sales,7
+holding,310004,INCOME_STATEMENT,profit_or_loss,17,Finans Sektörü Faaliyetleri Maliyeti,finance_sector_cost,3
+holding,310004,INCOME_STATEMENT,profit_or_loss,18,"Ücret, Prim, Komisyon ve Diğer Hizmet Giderleri",-,1
+holding,310004,INCOME_STATEMENT,profit_or_loss,29,TOPLAM MALİYETLER,total_cost,1
+holding,310004,INCOME_STATEMENT,profit_or_loss,30,TİCARİ FAALİYETLERDEN BRÜT KAR (ZARAR),gross_profit_commercial,7
+holding,310004,INCOME_STATEMENT,profit_or_loss,31,FİNANS SEKTÖRÜ FAALİYETLERİNDEN BRÜT KAR (ZARAR),gross_profit_finance_sector,3
+holding,310004,INCOME_STATEMENT,profit_or_loss,33,BRÜT KAR (ZARAR),gross_profit,7
+holding,310004,INCOME_STATEMENT,profit_or_loss,34,Genel Yönetim Giderleri,general_admin_expenses,7
+holding,310004,INCOME_STATEMENT,profit_or_loss,35,Pazarlama Giderleri,marketing_expenses,7
+holding,310004,INCOME_STATEMENT,profit_or_loss,36,Araştırma ve Geliştirme Giderleri,rnd_expenses,7
+holding,310004,INCOME_STATEMENT,profit_or_loss,37,Esas Faaliyetlerden Diğer Gelirler,other_operating_income,7
+holding,310004,INCOME_STATEMENT,profit_or_loss,38,Esas Faaliyetlerden Diğer Giderler,other_operating_expenses,7
+holding,310004,INCOME_STATEMENT,profit_or_loss,39,Özkaynak Yöntemiyle Değerlenen Yatırımların Karlarından (Zararlarından) Paylar,equity_method_profit_share,7
+holding,310004,INCOME_STATEMENT,profit_or_loss,41,ESAS FAALİYET KARI (ZARARI),operating_profit,7
+holding,310004,INCOME_STATEMENT,profit_or_loss,44,Yatırım Faaliyetlerinden Gelirler,investment_income,7
+holding,310004,INCOME_STATEMENT,profit_or_loss,45,Yatırım Faaliyetlerinden Giderler,investment_expenses,6
+holding,310004,INCOME_STATEMENT,profit_or_loss,46,TFRS 9 Uyarınca Belirlenen Değer Düşüklüğü Kazançları (Zararları) ve Değer Düşüklüğü Zararlarının İptalleri,-,1
+holding,310004,INCOME_STATEMENT,profit_or_loss,51,FİNANSMAN GELİRİ (GİDERİ) ÖNCESİ FAALİYET KARI (ZARARI),operating_profit_before_finance,7
+holding,310004,INCOME_STATEMENT,profit_or_loss,52,Finansman Gelirleri,finance_income,6
+holding,310004,INCOME_STATEMENT,profit_or_loss,53,Finansman Giderleri,finance_expenses,7
+holding,310004,INCOME_STATEMENT,profit_or_loss,54,Net Parasal Pozisyon Kazançları (Kayıpları),net_monetary_position_gain,7
+holding,310004,INCOME_STATEMENT,profit_or_loss,55,SÜRDÜRÜLEN FAALİYETLER VERGİ ÖNCESİ KARI (ZARARI),profit_before_tax,7
+holding,310004,INCOME_STATEMENT,profit_or_loss,56,Sürdürülen Faaliyetler Vergi (Gideri) Geliri,tax_expense,7
+holding,310004,INCOME_STATEMENT,profit_or_loss,57,Dönem Vergi (Gideri) Geliri,current_tax_expense,7
+holding,310004,INCOME_STATEMENT,profit_or_loss,58,Ertelenmiş Vergi (Gideri) Geliri,deferred_tax_expense,7
+holding,310004,INCOME_STATEMENT,profit_or_loss,59,SÜRDÜRÜLEN FAALİYETLER DÖNEM KARI (ZARARI),profit_continuing,7
+holding,310004,INCOME_STATEMENT,profit_or_loss,60,DURDURULAN FAALİYETLER DÖNEM KARI (ZARARI),profit_discontinued,4
+holding,310004,INCOME_STATEMENT,profit_or_loss,61,DÖNEM KARI (ZARARI),net_profit,7
+holding,310004,INCOME_STATEMENT,profit_or_loss,63,Kontrol Gücü Olmayan Paylar,net_profit_nci,7
+holding,310004,INCOME_STATEMENT,profit_or_loss,64,Ana Ortaklık Payları,net_profit_parent,7
+holding,310030,INCOME_STATEMENT,profit_or_loss,3,Hasılat,revenue,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,4,Finans Sektörü Faaliyetleri Hasılatı,finance_sector_revenue,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,14,Finans Sektörü Faaliyetlerinden Diğer Gelirler,-,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,15,TOPLAM HASILAT,total_revenue,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,16,Satışların Maliyeti,cost_of_sales,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,17,Finans Sektörü Faaliyetleri Maliyeti,finance_sector_cost,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,28,Finans Sektörü Faaliyetlerinden Diğer Giderler,-,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,29,TOPLAM MALİYETLER,total_cost,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,30,TİCARİ FAALİYETLERDEN BRÜT KAR (ZARAR),gross_profit_commercial,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,31,FİNANS SEKTÖRÜ FAALİYETLERİNDEN BRÜT KAR (ZARAR),gross_profit_finance_sector,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,33,BRÜT KAR (ZARAR),gross_profit,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,34,Genel Yönetim Giderleri,general_admin_expenses,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,35,Pazarlama Giderleri,marketing_expenses,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,37,Esas Faaliyetlerden Diğer Gelirler,other_operating_income,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,38,Esas Faaliyetlerden Diğer Giderler,other_operating_expenses,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,40,ESAS FAALİYET KARI (ZARARI),operating_profit,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,43,Yatırım Faaliyetlerinden Gelirler,investment_income,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,44,Yatırım Faaliyetlerinden Giderler,investment_expenses,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,45,TFRS 9 Uyarınca Belirlenen Değer Düşüklüğü Kazançları (Zararları) ve Değer Düşüklüğü Zararlarının İptalleri,-,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,46,Özkaynak Yöntemiyle Değerlenen Yatırımların Karlarından (Zararlarından) Paylar,equity_method_profit_share,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,51,FİNANSMAN GELİRİ (GİDERİ) ÖNCESİ FAALİYET KARI (ZARARI),operating_profit_before_finance,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,52,Finansman Gelirleri,finance_income,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,53,Finansman Giderleri,finance_expenses,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,54,Net Parasal Pozisyon Kazançları (Kayıpları),net_monetary_position_gain,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,55,SÜRDÜRÜLEN FAALİYETLER VERGİ ÖNCESİ KARI (ZARARI),profit_before_tax,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,56,Sürdürülen Faaliyetler Vergi (Gideri) Geliri,tax_expense,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,57,Dönem Vergi (Gideri) Geliri,current_tax_expense,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,58,Ertelenmiş Vergi (Gideri) Geliri,deferred_tax_expense,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,59,SÜRDÜRÜLEN FAALİYETLER DÖNEM KARI (ZARARI),profit_continuing,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,60,DURDURULAN FAALİYETLER DÖNEM KARI (ZARARI),profit_discontinued,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,61,DÖNEM KARI (ZARARI),net_profit,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,63,Kontrol Gücü Olmayan Paylar,net_profit_nci,1
+holding,310030,INCOME_STATEMENT,profit_or_loss,64,Ana Ortaklık Payları,net_profit_parent,1
+holding,410000,COMPREHENSIVE_INCOME,oci,2,DÖNEM KARI (ZARARI),net_profit,1
+holding,410000,COMPREHENSIVE_INCOME,oci,4,Kar veya Zararda Yeniden Sınıflandırılmayacaklar,-,1
+holding,410000,COMPREHENSIVE_INCOME,oci,9,"Tanımlanmış Fayda Planları Yeniden Ölçüm Kazançları (Kayıpları), Vergi Sonrası",-,1
+holding,410000,COMPREHENSIVE_INCOME,oci,12,"Özkaynak Yöntemiyle Değerlenen Yatırımların Diğer Kapsamlı Gelirinden Kar veya Zararda Sınıflandırılmayacak Paylar, Vergi Sonrası",-,1
+holding,410000,COMPREHENSIVE_INCOME,oci,16,"Özkaynak Yöntemiyle Değerlenen Yatırımların Diğer Kapsamlı Gelirinden Diğer Paylar, Vergi Sonrası",-,1
+holding,410000,COMPREHENSIVE_INCOME,oci,19,Kar veya Zarar Olarak Yeniden Sınıflandırılacaklar,-,1
+holding,410000,COMPREHENSIVE_INCOME,oci,20,"Yurtdışındaki İşletmelerden Kaynaklanan Yabancı Para Çevrim Farklarına İlişkin Diğer Kapsamlı Gelir, Vergi Sonrası",-,1
+holding,410000,COMPREHENSIVE_INCOME,oci,21,"Yurtdışındaki İşletmelerden Kaynaklanan Yabancı Para Çevirim Farklarından Kazançlar (Kayıplar), Vergi Sonrası",-,1
+holding,410000,COMPREHENSIVE_INCOME,oci,23,"Satılmaya Hazır Finansal Varlıklara İlişkin Diğer Kapsamlı Gelir, Vergi Sonrası",-,1
+holding,410000,COMPREHENSIVE_INCOME,oci,26,"Gerçeğe Uygun Değer Farkı Diğer Kapsamlı Gelire Yansıtılan Finansal Varlıklara İlişkin Diğer Kapsamlı Gelir (Gider), Vergi Sonrası",-,1
+holding,410000,COMPREHENSIVE_INCOME,oci,27,"Gerçeğe Uygun Değer Farkı Diğer Kapsamlı Gelire Yansıtılan Finansal Varlıklardan Kazançlar (Kayıplar), Vergi Sonrası",-,1
+holding,410000,COMPREHENSIVE_INCOME,oci,30,"Nakit Akış Riskinden Korunmaya İlişkin Diğer Kapsamlı Gelir, Vergi Sonrası",-,1
+holding,410000,COMPREHENSIVE_INCOME,oci,31,"Nakit Akış Riskinden Korunma Kazançları (Kayıpları), Vergi Sonrası",-,1
+holding,410000,COMPREHENSIVE_INCOME,oci,34,"Yurtdışındaki İşletmeye İlişkin Net Yatırım Riskinden Korunma ile İlgili Diğer Kapsamlı Gelir (Gider), Vergi Sonrası",-,1
+holding,410000,COMPREHENSIVE_INCOME,oci,35,"Yurtdışındaki İşletmeye İlişkin Net Yatırım Riskinden Korunma Kazançları (Kayıpları), Vergi Sonrası",-,1
+holding,410000,COMPREHENSIVE_INCOME,oci,37,"Opsiyonların Zaman Değerindeki Değişikliklere İlişkin Diğer Kapsamlı Gelir (Gider), Vergi Sonrası",-,1
+holding,410000,COMPREHENSIVE_INCOME,oci,40,"Forward Sözleşmesinin Forward Bileşeninin Değerindeki Değişikliklere İlişkin Diğer Kapsamlı Gelir (Gider), Vergi Sonrası",-,1
+holding,410000,COMPREHENSIVE_INCOME,oci,43,"Yabancı Para Alım Satım Marjlarındaki Değişikliklere İlişkin Diğer Kapsamlı Gelir (Gider), Vergi Sonrası",-,1
+holding,410000,COMPREHENSIVE_INCOME,oci,46,"Özkaynak Yöntemine Göre Muhasebeleştirilen İştirak ve İş Ortaklıklarının Kar veya Zararda Yeniden Sınıflandırılacak Diğer Kapsamlı Gelirinden Paylar, Vergi Sonrası",-,1
+holding,410000,COMPREHENSIVE_INCOME,oci,51,"Diğer Kazançlar (Kayıplar), Vergi Sonrası",-,1
+holding,410000,COMPREHENSIVE_INCOME,oci,53,DİĞER KAPSAMLI GELİR (GİDER),other_comprehensive_income,1
+holding,410000,COMPREHENSIVE_INCOME,oci,54,TOPLAM KAPSAMLI GELİR (GİDER),total_comprehensive_income,1
+holding,410000,COMPREHENSIVE_INCOME,oci,56,Kontrol Gücü Olmayan Paylar,total_comprehensive_income_nci,1
+holding,410000,COMPREHENSIVE_INCOME,oci,57,Ana Ortaklık Payları,total_comprehensive_income_parent,1
+holding,420000,COMPREHENSIVE_INCOME,oci,2,DÖNEM KARI (ZARARI),net_profit,7
+holding,420000,COMPREHENSIVE_INCOME,oci,4,Kar veya Zararda Yeniden Sınıflandırılmayacaklar,-,7
+holding,420000,COMPREHENSIVE_INCOME,oci,5,Özkaynağa Dayalı Finansal Araçlara Yatırımlardan Kaynaklanan Kazançlar (Kayıplar),-,1
+holding,420000,COMPREHENSIVE_INCOME,oci,6,Maddi Duran Varlıklar Yeniden Değerleme Artışları (Azalışları),-,1
+holding,420000,COMPREHENSIVE_INCOME,oci,9,Tanımlanmış Fayda Planları Yeniden Ölçüm Kazançları (Kayıpları),-,6
+holding,420000,COMPREHENSIVE_INCOME,oci,12,Özkaynak Yöntemiyle Değerlenen Yatırımların Diğer Kapsamlı Gelirinden Kar veya Zararda Sınıflandırılmayacak Paylar,-,5
+holding,420000,COMPREHENSIVE_INCOME,oci,13,Özkaynak Yöntemiyle Değerlenen Yatırımların Tanımlanmış Fayda Planları Yeniden Ölçüm Kazançları (Kayıpları),-,2
+holding,420000,COMPREHENSIVE_INCOME,oci,18,Diğer Kar veya Zarar Olarak Yeniden Sınıflandırılmayacak Diğer Kapsamlı Gelir Unsurları,-,1
+holding,420000,COMPREHENSIVE_INCOME,oci,19,Kar veya Zararda Yeniden Sınıflandırılmayacak Diğer Kapsamlı Gelire İlişkin Vergiler,-,6
+holding,420000,COMPREHENSIVE_INCOME,oci,21,Ertelenmiş Vergi (Gideri) Geliri,-,2
+holding,420000,COMPREHENSIVE_INCOME,oci,26,"Tanımlanmış Fayda Planları Yeniden Ölçüm Kazançları (Kayıpları), Vergi Etkisi",-,3
+holding,420000,COMPREHENSIVE_INCOME,oci,29,"Özkaynak Yöntemine Göre Muhasebeleştirilen İştirak ve İş Ortaklıklarının Kar veya Zararda Yeniden Sınıflandırılmayacak Diğer Kapsamlı Gelirlerinden Paylar, Vergi Etkisi",-,1
+holding,420000,COMPREHENSIVE_INCOME,oci,32,Kar veya Zarar Olarak Yeniden Sınıflandırılacaklar,-,7
+holding,420000,COMPREHENSIVE_INCOME,oci,33,Yurtdışındaki İşletmelerin Çevrimine İlişkin Yabancı Para Çevrim Farkları,-,7
+holding,420000,COMPREHENSIVE_INCOME,oci,34,Yurtdışındaki İşletmelerin Çevrimine İlişkin Yabancı Para Çevrim Farklarından Kazançlar (Kayıplar),-,4
+holding,420000,COMPREHENSIVE_INCOME,oci,36,Satılmaya Hazır Finansal Varlıkların Yeniden Değerleme ve/veya Sınıflandırma Kazançları (Kayıpları),-,2
+holding,420000,COMPREHENSIVE_INCOME,oci,39,Gerçeğe Uygun Değer Farkı Diğer Kapsamlı Gelire Yansıtılan Finansal Varlıklara İlişkin Diğer Kapsamlı Gelir (Gider),-,2
+holding,420000,COMPREHENSIVE_INCOME,oci,40,Gerçeğe Uygun Değer Farkı Diğer Kapsamlı Gelire Yansıtılan Finansal Varlıklardan Kazançlar (Kayıplar),-,1
+holding,420000,COMPREHENSIVE_INCOME,oci,43,Nakit Akış Riskinden Korunmaya İlişkin Diğer Kapsamlı Gelir (Gider),-,5
+holding,420000,COMPREHENSIVE_INCOME,oci,44,Nakit Akış Riskinden Korunma Kazançları (Kayıpları),-,1
+holding,420000,COMPREHENSIVE_INCOME,oci,45,Nakit Akış Riskinden Korunma İşlemindeki Yeniden Sınıflandırma Düzeltmeleri,-,1
+holding,420000,COMPREHENSIVE_INCOME,oci,47,Yurtdışındaki İşletmeye İlişkin Net Yatırım Riskinden Korunma ile İlgili Diğer Kapsamlı Gelir (Gider),-,4
+holding,420000,COMPREHENSIVE_INCOME,oci,48,Yurtdışındaki İşletmeye İlişkin Net Yatırım Riskinden Korunma Kazançları (Kayıpları),-,1
+holding,420000,COMPREHENSIVE_INCOME,oci,50,Opsiyonların Zaman Değerindeki Değişikliklere İlişkin Diğer Kapsamlı Gelir (Gider),-,1
+holding,420000,COMPREHENSIVE_INCOME,oci,51,Opsiyonların Zaman Değerindeki Değişimden Kazançlar (Kayıplar),-,1
+holding,420000,COMPREHENSIVE_INCOME,oci,52,Opsiyonların Zaman Değerindeki Değişikliklerin Yeniden Sınıflandırma Düzeltmeleri,-,1
+holding,420000,COMPREHENSIVE_INCOME,oci,53,Forward Sözleşmesinin Forward Bileşeninin Değerindeki Değişikliklere İlişkin Diğer Kapsamlı Gelir (Gider),-,1
+holding,420000,COMPREHENSIVE_INCOME,oci,56,Yabancı Para Alım Satım Marjlarındaki Değişikliklere İlişkin Diğer Kapsamlı Gelir (Gider),-,1
+holding,420000,COMPREHENSIVE_INCOME,oci,59,Özkaynak Yöntemiyle Değerlenen Yatırımların Diğer Kapsamlı Gelirinden Kar veya Zararda Sınıflandırılacak Paylar,-,4
+holding,420000,COMPREHENSIVE_INCOME,oci,63,Özkaynak Yöntemiyle Değerlenen Yatırımların Yabancı Para Çevrim Farkları Kazançları (Kayıpları),-,2
+holding,420000,COMPREHENSIVE_INCOME,oci,66,Kar veya Zararda Yeniden Sınıflandırılacak Diğer Kapsamlı Gelire İlişkin Vergiler,-,6
+holding,420000,COMPREHENSIVE_INCOME,oci,68,Ertelenmiş Vergi (Gideri) Geliri,-,2
+holding,420000,COMPREHENSIVE_INCOME,oci,69,"Yurtdışındaki İşletmelerin Çevrimine İlişkin Yabancı Para Çevrim Farkları, Vergi Etkisi",-,1
+holding,420000,COMPREHENSIVE_INCOME,oci,70,"Satılmaya Hazır Finansal Varlıkların Yeniden Değerleme ve/veya Sınıflandırma Kazançları (Kayıpları), Vergi Etkisi",-,1
+holding,420000,COMPREHENSIVE_INCOME,oci,71,"Gerçeğe Uygun Değer Farkı Diğer Kapsamlı Gelire Yansıtılan Finansal Varlıklara İlişkin Diğer Kapsamlı Gelir, Vergi Etkisi",-,2
+holding,420000,COMPREHENSIVE_INCOME,oci,72,"Nakit Akış Riskinden Korunmaya İlişkin Diğer Kapsamlı Gelir, Vergi Etkisi",-,2
+holding,420000,COMPREHENSIVE_INCOME,oci,73,"Yurtdışındaki İşletmeye İlişkin Yatırım Riskinden Korunma Kazançları (Kayıpları), Vergi Etkisi",-,2
+holding,420000,COMPREHENSIVE_INCOME,oci,74,"Opsiyonların Zaman Değerindeki Değişikliklere İlişkin Diğer Kapsamlı Gelir, Vergi Etkisi",-,1
+holding,420000,COMPREHENSIVE_INCOME,oci,79,DİĞER KAPSAMLI GELİR (GİDER),other_comprehensive_income,7
+holding,420000,COMPREHENSIVE_INCOME,oci,80,TOPLAM KAPSAMLI GELİR (GİDER),total_comprehensive_income,7
+holding,420000,COMPREHENSIVE_INCOME,oci,82,Kontrol Gücü Olmayan Paylar,total_comprehensive_income_nci,7
+holding,420000,COMPREHENSIVE_INCOME,oci,83,Ana Ortaklık Payları,total_comprehensive_income_parent,7
+holding,520003,CASH_FLOW_INDIRECT,operating,2,İŞLETME FAALİYETLERİNDEN NAKİT AKIŞLARI,operating_cash_flow,8
+holding,520003,CASH_FLOW_INDIRECT,operating,3,Dönem Karı (Zararı),cash_flow_profit,8
+holding,520003,CASH_FLOW_INDIRECT,operating,4,Sürdürülen Faaliyetlerden Dönem Karı (Zararı),-,5
+holding,520003,CASH_FLOW_INDIRECT,operating,5,Durdurulan Faaliyetlerden Dönem Karı (Zararı),-,4
+holding,520003,CASH_FLOW_INDIRECT,operating,6,Dönem Net Karı (Zararı) Mutabakatı İle İlgili Düzeltmeler,-,8
+holding,520003,CASH_FLOW_INDIRECT,operating,7,Amortisman ve İtfa Gideri İle İlgili Düzeltmeler,depreciation_amortization,8
+holding,520003,CASH_FLOW_INDIRECT,operating,8,Değer Düşüklüğü (İptali) İle İlgili Düzeltmeler,impairment_adjustments,7
+holding,520003,CASH_FLOW_INDIRECT,operating,9,Alacaklarda Değer Düşüklüğü (İptali) ile İlgili Düzeltmeler,-,3
+holding,520003,CASH_FLOW_INDIRECT,operating,11,Stok Değer Düşüklüğü (İptali) ile İlgili Düzeltmeler,-,2
+holding,520003,CASH_FLOW_INDIRECT,operating,13,Maddi Duran Varlık Değer Düşüklüğü (İptali) ile İlgili Düzeltmeler,-,3
+holding,520003,CASH_FLOW_INDIRECT,operating,14,Şerefiye Değer Düşüklüğü ile İlgili Düzeltmeler,-,1
+holding,520003,CASH_FLOW_INDIRECT,operating,17,Satış Amaçlı Duran Varlıklar Değer Düşüklüğü (İptali) ile İlgili Düzeltmeler,-,1
+holding,520003,CASH_FLOW_INDIRECT,operating,19,Karşılıklar İle İlgili Düzeltmeler,provision_adjustments,8
+holding,520003,CASH_FLOW_INDIRECT,operating,20,Çalışanlara Sağlanan Faydalara İlişkin Karşılıklar (İptali) ile İlgili Düzeltmeler,-,4
+holding,520003,CASH_FLOW_INDIRECT,operating,21,Dava ve/veya Ceza Karşılıkları (İptali) ile İlgili Düzeltmeler,-,1
+holding,520003,CASH_FLOW_INDIRECT,operating,24,Muhtemel Riskler için Ayrılan Serbest Karşılıklar (İptali) ile İlgili Düzeltmeler,-,1
+holding,520003,CASH_FLOW_INDIRECT,operating,25,Garanti Karşılıkları (İptali) ile İlgili Düzeltmeler,-,1
+holding,520003,CASH_FLOW_INDIRECT,operating,27,Diğer Karşılıklar (İptalleri) ile İlgili Düzeltmeler,-,4
+holding,520003,CASH_FLOW_INDIRECT,operating,28,Kar Payı (Geliri) Gideri ile İlgili Düzeltmeler,-,2
+holding,520003,CASH_FLOW_INDIRECT,operating,31,Faiz (Gelirleri) ve Giderleri İle İlgili Düzeltmeler,interest_adjustments,8
+holding,520003,CASH_FLOW_INDIRECT,operating,32,Faiz Gelirleri ile İlgili Düzeltmeler,-,2
+holding,520003,CASH_FLOW_INDIRECT,operating,33,Faiz Giderleri ile İlgili Düzeltmeler,-,4
+holding,520003,CASH_FLOW_INDIRECT,operating,34,Vadeli Alımlardan Kaynaklanan Ertelenmiş Finansman Gideri,-,1
+holding,520003,CASH_FLOW_INDIRECT,operating,35,Vadeli Satışlardan Kaynaklanan Kazanılmamış Finansman Geliri,-,1
+holding,520003,CASH_FLOW_INDIRECT,operating,38,Gerçekleşmemiş Yabancı Para Çevrim Farkları İle İlgili Düzeltmeler,-,7
+holding,520003,CASH_FLOW_INDIRECT,operating,41,Gerçeğe Uygun Değer Kayıpları (Kazançları) İle İlgili Düzeltmeler,-,7
+holding,520003,CASH_FLOW_INDIRECT,operating,44,Finansal Varlıkların Gerçeğe Uygun Değer Kayıpları (Kazançları) ile İlgili Düzeltmeler,-,1
+holding,520003,CASH_FLOW_INDIRECT,operating,45,Türev Finansal Araçların Gerçeğe Uygun Değer Kayıpları (Kazançları) ile İlgili Düzeltmeler,-,4
+holding,520003,CASH_FLOW_INDIRECT,operating,48,Özkaynak Yöntemiyle Değerlenen Yatırımların Dağıtılmamış Karları ile İlgili Düzeltmeler,-,8
+holding,520003,CASH_FLOW_INDIRECT,operating,49,İştiraklerin Dağıtılmamış Karları İle İlgili Düzeltmeler,-,2
+holding,520003,CASH_FLOW_INDIRECT,operating,51,Vergi (Geliri) Gideri İle İlgili Düzeltmeler,tax_adjustments,8
+holding,520003,CASH_FLOW_INDIRECT,operating,53,Duran Varlıkların Elden Çıkarılmasından Kaynaklanan Kayıplar (Kazançlar) İle İlgili Düzeltmeler,-,8
+holding,520003,CASH_FLOW_INDIRECT,operating,54,Maddi Duran Varlıkların Elden Çıkarılmasından Kaynaklanan Kayıplar (Kazançlar) ile İlgili Düzeltmeler,-,2
+holding,520003,CASH_FLOW_INDIRECT,operating,56,Yatırım Amaçlı Gayrimenkullerin Elden Çıkarılmasından Kaynaklanan Kayıplar (Kazançlar) ile İlgili Düzeltmeler,-,1
+holding,520003,CASH_FLOW_INDIRECT,operating,58,Diğer Duran Varlıkların Elden Çıkarılmasından Kaynaklanan Kayıplar (Kazançlar) ile İlgili Düzeltmeler,-,2
+holding,520003,CASH_FLOW_INDIRECT,operating,59,Satış Amaçlı veya Ortaklara Dağıtılmak Üzere Elde Tutulan Duran Varlıkların Elden Çıkarılmasından Kaynaklanan Kayıplar (Kazançlar) ile İlgili Düzeltmeler,-,2
+holding,520003,CASH_FLOW_INDIRECT,operating,60,"İştirak, İş ortaklığı ve Finansal Yatırımların Elden Çıkarılmasından veya Paylarındaki Değişim Sebebi ile Oluşan Kayıplar (Kazançlar) ile İlgili Düzeltmeler",-,2
+holding,520003,CASH_FLOW_INDIRECT,operating,61,Bağlı Ortaklıkların veya Müşterek Faaliyetlerin Elden Çıkarılmasından Kaynaklanan Kayıplar (Kazançlar) ile İlgili Düzeltmeler,-,3
+holding,520003,CASH_FLOW_INDIRECT,operating,63,Parasal Pozisyon Kazanç ve Kayıplarıyla İlgili Düzeltmeler,monetary_position_adjustments,8
+holding,520003,CASH_FLOW_INDIRECT,operating,64,Kar (Zarar) Mutabakatı İle İlgili Diğer Düzeltmeler,-,4
+holding,520003,CASH_FLOW_INDIRECT,operating,65,İşletme Sermayesinde Gerçekleşen Değişimler,working_capital_change,8
+holding,520003,CASH_FLOW_INDIRECT,operating,66,Finansal Yatırımlardaki Azalış (Artış),-,2
+holding,520003,CASH_FLOW_INDIRECT,operating,67,Türkiye Cumhuriyet Merkez Bankası Hesabındaki Azalış (Artış),-,3
+holding,520003,CASH_FLOW_INDIRECT,operating,68,Ticari Alacaklardaki Azalış (Artış) ile İlgili Düzeltmeler,change_trade_receivables,7
+holding,520003,CASH_FLOW_INDIRECT,operating,69,İlişkili Taraflardan Ticari Alacaklardaki Azalış (Artış),-,1
+holding,520003,CASH_FLOW_INDIRECT,operating,70,İlişkili Olmayan Taraflardan Ticari Alacaklardaki Azalış (Artış),-,4
+holding,520003,CASH_FLOW_INDIRECT,operating,71,Finans Sektörü Faaliyetlerinden Alacaklarda Azalış (Artış),-,3
+holding,520003,CASH_FLOW_INDIRECT,operating,72,Faaliyetlerle İlgili Diğer Alacaklardaki Azalış (Artış) ile İlgili Düzeltmeler,-,7
+holding,520003,CASH_FLOW_INDIRECT,operating,73,İlişkili Taraflardan Faaliyetlerle İlgili Diğer Alacaklardaki Azalış (Artış),-,1
+holding,520003,CASH_FLOW_INDIRECT,operating,74,İlişkili Olmayan Taraflardan Faaliyetlerle İlgili Diğer Alacaklardaki Azalış (Artış),-,4
+holding,520003,CASH_FLOW_INDIRECT,operating,75,Müşteri Sözleşmelerinden Doğan Varlıklardaki Azalış (Artış) İle İlgili Düzeltmeler,-,4
+holding,520003,CASH_FLOW_INDIRECT,operating,76,Devam Eden İnşaat ve Taahhüt İşlerinden Doğan Sözleşme Varlıklarındaki Azalış (Artış),-,1
+holding,520003,CASH_FLOW_INDIRECT,operating,77,Mal Ve Hizmet Satışlarından Doğan Sözleşme Varlıklarındaki Azalış (Artış),-,1
+holding,520003,CASH_FLOW_INDIRECT,operating,80,Türev Varlıklardaki Azalış (Artış),-,2
+holding,520003,CASH_FLOW_INDIRECT,operating,81,Stoklardaki Azalışlar (Artışlar) İle İlgili Düzeltmeler,change_inventories,7
+holding,520003,CASH_FLOW_INDIRECT,operating,83,Peşin Ödenmiş Giderlerdeki Azalış (Artış),-,4
+holding,520003,CASH_FLOW_INDIRECT,operating,84,Ticari Borçlardaki Artış (Azalış) ile İlgili Düzeltmeler,change_trade_payables,7
+holding,520003,CASH_FLOW_INDIRECT,operating,85,İlişkili Taraflara Ticari Borçlardaki Artış (Azalış),-,1
+holding,520003,CASH_FLOW_INDIRECT,operating,86,İlişkili Olmayan Taraflara Ticari Borçlardaki Artış (Azalış),-,4
+holding,520003,CASH_FLOW_INDIRECT,operating,87,Finans Sektörü Faaliyetlerinden Borçlardaki Artış (Azalış),-,2
+holding,520003,CASH_FLOW_INDIRECT,operating,88,Çalışanlara Sağlanan Faydalar Kapsamında Borçlardaki Artış (Azalış),-,3
+holding,520003,CASH_FLOW_INDIRECT,operating,89,Müşteri Sözleşmelerinden Doğan Yükümlülüklerdeki Artış (Azalış) İle İlgili Düzeltmeler,-,4
+holding,520003,CASH_FLOW_INDIRECT,operating,90,Devam Eden İnşaat Ve Taahhüt İşlerinden Doğan Sözleşme Yükümlülüklerindeki Artış (Azalış),-,1
+holding,520003,CASH_FLOW_INDIRECT,operating,91,Mal Ve Hizmet Satışlarından Doğan Sözleşme Yükümlülüklerindeki Artış (Azalış),-,1
+holding,520003,CASH_FLOW_INDIRECT,operating,93,Faaliyetler ile İlgili Diğer Borçlardaki Artış (Azalış) ile İlgili Düzeltmeler,-,7
+holding,520003,CASH_FLOW_INDIRECT,operating,94,İlişkili Taraflara Faaliyetlerle İlgili Diğer Borçlardaki Artış (Azalış),-,1
+holding,520003,CASH_FLOW_INDIRECT,operating,95,İlişkili Olmayan Taraflara Faaliyetlerle İlgili Diğer Borçlardaki Artış (Azalış),-,4
+holding,520003,CASH_FLOW_INDIRECT,operating,98,Ertelenmiş Gelirlerdeki (Müşteri Sözleşmelerinden Doğan Yükümlülüklerin Dışında Kalanlar) Artış (Azalış),-,3
+holding,520003,CASH_FLOW_INDIRECT,operating,99,İşletme Sermayesinde Gerçekleşen Diğer Artış (Azalış) ile İlgili Düzeltmeler,-,5
+holding,520003,CASH_FLOW_INDIRECT,operating,100,Faaliyetlerle İlgili Diğer Varlıklardaki Azalış (Artış),-,4
+holding,520003,CASH_FLOW_INDIRECT,operating,101,Faaliyetlerle İlgili Diğer Yükümlülüklerdeki Artış (Azalış),-,3
+holding,520003,CASH_FLOW_INDIRECT,operating,102,Faaliyetlerden Elde Edilen Nakit Akışları,cash_generated_from_operations,8
+holding,520003,CASH_FLOW_INDIRECT,operating,104,Alınan Temettüler,-,1
+holding,520003,CASH_FLOW_INDIRECT,operating,105,Ödenen Faiz,interest_paid_operating,4
+holding,520003,CASH_FLOW_INDIRECT,operating,106,Alınan Faiz,interest_received_operating,6
+holding,520003,CASH_FLOW_INDIRECT,operating,114,Çalışanlara Sağlanan Faydalara İlişkin Karşılıklar Kapsamında Yapılan Ödemeler,-,5
+holding,520003,CASH_FLOW_INDIRECT,operating,115,Diğer Karşılıklara İlişkin Ödemeler,-,2
+holding,520003,CASH_FLOW_INDIRECT,operating,116,Vergi İadeleri (Ödemeleri),taxes_paid,8
+holding,520003,CASH_FLOW_INDIRECT,operating,118,Durdurulan Faaliyetlere İlişkin Net Nakit Akışları,-,2
+holding,520003,CASH_FLOW_INDIRECT,investing,120,YATIRIM FAALİYETLERİNDEN KAYNAKLANAN NAKİT AKIŞLARI,investing_cash_flow,8
+holding,520003,CASH_FLOW_INDIRECT,investing,121,Bağlı Ortaklıkların Kontrolünün Kaybı Sonucunu Doğuracak Satışlara İlişkin Nakit Girişleri,-,3
+holding,520003,CASH_FLOW_INDIRECT,investing,123,Bağlı Ortaklıkların Kontrolünün Elde Edilmesine Yönelik Alışlara İlişkin Nakit Çıkışları,-,4
+holding,520003,CASH_FLOW_INDIRECT,investing,124,Bağlı Ortaklıklarda İlave Pay Alımlarına ilişkin Nakit Çıkışları,-,1
+holding,520003,CASH_FLOW_INDIRECT,investing,125,İştiraklerin ve/veya İş Ortaklıklarının Pay Satışı veya Sermaye Azaltımı Sebebiyle Oluşan Nakit Girişleri,-,2
+holding,520003,CASH_FLOW_INDIRECT,investing,126,İştiraklar ve/veya İş Ortaklıkları Pay Alımı veya Sermaye Artırımı Sebebiyle Oluşan Nakit Çıkışları,-,4
+holding,520003,CASH_FLOW_INDIRECT,investing,128,Başka İşletmelerin veya Fonların Paylarının veya Borçlanma Araçlarının Satılması Sonucu Elde Edilen Nakit Girişleri,-,3
+holding,520003,CASH_FLOW_INDIRECT,investing,129,Başka İşletmelerin veya Fonların Paylarının veya Borçlanma Araçlarının Edinimi İçin Yapılan Nakit Çıkışları,-,4
+holding,520003,CASH_FLOW_INDIRECT,investing,130,Maddi ve Maddi Olmayan Duran Varlıkların Satışından Kaynaklanan Nakit Girişleri,disposal_proceeds_ppe_intangible,8
+holding,520003,CASH_FLOW_INDIRECT,investing,131,Maddi Duran Varlıkların Satışından Kaynaklanan Nakit Girişleri,-,3
+holding,520003,CASH_FLOW_INDIRECT,investing,133,Maddi ve Maddi Olmayan Duran Varlıkların Alımından Kaynaklanan Nakit Çıkışları,capex,8
+holding,520003,CASH_FLOW_INDIRECT,investing,134,Maddi Duran Varlık Alımından Kaynaklanan Nakit Çıkışları,capex_ppe,3
+holding,520003,CASH_FLOW_INDIRECT,investing,135,Maddi Olmayan Duran Varlık Alımından Kaynaklanan Nakit Çıkışları,capex_intangible,1
+holding,520003,CASH_FLOW_INDIRECT,investing,136,Yatırım Amaçlı Gayrimenkul Satımından Kaynaklanan Nakit Girişleri,-,2
+holding,520003,CASH_FLOW_INDIRECT,investing,137,Yatırım Amaçlı Gayrimenkul Alımından Kaynaklanan Nakit Çıkışları,-,2
+holding,520003,CASH_FLOW_INDIRECT,investing,138,Satış Amacıyla Elde Tutulan Duran Varlık Satışlarından Kaynaklanan Nakit Girişleri,-,2
+holding,520003,CASH_FLOW_INDIRECT,investing,144,Verilen Nakit Avans ve Borçlar,-,4
+holding,520003,CASH_FLOW_INDIRECT,investing,147,Verilen Nakit Avans ve Borçlardan Geri Ödemeler,-,2
+holding,520003,CASH_FLOW_INDIRECT,investing,153,Alınan Temettüler,-,4
+holding,520003,CASH_FLOW_INDIRECT,investing,155,Alınan Faiz,interest_received_investing,2
+holding,520003,CASH_FLOW_INDIRECT,investing,159,Diğer Nakit Girişleri (Çıkışları),-,5
+holding,520003,CASH_FLOW_INDIRECT,financing,162,FİNANSMAN FAALİYETLERİNDEN NAKİT AKIŞLARI,financing_cash_flow,8
+holding,520003,CASH_FLOW_INDIRECT,financing,163,Bağlı Ortaklıklardaki Kontrolün Kaybına Yol Açmayan Şekilde Ortaklık Payları Değişmelerinden Kaynaklanan Nakit Girişleri,-,1
+holding,520003,CASH_FLOW_INDIRECT,financing,164,Bağlı Ortaklıklardaki Kontrolün Kaybına Yol Açmayan Şekilde Ortaklık Payları Değişmelerinden Kaynaklanan Nakit Çıkışları,-,2
+holding,520003,CASH_FLOW_INDIRECT,financing,165,Pay ve Diğer Özkaynağa Dayalı Araçların İhracından Kaynaklanan Nakit Girişleri,-,1
+holding,520003,CASH_FLOW_INDIRECT,financing,169,İşletmenin Kendi Paylarını ve Diğer Özkaynağa Dayalı Araçlarını Almasıyla İlgili Nakit Çıkışları,-,4
+holding,520003,CASH_FLOW_INDIRECT,financing,170,İşletmenin Kendi Paylarını Almasından Kaynaklanan Nakit Çıkışları,-,4
+holding,520003,CASH_FLOW_INDIRECT,financing,173,İşletmenin Kendi Paylarını ve Diğer Özkaynağa Dayalı Araçlarını Satmasından Kaynaklanan Nakit Girişleri,-,1
+holding,520003,CASH_FLOW_INDIRECT,financing,174,Geri Alınan Payların Satışından Kaynaklanan Nakit Girişleri,-,1
+holding,520003,CASH_FLOW_INDIRECT,financing,178,Borçlanmadan Kaynaklanan Nakit Girişleri,borrowing_proceeds,8
+holding,520003,CASH_FLOW_INDIRECT,financing,179,Kredilerden Nakit Girişleri,-,4
+holding,520003,CASH_FLOW_INDIRECT,financing,180,İhraç Edilen Borçlanma Araçlarından Nakit Girişleri,-,1
+holding,520003,CASH_FLOW_INDIRECT,financing,183,Borç Ödemelerine İlişkin Nakit Çıkışları,borrowing_repayments,8
+holding,520003,CASH_FLOW_INDIRECT,financing,184,Kredi Geri Ödemelerine İlişkin Nakit Çıkışları,-,3
+holding,520003,CASH_FLOW_INDIRECT,financing,185,İhraç Edilmiş Borçlanma Araçları Geri Ödemelerinden Nakit Çıkışları,-,1
+holding,520003,CASH_FLOW_INDIRECT,financing,190,Kira Sözleşmelerinden Kaynaklanan Borç Ödemelerine İlişkin Nakit Çıkışları,lease_payments,8
+holding,520003,CASH_FLOW_INDIRECT,financing,191,Türev Araçlardan Nakit Girişleri,-,2
+holding,520003,CASH_FLOW_INDIRECT,financing,192,Türev Araçlardan Nakit Çıkışları,-,3
+holding,520003,CASH_FLOW_INDIRECT,financing,194,Ödenen Temettüler,dividends_paid,6
+holding,520003,CASH_FLOW_INDIRECT,financing,195,Ödenen Faiz,interest_paid_financing,7
+holding,520003,CASH_FLOW_INDIRECT,financing,196,Alınan Faiz,interest_received_financing,2
+holding,520003,CASH_FLOW_INDIRECT,financing,200,Diğer Nakit Girişleri (Çıkışları),-,3
+holding,520003,CASH_FLOW_INDIRECT,financing,201,Durdurulan Faaliyetlere İlişkin Net Nakit Akışları,-,1
+holding,520003,CASH_FLOW_INDIRECT,cash,204,YABANCI PARA ÇEVRİM FARKLARININ ETKİSİNDEN ÖNCE NAKİT VE NAKİT BENZERLERİNDEKİ NET ARTIŞ (AZALIŞ),net_change_cash_before_fx,8
+holding,520003,CASH_FLOW_INDIRECT,cash,205,Yabancı Para Çevrim Farklarının Nakit ve Nakit Benzerleri Üzerindeki Etkisi,fx_effect_cash,7
+holding,520003,CASH_FLOW_INDIRECT,cash,206,NAKİT VE NAKİT BENZERLERİNDEKİ NET ARTIŞ (AZALIŞ),net_change_cash,8
+holding,520003,CASH_FLOW_INDIRECT,cash,207,DÖNEM BAŞI NAKİT VE NAKİT BENZERLERİ,cash_beginning,8
+holding,520003,CASH_FLOW_INDIRECT,cash,208,NAKİT VE NAKİT BENZERLERİNE İLİŞKİN ENFLASYON ETKİSİ,inflation_effect_cash,8
+holding,520003,CASH_FLOW_INDIRECT,cash,209,DÖNEM SONU NAKİT VE NAKİT BENZERLERİ,cash_end,8

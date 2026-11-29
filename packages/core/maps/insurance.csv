@@ -1,0 +1,434 @@
+template_family,role_code,statement,part,row_2026_2,label_tr,canonical_item,files_2026_2
+insurance,210004,BALANCE_SHEET,current_assets,4,NAKİT VE NAKİT BENZERİ VARLIKLAR,cash_and_equivalents,12
+insurance,210004,BALANCE_SHEET,current_assets,5,Kasa,-,10
+insurance,210004,BALANCE_SHEET,current_assets,6,Alınan Çekler,-,8
+insurance,210004,BALANCE_SHEET,current_assets,7,Bankalar,-,12
+insurance,210004,BALANCE_SHEET,current_assets,8,Verilen Çekler Ve Ödeme Emirleri (-),-,8
+insurance,210004,BALANCE_SHEET,current_assets,9,Banka Garantili ve Üç Aydan Kısa Vadeli Kredi Kartı Alacakları,-,12
+insurance,210004,BALANCE_SHEET,current_assets,10,Diğer Nakit ve Nakit Benzeri Varlıklar,-,8
+insurance,210004,BALANCE_SHEET,current_assets,11,FİNANSAL VARLIKLAR İLE RİSKİ SİGORTALILARA AİT FİNANSAL YATIRIMLAR,financial_investments_current,12
+insurance,210004,BALANCE_SHEET,current_assets,12,Satılmaya Hazır Finansal Varlıklar,-,12
+insurance,210004,BALANCE_SHEET,current_assets,13,Vadeye Kadar Elde Tutulacak Finansal Varlıklar,-,10
+insurance,210004,BALANCE_SHEET,current_assets,14,Alım Satım Amaçlı Finansal Varlıklar,-,12
+insurance,210004,BALANCE_SHEET,current_assets,15,Krediler,-,10
+insurance,210004,BALANCE_SHEET,current_assets,16,Krediler Karşılığı (-),-,8
+insurance,210004,BALANCE_SHEET,current_assets,17,Riski Hayat Poliçesi Sahiplerine Ait Finansal Yatırımlar,-,10
+insurance,210004,BALANCE_SHEET,current_assets,18,Şirket Hissesi,-,8
+insurance,210004,BALANCE_SHEET,current_assets,19,Finansal Varlıklar Değer Düşüklüğü Karşılığı (-),-,8
+insurance,210004,BALANCE_SHEET,current_assets,20,ESAS FAALİYETLERDEN ALACAKLAR,operating_receivables_current,12
+insurance,210004,BALANCE_SHEET,current_assets,21,Sigortacılık Faaliyetlerinden Alacaklar,-,12
+insurance,210004,BALANCE_SHEET,current_assets,22,Sigortacılık Faaliyetlerinden Alacaklar Karşılığı (-),-,12
+insurance,210004,BALANCE_SHEET,current_assets,23,Reasürans Faaliyetlerinden Alacaklar,-,10
+insurance,210004,BALANCE_SHEET,current_assets,24,Reasürans Faaliyetlerinden Alacaklar Karşılığı (-),-,8
+insurance,210004,BALANCE_SHEET,current_assets,25,Sigorta Ve Reasürans Şirketleri Nezdindeki Depolar,-,8
+insurance,210004,BALANCE_SHEET,current_assets,26,Sigortalılara Krediler (İkrazlar),-,10
+insurance,210004,BALANCE_SHEET,current_assets,27,Sigortalılara Krediler (İkrazlar) Karşılığı (-),-,8
+insurance,210004,BALANCE_SHEET,current_assets,28,Emeklilik Faaliyetlerinden Alacaklar,-,10
+insurance,210004,BALANCE_SHEET,current_assets,29,Esas Faaliyetlerden Kaynaklanan Şüpheli Alacaklar,-,12
+insurance,210004,BALANCE_SHEET,current_assets,30,Esas Faaliyetlerden Kaynaklanan Şüpheli Alacaklar Karşılığı (-),-,12
+insurance,210004,BALANCE_SHEET,current_assets,31,İLİŞKİLİ TARAFLARDAN ALACAKLAR,-,12
+insurance,210004,BALANCE_SHEET,current_assets,32,Ortaklardan Alacaklar,-,8
+insurance,210004,BALANCE_SHEET,current_assets,33,İştiraklerden Alacaklar,-,10
+insurance,210004,BALANCE_SHEET,current_assets,34,Bağlı Ortaklıklardan Alacaklar,-,8
+insurance,210004,BALANCE_SHEET,current_assets,35,Müşterek Yönetime Tabi Teşebbüslerden Alacaklar,-,8
+insurance,210004,BALANCE_SHEET,current_assets,36,Personelden Alacaklar,-,10
+insurance,210004,BALANCE_SHEET,current_assets,37,Diğer İlişkili Taraflardan Alacaklar,-,10
+insurance,210004,BALANCE_SHEET,current_assets,38,İlişkili Taraflardan Alacaklar Reeskontu (-),-,8
+insurance,210004,BALANCE_SHEET,current_assets,39,İlişkili Taraflardan Şüpheli Alacaklar,-,8
+insurance,210004,BALANCE_SHEET,current_assets,40,İlişkili Taraflardan Şüpheli Alacaklar Karşılığı (-),-,8
+insurance,210004,BALANCE_SHEET,current_assets,41,DİĞER ALACAKLAR,-,12
+insurance,210004,BALANCE_SHEET,current_assets,42,Finansal Kiralama Alacakları,-,8
+insurance,210004,BALANCE_SHEET,current_assets,43,Kazanılmamış Finansal Kiralama Faiz Gelirleri (-),-,8
+insurance,210004,BALANCE_SHEET,current_assets,44,Verilen Depozito Ve Teminatlar,-,10
+insurance,210004,BALANCE_SHEET,current_assets,45,Diğer Çeşitli Alacaklar,-,12
+insurance,210004,BALANCE_SHEET,current_assets,46,Diğer Çeşitli Alacaklar Reeskontu (-),-,8
+insurance,210004,BALANCE_SHEET,current_assets,47,Şüpheli Diğer Alacaklar,-,10
+insurance,210004,BALANCE_SHEET,current_assets,48,Şüpheli Diğer Alacaklar Karşılığı (-),-,10
+insurance,210004,BALANCE_SHEET,current_assets,49,GELECEK AYLARA AİT GİDERLER VE GELİR TAHAKKUKLARI,-,12
+insurance,210004,BALANCE_SHEET,current_assets,50,Ertelenmiş Üretim Giderleri,-,12
+insurance,210004,BALANCE_SHEET,current_assets,51,Tahakkuk Etmiş Faiz ve Kira Gelirleri,-,10
+insurance,210004,BALANCE_SHEET,current_assets,52,Gelir Tahakkukları,-,8
+insurance,210004,BALANCE_SHEET,current_assets,53,Gelecek Aylara Ait Diğer Giderler,-,12
+insurance,210004,BALANCE_SHEET,current_assets,54,DİĞER CARİ VARLIKLAR,-,12
+insurance,210004,BALANCE_SHEET,current_assets,55,Gelecek Aylar İhtiyacı Stoklar,-,8
+insurance,210004,BALANCE_SHEET,current_assets,56,Peşin Ödenen Vergiler Ve Fonlar,-,12
+insurance,210004,BALANCE_SHEET,current_assets,57,Ertelenmiş Vergi Varlıkları,-,8
+insurance,210004,BALANCE_SHEET,current_assets,58,İş Avansları,-,10
+insurance,210004,BALANCE_SHEET,current_assets,59,Personele Verilen Avanslar,-,10
+insurance,210004,BALANCE_SHEET,current_assets,60,Sayım ve Tesellüm Noksanları,-,8
+insurance,210004,BALANCE_SHEET,current_assets,61,Diğer Çeşitli Cari Varlıklar,-,10
+insurance,210004,BALANCE_SHEET,current_assets,62,Diğer Cari Varlıklar Karşılığı ( -),-,8
+insurance,210004,BALANCE_SHEET,current_assets,63,CARİ VARLIKLAR TOPLAMI,total_current_assets,12
+insurance,210004,BALANCE_SHEET,noncurrent_assets,65,ESAS FAALİYETLERDEN ALACAKLAR,operating_receivables_noncurrent,12
+insurance,210004,BALANCE_SHEET,noncurrent_assets,66,Sigortacılık Faaliyetlerinden Alacaklar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,67,Sigortacılık Faaliyetlerinden Alacaklar Karşılığı (-),-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,68,Reasürans Faaliyetlerinden Alacaklar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,69,Reasürans Faaliyetlerinden Alacaklar Karşılığı (-),-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,70,Sigorta ve Reasürans Şirketleri Nezdindeki Depolar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,71,Sigortalılara Krediler (İkrazlar),-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,72,Sigortalılara Krediler (İkrazlar) Karşılığı (-),-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,73,Emeklilik Faaliyetlerinden Alacaklar,-,10
+insurance,210004,BALANCE_SHEET,noncurrent_assets,74,Esas Faaliyetlerden Kaynaklanan Şüpheli Alacaklar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,75,Esas Faaliyetlerden Kaynaklanan Şüpheli Alacaklar Karşılığı (-),-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,76,İLİŞKİLİ TARAFLARDAN ALACAKLAR,-,12
+insurance,210004,BALANCE_SHEET,noncurrent_assets,77,Ortaklardan Alacaklar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,78,İştiraklerden Alacaklar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,79,Bağlı Ortaklıklardan Alacaklar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,80,Müşterek Yönetime Tabi Teşebbüslerden Alacaklar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,81,Personelden Alacaklar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,82,Diğer İlişkili Taraflardan Alacaklar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,83,İlişkili Taraflardan Alacaklar Reeskontu (-),-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,84,İlişkili Taraflardan Şüpheli Alacaklar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,85,İlişkili Taraflardan Şüpheli Alacaklar Karşılığı (-),-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,86,DİĞER ALACAKLAR,-,12
+insurance,210004,BALANCE_SHEET,noncurrent_assets,87,Finansal Kiralama Alacakları,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,88,Kazanılmamış Finansal Kiralama Faiz Gelirleri (-),-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,89,Verilen Depozito Ve Teminatlar,-,10
+insurance,210004,BALANCE_SHEET,noncurrent_assets,90,Diğer Çeşitli Alacaklar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,91,Diğer Çeşitli Alacaklar Reeskontu (-),-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,92,Şüpheli Diğer Alacaklar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,93,Şüpheli Diğer Alacaklar Karşılığı (-),-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,94,FİNANSAL VARLIKLAR,financial_investments_noncurrent,12
+insurance,210004,BALANCE_SHEET,noncurrent_assets,95,Bağlı Menkul Kıymetler,-,12
+insurance,210004,BALANCE_SHEET,noncurrent_assets,96,İştirakler,-,10
+insurance,210004,BALANCE_SHEET,noncurrent_assets,97,İştirakler Sermaye Taahhütleri (-),-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,98,Bağlı Ortaklıklar,-,10
+insurance,210004,BALANCE_SHEET,noncurrent_assets,99,Bağlı Ortaklıklar Sermaye Taahhütleri (-),-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,100,Müşterek Yönetime Tabi Teşebbüsler,-,10
+insurance,210004,BALANCE_SHEET,noncurrent_assets,101,Müşterek Yönetime Tabi Teşebbüsler Sermaye Taahhütleri (-),-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,102,Finansal Varlıklar Ve Riski Sigortalılara Ait Finansal Yatırımlar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,103,Diğer Finansal Varlıklar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,104,Finansal Varlıklar Değer Düşüklüğü Karşılığı (-),-,11
+insurance,210004,BALANCE_SHEET,noncurrent_assets,105,MADDİ VARLIKLAR,property_plant_equipment,12
+insurance,210004,BALANCE_SHEET,noncurrent_assets,106,Yatırım Amaçlı Gayrimenkuller,-,12
+insurance,210004,BALANCE_SHEET,noncurrent_assets,107,Yatırım Amaçlı Gayrimenkuller Değer Düşüklüğü Karşılığı (-),-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,108,Kullanım Amaçlı Gayrimenkuller,-,12
+insurance,210004,BALANCE_SHEET,noncurrent_assets,109,Makine ve Teçhizatlar,-,12
+insurance,210004,BALANCE_SHEET,noncurrent_assets,110,Demirbaş ve Tesisatlar,-,12
+insurance,210004,BALANCE_SHEET,noncurrent_assets,111,Motorlu Taşıtlar,-,12
+insurance,210004,BALANCE_SHEET,noncurrent_assets,112,"Diğer Maddi Varlıklar, Özel Maliyet Bedelleri Dahil",-,12
+insurance,210004,BALANCE_SHEET,noncurrent_assets,113,Kiralama Yoluyla Edinilmiş Maddi Varlıklar,-,12
+insurance,210004,BALANCE_SHEET,noncurrent_assets,114,Birikmiş Amortismanlar (-),-,12
+insurance,210004,BALANCE_SHEET,noncurrent_assets,115,"Maddi Varlıklara İlişkin Avanslar, Yapılmakta Olan Yatırımlar Dahil",-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,116,MADDİ OLMAYAN VARLIKLAR,intangible_assets,12
+insurance,210004,BALANCE_SHEET,noncurrent_assets,117,Haklar,-,12
+insurance,210004,BALANCE_SHEET,noncurrent_assets,118,Şerefiye,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,119,Faaliyet Öncesi Döneme Ait Giderler,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,120,Araştırma ve Geliştirme Giderleri,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,121,Diğer Maddi Olmayan Varlıklar,-,10
+insurance,210004,BALANCE_SHEET,noncurrent_assets,122,Birikmiş İtfalar (Amortismanlar) (-),-,12
+insurance,210004,BALANCE_SHEET,noncurrent_assets,123,Maddi Olmayan Varlıklara İlişkin Avanslar,-,10
+insurance,210004,BALANCE_SHEET,noncurrent_assets,124,GELECEK YILLARA AİT GİDERLER VE GELİR TAHAKKUKLARI,-,12
+insurance,210004,BALANCE_SHEET,noncurrent_assets,125,Ertelenmiş Üretim Giderleri,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,126,Gelir Tahakkukları,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,127,Gelecek Yıllara Ait Diğer Giderler,-,10
+insurance,210004,BALANCE_SHEET,noncurrent_assets,128,DİĞER CARİ OLMAYAN VARLIKLAR,-,12
+insurance,210004,BALANCE_SHEET,noncurrent_assets,129,Efektif Yabancı Para Hesapları,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,130,Döviz Hesapları,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,131,Gelecek Yıllar İhtiyacı Stoklar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,132,Peşin Ödenen Vergiler Ve Fonlar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,133,Ertelenmiş Vergi Varlıkları,-,10
+insurance,210004,BALANCE_SHEET,noncurrent_assets,134,Diğer Çeşitli Cari Olmayan Varlıklar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,135,Diğer Cari Olmayan Varlıklar Amortismanı (-),-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,136,Diğer Cari Olmayan Varlıklar Karşılığı (-),-,8
+insurance,210004,BALANCE_SHEET,noncurrent_assets,137,CARİ OLMAYAN VARLIKLAR TOPLAMI,total_noncurrent_assets,12
+insurance,210004,BALANCE_SHEET,noncurrent_assets,138,TOPLAM VARLIKLAR,total_assets,12
+insurance,210004,BALANCE_SHEET,current_liabilities,142,FİNANSAL BORÇLAR,financial_liabilities_current,12
+insurance,210004,BALANCE_SHEET,current_liabilities,143,Kredi Kuruluşlarına Borçlar,-,8
+insurance,210004,BALANCE_SHEET,current_liabilities,144,Finansal Kiralama İşlemlerinden Borçlar,-,12
+insurance,210004,BALANCE_SHEET,current_liabilities,145,Ertelenmiş Finansal Kiralama Borçlanma Maliyetleri (-),-,11
+insurance,210004,BALANCE_SHEET,current_liabilities,146,Uzun Vadeli Kredilerin Ana Para Taksitleri ve Faizleri,-,8
+insurance,210004,BALANCE_SHEET,current_liabilities,147,"Çıkarılmış Tahviller (Bonolar) Anapara, Taksit ve Faizleri",-,8
+insurance,210004,BALANCE_SHEET,current_liabilities,148,Çıkarılmış Diğer Finansal Varlıklar,-,8
+insurance,210004,BALANCE_SHEET,current_liabilities,149,Çıkarılmış Diğer Finansal Varlıklar İhraç Farkı (-),-,8
+insurance,210004,BALANCE_SHEET,current_liabilities,150,Diğer Finansal Borçlar (Yükümlülükler),-,10
+insurance,210004,BALANCE_SHEET,current_liabilities,151,ESAS FAALİYETLERDEN BORÇLAR,operating_payables_current,12
+insurance,210004,BALANCE_SHEET,current_liabilities,152,Sigortacılık Faaliyetlerinden Borçlar,-,12
+insurance,210004,BALANCE_SHEET,current_liabilities,153,Reasürans Faaliyetlerinden Borçlar,-,8
+insurance,210004,BALANCE_SHEET,current_liabilities,154,Sigorta Ve Reasürans Şirketlerinden Alınan Depolar,-,10
+insurance,210004,BALANCE_SHEET,current_liabilities,155,Emeklilik Faaliyetlerinden Borçlar,-,10
+insurance,210004,BALANCE_SHEET,current_liabilities,156,Diğer Esas Faaliyetlerden Borçlar,-,10
+insurance,210004,BALANCE_SHEET,current_liabilities,157,Diğer Esas Faaliyetlerden Borçlar Borç Senetleri Reeskontu (-),-,8
+insurance,210004,BALANCE_SHEET,current_liabilities,158,İLİŞKİLİ TARAFLARA BORÇLAR,-,12
+insurance,210004,BALANCE_SHEET,current_liabilities,159,Ortaklara Borçlar,-,12
+insurance,210004,BALANCE_SHEET,current_liabilities,160,İştiraklere Borçlar,-,8
+insurance,210004,BALANCE_SHEET,current_liabilities,161,Bağlı Ortaklıklara Borçlar,-,8
+insurance,210004,BALANCE_SHEET,current_liabilities,162,Müşterek Yönetime Tabi Teşebbüslere Borçlar,-,8
+insurance,210004,BALANCE_SHEET,current_liabilities,163,Personele Borçlar,-,12
+insurance,210004,BALANCE_SHEET,current_liabilities,164,Diğer İlişkili Taraflara Borçlar,-,10
+insurance,210004,BALANCE_SHEET,current_liabilities,165,DİĞER BORÇLAR,-,12
+insurance,210004,BALANCE_SHEET,current_liabilities,166,Alınan Depozito ve Teminatlar,-,10
+insurance,210004,BALANCE_SHEET,current_liabilities,167,Tedavi Giderlerine İlişkin SGK'ya Borçlar,-,10
+insurance,210004,BALANCE_SHEET,current_liabilities,168,Diğer Çeşitli Borçlar,-,12
+insurance,210004,BALANCE_SHEET,current_liabilities,169,Diğer Çeşitli Borçlar Reeskontu (-),-,8
+insurance,210004,BALANCE_SHEET,current_liabilities,170,SİGORTACILIK TEKNİK KARŞILIKLARI,technical_provisions_current,12
+insurance,210004,BALANCE_SHEET,current_liabilities,171,Kazanılmamış Primler Karşılığı - Net,-,12
+insurance,210004,BALANCE_SHEET,current_liabilities,172,Devam Eden Riskler Karşılığı - Net,-,10
+insurance,210004,BALANCE_SHEET,current_liabilities,173,Matematik Karşılıklar - Net,-,10
+insurance,210004,BALANCE_SHEET,current_liabilities,174,Muallak Tazminat Karşılığı - Net,-,12
+insurance,210004,BALANCE_SHEET,current_liabilities,175,İkramiye Ve İndirimler Karşılığı - Net,-,12
+insurance,210004,BALANCE_SHEET,current_liabilities,176,Diğer Teknik Karşılıklar - Net,-,10
+insurance,210004,BALANCE_SHEET,current_liabilities,177,ÖDENECEK VERGİ VE BENZERİ DİĞER YÜKÜMLÜLÜKLER İLE KARŞILIKLARI,-,12
+insurance,210004,BALANCE_SHEET,current_liabilities,178,Ödenecek Vergi ve Fonlar,-,12
+insurance,210004,BALANCE_SHEET,current_liabilities,179,Ödenecek Sosyal Güvenlik Kesintileri,-,12
+insurance,210004,BALANCE_SHEET,current_liabilities,180,"Vadesi Geçmiş, Ertelenmiş Veya Taksitlendirilmiş Vergi Ve Diğer Yükümlülükler",-,8
+insurance,210004,BALANCE_SHEET,current_liabilities,181,Ödenecek Diğer Vergi ve Benzeri Yükümlülükler,-,10
+insurance,210004,BALANCE_SHEET,current_liabilities,182,Dönem Karı Vergi ve Diğer Yasal Yükümlülük Karşılıkları,-,12
+insurance,210004,BALANCE_SHEET,current_liabilities,183,Dönem Karının Peşin Ödenen Vergi ve Diğer Yükümlülükleri (-),-,12
+insurance,210004,BALANCE_SHEET,current_liabilities,184,Diğer Vergi ve Benzeri Yükümlülük Karşılıkları,-,8
+insurance,210004,BALANCE_SHEET,current_liabilities,185,DİĞER RİSKLERE İLİŞKİN KARŞILIKLAR,-,12
+insurance,210004,BALANCE_SHEET,current_liabilities,186,Kıdem Tazminatı Karşılığı,-,8
+insurance,210004,BALANCE_SHEET,current_liabilities,187,Sosyal Yardım Sandığı Varlık Açıkları Karşılığı,-,8
+insurance,210004,BALANCE_SHEET,current_liabilities,188,Maliyet Giderleri Karşılığı,-,12
+insurance,210004,BALANCE_SHEET,current_liabilities,189,GELECEK AYLARA AİT GELİRLER VE GİDER TAHAKKUKLARI,-,12
+insurance,210004,BALANCE_SHEET,current_liabilities,190,Ertelenmiş Üretim Gelirleri,-,12
+insurance,210004,BALANCE_SHEET,current_liabilities,191,Gider Tahahkkukları,-,10
+insurance,210004,BALANCE_SHEET,current_liabilities,192,Gelecek Aylara Ait Diğer Gelirler,-,10
+insurance,210004,BALANCE_SHEET,current_liabilities,193,DİĞER KISA VADELİ YÜKÜMLÜLÜKLER,-,12
+insurance,210004,BALANCE_SHEET,current_liabilities,194,Ertelenmiş Vergi Yükümlülüğü,-,8
+insurance,210004,BALANCE_SHEET,current_liabilities,195,Sayım ve Tesellüm Fazlalıkları,-,8
+insurance,210004,BALANCE_SHEET,current_liabilities,196,Diğer Çeşitli Kısa Vadeli Yükümlülükler,-,8
+insurance,210004,BALANCE_SHEET,current_liabilities,197,KISA VADELİ YÜKÜMLÜLÜKLER TOPLAMI,total_current_liabilities,12
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,199,FİNANSAL BORÇLAR,financial_liabilities_noncurrent,12
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,200,Kredi Kuruluşlarına Borçlar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,201,Finansal Kiralama İşlemlerinden Borçlar,-,12
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,202,Ertelenmiş Finansal Kiralama Borçlanma Maliyetleri (-),-,11
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,203,Çıkarılmış Tahviller,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,204,Çıkarılmış Diğer Finansal Varlıklar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,205,Çıkarılmış Diğer Finansal Varlıklar İhraç Farkı (-),-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,206,Diğer Finansal Borçlar (Yükümlülükler),-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,207,ESAS FAALİYETLERDEN BORÇLAR,-,12
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,208,Sigortacılık Faaliyetlerinden Borçlar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,209,Reasürans Faaliyetlerinden Borçlar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,210,Sigorta Ve Reasürans Şirketlerinden Alınan Depolar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,211,Emeklilik Faaliyetlerinden Borçlar,-,10
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,212,Diğer Esas Faaliyetlerden Borçlar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,213,Diğer Esas Faaliyetlerden Borçlar Borç Senetleri Reeskontu (-),-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,214,İLİŞKİLİ TARAFLARA BORÇLAR,-,12
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,215,Ortaklara Borçlar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,216,İştiraklere Borçlar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,217,Bağlı Ortaklıklara Borçlar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,218,Müşterek Yönetime Tabi Teşebbüslere Borçlar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,219,Personele Borçlar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,220,Diğer İlişkili Taraflara Borçlar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,221,DİĞER BORÇLAR,-,12
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,222,Alınan Depozito ve Teminatlar,-,10
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,223,Tedavi Giderlerine İlişkin SGK'ya Borçlar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,224,Diğer Çeşitli Borçlar,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,225,Diğer Çeşitli Borçlar Reeskontu (-),-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,226,SİGORTACILIK TEKNİK KARŞILIKLARI,technical_provisions_noncurrent,12
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,227,Kazanılmamış Primler Karşılığı - Net,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,228,Devam Eden Riskler Karşılığı - Net,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,229,Matematik Karşılıklar - Net,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,230,Muallak Tazminat Karşılığı - Net,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,231,İkramiye Ve İndirimler Karşılığı - Net,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,232,Diğer Teknik Karşılıklar - Net,-,12
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,233,DİĞER YÜKÜMLÜLÜKLER VE KARŞILIKLARI,-,12
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,234,Ödenecek Diğer Yükümlülükler,-,9
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,235,"Vadesi Geçmiş, Ertelenmiş Veya Taksitlendirilmiş Vergi Ve Diğer Yükümlülükler",-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,236,Diğer Borç ve Gider Karşılıkları,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,237,DİĞER RİSKLERE İLİŞKİN KARŞILIKLAR,-,12
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,238,Kıdem Tazminatı Karşılığı,-,12
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,239,Sosyal Yardım Sandığı Varlık Açıkları Karşılığı,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,240,GELECEK YILLARA AİT GELİRLER VE GİDER TAHAKKUKLARI,-,12
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,241,Ertelenmiş Üretim Gelirleri,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,242,Gider Tahakkukları,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,243,Gelecek Yıllara Ait Diğer Gelirler,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,244,DİĞER UZUN VADELİ YÜKÜMLÜLÜKLER,-,12
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,245,Ertelenmiş Vergi Yükümlülüğü,-,10
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,246,Diğer Çeşitli Uzun Vadeli Yükümlülükler,-,8
+insurance,210004,BALANCE_SHEET,noncurrent_liabilities,247,UZUN VADELİ YÜKÜMLÜLÜKLER TOPLAMI,total_noncurrent_liabilities,12
+insurance,210004,BALANCE_SHEET,equity,249,ÖDENMİŞ SERMAYE,paid_in_capital,12
+insurance,210004,BALANCE_SHEET,equity,250,(Nominal) Sermaye,-,12
+insurance,210004,BALANCE_SHEET,equity,251,Ödenmemiş Sermaye (-),-,8
+insurance,210004,BALANCE_SHEET,equity,252,Sermaye Düzeltmesi Olumlu Farkları,-,8
+insurance,210004,BALANCE_SHEET,equity,253,Sermaye Düzeltmesi Olumsuz Farkları (-),-,8
+insurance,210004,BALANCE_SHEET,equity,254,Tescili Beklenen Sermaye,-,8
+insurance,210004,BALANCE_SHEET,equity,255,SERMAYE YEDEKLERİ,-,12
+insurance,210004,BALANCE_SHEET,equity,256,Hisse Senedi İhraç Primleri,-,10
+insurance,210004,BALANCE_SHEET,equity,257,Hisse Senedi İptal Karları,-,8
+insurance,210004,BALANCE_SHEET,equity,258,Sermayeye Eklenecek Satış Karları,-,10
+insurance,210004,BALANCE_SHEET,equity,259,Yabancı Para Çevrim Farkları,-,8
+insurance,210004,BALANCE_SHEET,equity,260,Diğer Sermaye Yedekleri,-,10
+insurance,210004,BALANCE_SHEET,equity,261,KAR YEDEKLERİ,-,12
+insurance,210004,BALANCE_SHEET,equity,262,Yasal Yedekler,-,12
+insurance,210004,BALANCE_SHEET,equity,263,Statü Yedekleri,-,11
+insurance,210004,BALANCE_SHEET,equity,264,Olağanüstü Yedekler,-,12
+insurance,210004,BALANCE_SHEET,equity,265,"Özel Fonlar, Yedekler",-,11
+insurance,210004,BALANCE_SHEET,equity,266,Finansal Varlıkların Değerlemesi,-,12
+insurance,210004,BALANCE_SHEET,equity,267,Diğer Kar Yedekleri,-,12
+insurance,210004,BALANCE_SHEET,equity,268,GEÇMİŞ YILLAR KARLARI,retained_earnings,12
+insurance,210004,BALANCE_SHEET,equity,269,GEÇMİŞ YILLAR ZARARLARI (-),-,12
+insurance,210004,BALANCE_SHEET,equity,270,NET DÖNEM KARI/ZARARI,period_net_profit_equity,12
+insurance,210004,BALANCE_SHEET,equity,271,Dönem Net Karı,-,12
+insurance,210004,BALANCE_SHEET,equity,272,Dönem Net Zararı ( -),-,7
+insurance,210004,BALANCE_SHEET,equity,273,Dağıtıma Konu Olmayan Dönem Karı,-,8
+insurance,210004,BALANCE_SHEET,equity,274,AZINLIK PAYLARI,non_controlling_interests,12
+insurance,210004,BALANCE_SHEET,equity,275,ÖZSERMAYE TOPLAMI,total_equity,12
+insurance,210004,BALANCE_SHEET,equity,276,TOPLAM YÜKÜMLÜLÜKLER VE ÖZSERMAYE,total_liabilities_and_equity,12
+insurance,310010,INCOME_STATEMENT,non_life,3,HAYAT DIŞI TEKNİK GELİR,non_life_technical_income,12
+insurance,310010,INCOME_STATEMENT,non_life,4,Kazanılmış Primler (Reasürör Payı Düşülmüş Olarak),earned_premiums_net_non_life,12
+insurance,310010,INCOME_STATEMENT,non_life,5,Yazılan Primler (Reasürör Payı Düşülmüş Olarak),-,12
+insurance,310010,INCOME_STATEMENT,non_life,6,Brüt Yazılan Primler (+),gross_written_premiums_non_life,12
+insurance,310010,INCOME_STATEMENT,non_life,7,Reasüröre Devredilen Primler (-),-,12
+insurance,310010,INCOME_STATEMENT,non_life,8,SGK'ya Aktarılan Primler (-),-,10
+insurance,310010,INCOME_STATEMENT,non_life,9,Kazanılmamış Primler Karşılığında Değişim (Reasürör Payı ve Devreden Kısım Düşülmüş Olarak) (+/-),-,12
+insurance,310010,INCOME_STATEMENT,non_life,10,Kazanılmamış Primler Karşılığı (-),-,12
+insurance,310010,INCOME_STATEMENT,non_life,11,Kazanılmamış Primler Karşılığında Reasürör Payı (+),-,12
+insurance,310010,INCOME_STATEMENT,non_life,12,Kazanılmamış Primler Karşılığında SGK Payı (+/-),-,10
+insurance,310010,INCOME_STATEMENT,non_life,13,Devam Eden Riskler Karşılığında Değişim (Reasürör Payı ve Devreden Kısım Düşülmüş Olarak) (+/-),-,12
+insurance,310010,INCOME_STATEMENT,non_life,14,Devam Eden Riskler Karşılığı (-),-,12
+insurance,310010,INCOME_STATEMENT,non_life,15,Devam Eden Riskler Karşılığında Reasürör Payı (+),-,12
+insurance,310010,INCOME_STATEMENT,non_life,16,Teknik Olmayan Bölümden Aktarılan Yatırım Gelirleri,-,10
+insurance,310010,INCOME_STATEMENT,non_life,17,Diğer Teknik Gelirler (Reasürör Payı Düşülmüş Olarak) (+/-),-,11
+insurance,310010,INCOME_STATEMENT,non_life,18,Brüt Diğer Teknik Gelirler (+/-),-,9
+insurance,310010,INCOME_STATEMENT,non_life,19,Brüt Diğer Teknik Gelirlerde Reasürör Payı (+/-),-,7
+insurance,310010,INCOME_STATEMENT,non_life,20,Tahakkuk Eden Rücu ve Sovtaj Gelirleri (+),-,10
+insurance,310010,INCOME_STATEMENT,non_life,21,HAYAT DIŞI TEKNİK GİDER (-),non_life_technical_expense,12
+insurance,310010,INCOME_STATEMENT,non_life,22,Gerçekleşen Tazminatlar (Reasürör Payı Düşülmüş Olarak) (+/-),claims_incurred_net_non_life,12
+insurance,310010,INCOME_STATEMENT,non_life,23,Ödenen Tazminatlar (Reasürör Payı Düşülmüş Olarak),-,12
+insurance,310010,INCOME_STATEMENT,non_life,24,Brüt Ödenen Tazminatlar (-),-,12
+insurance,310010,INCOME_STATEMENT,non_life,25,Ödenen Tazminatlarda Reasürör Payı (+),-,10
+insurance,310010,INCOME_STATEMENT,non_life,26,Muallak Tazminatlar Karşılığında Değişim (Reasürör Payı ve Devreden Kısım Düşülmüş Olarak) (+/-),-,12
+insurance,310010,INCOME_STATEMENT,non_life,27,Muallak Tazminatlar Karşılığı (-),-,12
+insurance,310010,INCOME_STATEMENT,non_life,28,Muallak Tazminatlar Karşılığında Reasürör Payı (+),-,12
+insurance,310010,INCOME_STATEMENT,non_life,29,İkramiye ve İndirimler Karşılığında Değişim (Reasürör Payı ve Devreden Kısım Düşülmüş Olarak) (+/-),-,10
+insurance,310010,INCOME_STATEMENT,non_life,30,İkramiye ve İndirimler Karşılığı (-),-,9
+insurance,310010,INCOME_STATEMENT,non_life,31,İkramiye ve İndirimler Karşılığında Reasürör Payı (+),-,9
+insurance,310010,INCOME_STATEMENT,non_life,32,Diğer Teknik Karşılıklarda Değişim (Reasürör Payı ve Devreden Kısım Düşülmüş Olarak) (+/-),-,12
+insurance,310010,INCOME_STATEMENT,non_life,33,Faaliyet Giderleri (-),operating_expenses_non_life,12
+insurance,310010,INCOME_STATEMENT,non_life,34,Matematik Karşılıklarda Değişim (Reasürör Payı ve Devreden Kısım Düşülmüş Olarak (+/-),-,9
+insurance,310010,INCOME_STATEMENT,non_life,35,Matematik Karşılıklar (-),-,7
+insurance,310010,INCOME_STATEMENT,non_life,36,Matematik Karşılıklarda Reasürör Payı (+),-,7
+insurance,310010,INCOME_STATEMENT,non_life,37,Diğer Teknik Giderler (-),-,10
+insurance,310010,INCOME_STATEMENT,non_life,38,Brüt Diğer Teknik Giderler (-),-,8
+insurance,310010,INCOME_STATEMENT,non_life,39,Brüt Diğer Teknik Giderlerde Reasürör Payı (+),-,8
+insurance,310010,INCOME_STATEMENT,non_life,40,TEKNİK BÖLÜM DENGESİ - HAYAT DIŞI,technical_balance_non_life,12
+insurance,310010,INCOME_STATEMENT,life,41,HAYAT TEKNİK GELİR,life_technical_income,12
+insurance,310010,INCOME_STATEMENT,life,42,Kazanılmış Primler (Reasürör Payı Düşülmüş Olarak),earned_premiums_net_life,11
+insurance,310010,INCOME_STATEMENT,life,43,Yazılan Primler (Reasürör Payı Düşülmüş Olarak),-,11
+insurance,310010,INCOME_STATEMENT,life,44,Brüt Yazılan Primler (+),gross_written_premiums_life,8
+insurance,310010,INCOME_STATEMENT,life,45,Reasüröre Devredilen Primler (-),-,10
+insurance,310010,INCOME_STATEMENT,life,46,Kazanılmamış Primler Karşılığında Değişim (Reasürör Payı ve Devreden Kısım Düşülmüş Olarak) (+/-),-,8
+insurance,310010,INCOME_STATEMENT,life,47,Kazanılmamış Primler Karşılığı (-),-,8
+insurance,310010,INCOME_STATEMENT,life,48,Kazanılmamış Primler Karşılığında Reasürör Payı (+),-,8
+insurance,310010,INCOME_STATEMENT,life,49,Devam Eden Riskler Karşılığında Değişim (Reasürör Payı ve Devreden Kısım Düşülmüş Olarak) (+/-),-,9
+insurance,310010,INCOME_STATEMENT,life,50,Devam Eden Riskler Karşılığı (-),-,6
+insurance,310010,INCOME_STATEMENT,life,51,Devam Eden Riskler Karşılığında Reasürör Payı (+),-,7
+insurance,310010,INCOME_STATEMENT,life,52,Hayat Branşı Yatırım Geliri,-,8
+insurance,310010,INCOME_STATEMENT,life,53,Yatırımlardaki Gerçekleşmemiş Karlar,-,6
+insurance,310010,INCOME_STATEMENT,life,54,Diğer Teknik Gelirler (Reasürör Payı Düşülmüş Olarak) (+/-),-,8
+insurance,310010,INCOME_STATEMENT,life,55,Brüt Diğer Teknik Gelirler (+/-),-,8
+insurance,310010,INCOME_STATEMENT,life,56,Brüt Diğer Teknik Gelirlerde Reasürör Payı (+/-),-,6
+insurance,310010,INCOME_STATEMENT,life,57,Tahakkuk Eden Rücu Gelirleri (+),-,6
+insurance,310010,INCOME_STATEMENT,life,58,HAYAT TEKNİK GİDER,life_technical_expense,12
+insurance,310010,INCOME_STATEMENT,life,59,Gerçekleşen Tazminatlar (Reasürör Payı Düşülmüş Olarak) (+/-),claims_incurred_net_life,11
+insurance,310010,INCOME_STATEMENT,life,60,Ödenen Tazminatlar (Reasürör Payı Düşülmüş Olarak) (-),-,10
+insurance,310010,INCOME_STATEMENT,life,61,Brüt Ödenen Tazminatlar (-),-,9
+insurance,310010,INCOME_STATEMENT,life,62,Brüt Ödenen Tazminatlarda Reasürör Payı (+),-,9
+insurance,310010,INCOME_STATEMENT,life,63,Muallak Tazminatlar Karşılığında Değişim (Reasürör Payı ve Devreden Kısım Düşülmüş Olarak) (+/-),-,9
+insurance,310010,INCOME_STATEMENT,life,64,Muallak Tazminatlar Karşılığı (-),-,8
+insurance,310010,INCOME_STATEMENT,life,65,Muallak Tazminatlar Karşılığında Reasürör Payı (+),-,8
+insurance,310010,INCOME_STATEMENT,life,66,İkramiye ve İndirimler Karşılığında Değişim (Reasürör Payı ve Devreden Kısım Düşülmüş Olarak) (+/-),-,8
+insurance,310010,INCOME_STATEMENT,life,67,İkramiye ve İndirimler Karşılığı (-),-,8
+insurance,310010,INCOME_STATEMENT,life,68,İkramiye ve İndirimler Karşılığında Reasürans Payı (+),-,8
+insurance,310010,INCOME_STATEMENT,life,69,Matematik Karşılıklarda Değişim (Reasürör Payı ve Devreden Kısım Düşülmüş Olarak) (+/-),-,8
+insurance,310010,INCOME_STATEMENT,life,70,Matematik Karşılıklar (-),-,8
+insurance,310010,INCOME_STATEMENT,life,71,Aktüeryal Matematik Karşılık (+/-),-,8
+insurance,310010,INCOME_STATEMENT,life,72,"Kar Payı Karşılığı, Yatırım Riski Poliçe Sahiplerine Ait Poliçeler İçin Ayrılan Karşılıklar",-,8
+insurance,310010,INCOME_STATEMENT,life,73,Matematik Karşılığında Reasürör Payı (+),-,8
+insurance,310010,INCOME_STATEMENT,life,74,Aktüeryal Matematik Karşılıklar Reasürör Payı (+),-,8
+insurance,310010,INCOME_STATEMENT,life,75,Kar Payı Karşılığı Reasürör Payı (Yatırım Riski Poliçe Sahiplerine Ait Poliçeler İçin Ayrılan Karşılıklar) (+),-,6
+insurance,310010,INCOME_STATEMENT,life,76,Diğer Teknik Karşılıklarda Değişim (Reasürör Payı ve Devreden Kısım Düşülmüş Olarak) (+/-),-,8
+insurance,310010,INCOME_STATEMENT,life,77,Faaliyet Giderleri (-),operating_expenses_life,8
+insurance,310010,INCOME_STATEMENT,life,78,Yatırım Giderleri (-),-,6
+insurance,310010,INCOME_STATEMENT,life,79,Yatırımlardaki Gerçekleşmemiş Zararlar (-),-,6
+insurance,310010,INCOME_STATEMENT,life,80,Teknik Olmayan Bölüme Aktarılan Yatırım Gelirleri (-),-,6
+insurance,310010,INCOME_STATEMENT,life,81,TEKNİK BÖLÜM DENGESİ - HAYAT,technical_balance_life,12
+insurance,310010,INCOME_STATEMENT,pension,82,EMEKLİLİK TEKNİK GELİR,pension_technical_income,12
+insurance,310010,INCOME_STATEMENT,pension,83,Fon İşletim Gelirleri,-,11
+insurance,310010,INCOME_STATEMENT,pension,84,Yönetim Gideri Kesintisi,-,8
+insurance,310010,INCOME_STATEMENT,pension,85,Giriş Aidatı Gelirleri,-,8
+insurance,310010,INCOME_STATEMENT,pension,86,Ara Verme Halinde Yönetim Gideri Kesintisi,-,8
+insurance,310010,INCOME_STATEMENT,pension,87,Özel Hizmet Gideri Kesintisi,-,6
+insurance,310010,INCOME_STATEMENT,pension,88,Sermaye Tahsis Avansı Değer Artış Gelirleri,-,6
+insurance,310010,INCOME_STATEMENT,pension,89,Diğer Teknik Gelirler,-,8
+insurance,310010,INCOME_STATEMENT,pension,90,EMEKLİLİK TEKNİK GİDERİ,pension_technical_expense,12
+insurance,310010,INCOME_STATEMENT,pension,91,Toplam Fon Giderleri (-),-,11
+insurance,310010,INCOME_STATEMENT,pension,92,Sermaye Tahsis Avansları Değer Azalış Giderleri (-),-,6
+insurance,310010,INCOME_STATEMENT,pension,93,Faaliyet Giderleri (-),operating_expenses_pension,8
+insurance,310010,INCOME_STATEMENT,pension,94,Diğer Teknik Giderler (-),-,8
+insurance,310010,INCOME_STATEMENT,pension,95,Ceza Ödemeleri (-),-,8
+insurance,310010,INCOME_STATEMENT,pension,96,TEKNİK BÖLÜM DENGESİ - EMEKLİLİK,technical_balance_pension,12
+insurance,310010,INCOME_STATEMENT,non_technical,98,TEKNİK BÖLÜM DENGESİ - HAYAT DIŞI,-,12
+insurance,310010,INCOME_STATEMENT,non_technical,99,TEKNİK BÖLÜM DENGESİ - HAYAT,-,12
+insurance,310010,INCOME_STATEMENT,non_technical,100,TEKNİK BÖLÜM DENGESİ - EMEKLİLİK,-,12
+insurance,310010,INCOME_STATEMENT,non_technical,101,GENEL TEKNİK BÖLÜM DENGESİ,technical_balance_total,12
+insurance,310010,INCOME_STATEMENT,non_technical,102,YATIRIM GELİRLERİ,investment_income,12
+insurance,310010,INCOME_STATEMENT,non_technical,103,Finansal Yatırımlardan Elde Edilen Gelirler,-,12
+insurance,310010,INCOME_STATEMENT,non_technical,104,Finansal Yatırımların Nakde Çevrilmesinden Elde Edilen Karlar,-,10
+insurance,310010,INCOME_STATEMENT,non_technical,105,Finansal Yatırımların Değerlemesi,-,12
+insurance,310010,INCOME_STATEMENT,non_technical,106,Kambiyo Karları,-,12
+insurance,310010,INCOME_STATEMENT,non_technical,107,İştiraklerden Gelirler,-,12
+insurance,310010,INCOME_STATEMENT,non_technical,108,Bağlı Ortaklıklar ve Müşterek Yönetime Tabi Teşebbüslerden Gelirler,-,9
+insurance,310010,INCOME_STATEMENT,non_technical,109,"Arazi, Arsa ile Binalardan Elde Edilen Gelirler",-,12
+insurance,310010,INCOME_STATEMENT,non_technical,110,Türev Ürünlerden Elde Edilen Gelirler,-,8
+insurance,310010,INCOME_STATEMENT,non_technical,111,Diğer Yatırımlar,-,10
+insurance,310010,INCOME_STATEMENT,non_technical,112,Hayat Teknik Bölümünden Aktarılan Yatırım Gelirleri,-,8
+insurance,310010,INCOME_STATEMENT,non_technical,113,YATIRIM GİDERLERİ (-),investment_expenses,12
+insurance,310010,INCOME_STATEMENT,non_technical,114,Yatırım Yönetim Giderleri-Faiz Dahil (-),-,12
+insurance,310010,INCOME_STATEMENT,non_technical,115,Yatırımlar Değer Azalışları (-),-,8
+insurance,310010,INCOME_STATEMENT,non_technical,116,Yatırımların Nakte Çevrilmesi Sonucunda Oluşan Zararlar (-),-,10
+insurance,310010,INCOME_STATEMENT,non_technical,117,Hayat Dışı Teknik Bölümüne Aktarılan Yatırım Gelirleri (-),-,10
+insurance,310010,INCOME_STATEMENT,non_technical,118,Türev Ürünler Sonucunda Oluşan Zararlar (-),-,8
+insurance,310010,INCOME_STATEMENT,non_technical,119,Kambiyo Zararları (-),-,12
+insurance,310010,INCOME_STATEMENT,non_technical,120,Amortisman Giderleri (-),-,12
+insurance,310010,INCOME_STATEMENT,non_technical,121,Diğer Yatırım Giderleri (-),-,10
+insurance,310010,INCOME_STATEMENT,non_technical,122,DİĞER FAALİYETLERDEN VE OLAĞANDIŞI FAALİYETLERDEN GELİR VE KARLAR İLE GİDER VE ZARARLAR (+/-),other_income_expense_net,12
+insurance,310010,INCOME_STATEMENT,non_technical,123,Karşılıklar Hesabı (+/-),-,12
+insurance,310010,INCOME_STATEMENT,non_technical,124,Reeskont Hesabı (+/-),-,10
+insurance,310010,INCOME_STATEMENT,non_technical,125,Özellikli Sigortalar Hesabı (+/-),-,8
+insurance,310010,INCOME_STATEMENT,non_technical,126,Enflasyon Düzeltmesi Hesabı (+/-),-,8
+insurance,310010,INCOME_STATEMENT,non_technical,127,Ertelenmiş Vergi Varlığı Hesabı (+/-),-,11
+insurance,310010,INCOME_STATEMENT,non_technical,128,Ertelenmiş Vergi Yükümlülüğü Gideri (-),-,9
+insurance,310010,INCOME_STATEMENT,non_technical,129,Diğer Gelir ve Karlar,-,11
+insurance,310010,INCOME_STATEMENT,non_technical,130,Diğer Gider ve Zararlar (-),-,12
+insurance,310010,INCOME_STATEMENT,non_technical,131,Önceki Yıl Gelir ve Karları,-,9
+insurance,310010,INCOME_STATEMENT,non_technical,132,Önceki Yıl Gider ve Zararları (-),-,8
+insurance,310010,INCOME_STATEMENT,non_technical,133,DÖNEM NET KARI VEYA ZARARI,net_profit,12
+insurance,310010,INCOME_STATEMENT,non_technical,134,Dönem Karı veya Zararı,profit_before_tax,12
+insurance,310010,INCOME_STATEMENT,non_technical,135,Dönem Karı Vergi ve Diğer Yasal Yükümlülük Karşılıkları (-),tax_expense,12
+insurance,310010,INCOME_STATEMENT,non_technical,137,Ana Ortaklık Payları,net_profit_parent,12
+insurance,310010,INCOME_STATEMENT,non_technical,138,Azınlık Payları,net_profit_nci,12
+insurance,510004,CASH_FLOW_DIRECT,operating,3,Sigortacılık Faaliyetlerinden Elde Edilen Nakit Girişleri,-,12
+insurance,510004,CASH_FLOW_DIRECT,operating,4,Reasürans Faaliyetlerinden Elde Edilen Nakit Girişleri,-,10
+insurance,510004,CASH_FLOW_DIRECT,operating,5,Emeklilik Faaliyetlerinden Elde Edilen Nakit Girişleri,-,12
+insurance,510004,CASH_FLOW_DIRECT,operating,6,Sigortacılık Faaliyetleri Nedeniyle Yapılan Nakit Çıkışı (-),-,12
+insurance,510004,CASH_FLOW_DIRECT,operating,7,Reasürans Faaliyetleri Nedeniyle Nakit Çıkışı (-),-,10
+insurance,510004,CASH_FLOW_DIRECT,operating,8,Emeklilik Faaliyetleri Nedeniyle Nakit Çıkışı (-),-,12
+insurance,510004,CASH_FLOW_DIRECT,operating,9,Esas Faaliyetler Sonucu Oluşan Nakit,-,12
+insurance,510004,CASH_FLOW_DIRECT,operating,10,Faiz Ödemeleri (-),interest_paid,10
+insurance,510004,CASH_FLOW_DIRECT,operating,11,Gelir Vergisi Ödemeleri (-),taxes_paid,12
+insurance,510004,CASH_FLOW_DIRECT,operating,12,Diğer Nakit Girişleri,-,12
+insurance,510004,CASH_FLOW_DIRECT,operating,13,Diğer Nakit Çıkışları (-),-,12
+insurance,510004,CASH_FLOW_DIRECT,operating,14,Esas Faaliyetlerden Kaynaklanan Net Nakit,operating_cash_flow,12
+insurance,510004,CASH_FLOW_DIRECT,investing,16,Maddi Varlıkların Satışı,-,12
+insurance,510004,CASH_FLOW_DIRECT,investing,17,Maddi Varlıkların İktisabı (-),capex,12
+insurance,510004,CASH_FLOW_DIRECT,investing,18,Mali Varlık İktisabı (-),-,12
+insurance,510004,CASH_FLOW_DIRECT,investing,19,Mali Varlıkların Satışı,-,12
+insurance,510004,CASH_FLOW_DIRECT,investing,20,Alınan Faiz,interest_received,12
+insurance,510004,CASH_FLOW_DIRECT,investing,21,Alınan Temettüler,-,12
+insurance,510004,CASH_FLOW_DIRECT,investing,22,Diğer Nakit Girişleri,-,10
+insurance,510004,CASH_FLOW_DIRECT,investing,23,Diğer Nakit Çıkışları (-),-,10
+insurance,510004,CASH_FLOW_DIRECT,investing,24,Yatırım Faaliyetlerden Kaynaklanan Net Nakit,investing_cash_flow,12
+insurance,510004,CASH_FLOW_DIRECT,financing,26,Hisse Senedi İhracı,-,7
+insurance,510004,CASH_FLOW_DIRECT,financing,27,Kredilerle İlgili Nakit Girişleri,-,7
+insurance,510004,CASH_FLOW_DIRECT,financing,28,Finansal Kiralama Borçları Ödemeleri (-),lease_payments,12
+insurance,510004,CASH_FLOW_DIRECT,financing,29,Ödenen Temettüler (-),dividends_paid,9
+insurance,510004,CASH_FLOW_DIRECT,financing,30,Diğer Nakit Girişleri,-,9
+insurance,510004,CASH_FLOW_DIRECT,financing,31,Diğer Nakit Çıkışları (-),-,9
+insurance,510004,CASH_FLOW_DIRECT,financing,32,Finansman Faaliyetlerinden Kaynaklanan Net Nakit,financing_cash_flow,12
+insurance,510004,CASH_FLOW_DIRECT,cash,33,KUR FARKLARININ NAKİT VE NAKİT BENZERLERİNE OLAN ETKİSİ,fx_effect_cash,12
+insurance,510004,CASH_FLOW_DIRECT,cash,34,Nakit ve Nakit Benzerlerinde Meydana Gelen Net Artış,net_change_cash,12
+insurance,510004,CASH_FLOW_DIRECT,cash,35,Dönem Başındaki Nakit ve Nakit Benzerleri Mevcudu,cash_beginning,12
+insurance,510004,CASH_FLOW_DIRECT,cash,36,Dönem Sonundaki Nakit ve Nakit Benzerleri Mevcudu,cash_end,12

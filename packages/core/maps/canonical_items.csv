@@ -1,0 +1,195 @@
+canonical_item,definition
+amortised_cost_assets,"Financial assets measured at amortised cost, net (banks, finance companies)"
+assets_held_for_sale,Non-current assets classified as held for sale
+borrowing_proceeds,Cash inflows from borrowing
+borrowing_repayments,Cash outflows for repaying borrowing
+borrowings,"Funds borrowed (banks, finance companies)"
+capex,"Purchases of property, plant and equipment and intangible assets (banks and finance companies: movables and real estate)"
+capex_intangible,Purchases of intangible assets
+capex_ppe,"Purchases of property, plant and equipment"
+capital_adjustment,Capital adjustment differences (inflation adjustment of paid-in capital)
+cash_and_equivalents,Cash and cash equivalents (banks and finance companies: including the central bank)
+cash_beginning,Cash and cash equivalents at the start of the period
+cash_end,Cash and cash equivalents at the end of the period
+cash_flow_profit,Profit for the period as the first line of the indirect cash flow statement
+cash_generated_from_operations,"Cash generated from operations, before the interest, tax and other lines below it"
+change_deposits_other,Net change in deposits other than bank deposits (participation banks: participation funds)
+change_inventories,Change in inventories
+change_loans,Net change in loans
+change_trade_payables,Change in trade payables
+change_trade_receivables,Change in trade receivables
+claims_incurred_net_life,"Life claims incurred, net of reinsurance"
+claims_incurred_net_non_life,"Non-life claims incurred, net of reinsurance"
+contract_assets_current,"Contract assets from customer contracts, current"
+contract_liabilities_current,"Contract liabilities from customer contracts, current"
+cost_of_sales,Cost of sales
+current_portion_long_term_borrowings,Current portion of long-term borrowings
+current_tax_assets,Current tax assets
+current_tax_expense,Current tax expense (continuing operations)
+current_tax_liabilities,Current tax liabilities
+deferred_tax_assets,Deferred tax assets
+deferred_tax_expense,Deferred tax expense or income
+deferred_tax_liabilities,Deferred tax liabilities
+deposits,Deposits (participation banks: participation funds)
+depreciation_amortization,Depreciation and amortisation adjustment
+derivative_assets,Derivative financial assets
+derivative_liabilities,Derivative financial liabilities
+disposal_proceeds_ppe_intangible,"Proceeds from sales of property, plant and equipment and intangible assets"
+dividend_income,Dividend income
+dividends_paid,Dividends paid
+earned_premiums_net_life,"Life earned premiums, net of reinsurance"
+earned_premiums_net_non_life,"Non-life earned premiums, net of reinsurance"
+ecl_allowance_amortised_cost,Expected credit loss allowance on amortised-cost assets (variant 210010: specific provisions)
+employee_benefit_payables,Payables for employee benefits
+equity_investments,"Investments in associates, subsidiaries and joint ventures (banks, finance companies)"
+equity_method_investments,Investments accounted for using the equity method
+equity_method_profit_share,Share of profit or loss of equity-method investments
+equity_parent,Equity attributable to owners of the parent
+expected_credit_loss_expense,Expected credit loss expense (variant 310016: loan provisions)
+factoring_income,Factoring income
+factoring_payables,Factoring payables
+factoring_receivables,Factoring receivables
+finance_expenses,Finance expenses
+finance_income,Finance income
+finance_sector_cost,"Cost of finance-sector activities (decision 0017, condition 3)"
+finance_sector_revenue,"Revenue from finance-sector activities (decision 0017, condition 3)"
+financial_assets,"Financial assets, net (banks): cash, fair-value and derivative assets"
+financial_investments_current,"Financial investments, current"
+financial_investments_noncurrent,"Financial investments, non-current"
+financial_liabilities_current,"Financial liabilities, current (insurance)"
+financial_liabilities_noncurrent,"Financial liabilities, non-current (insurance)"
+financing_cash_flow,Net cash flow from financing activities
+funds,Funds (banks)
+fvoci_assets,Financial assets at fair value through other comprehensive income
+fvtpl_assets,Financial assets at fair value through profit or loss
+fx_effect_cash,Effect of exchange rate changes on cash and cash equivalents
+general_admin_expenses,General administrative expenses
+goodwill,Goodwill
+gross_operating_income,Banks: total operating income; finance companies: gross operating profit
+gross_profit,Gross profit (general and holding: commercial plus finance-sector gross profit)
+gross_profit_commercial,Gross profit from commercial activities (S1)
+gross_profit_finance_sector,Gross profit from finance-sector activities
+gross_written_premiums_life,Life gross written premiums
+gross_written_premiums_non_life,Non-life gross written premiums
+impairment_adjustments,Impairment (reversal) adjustments
+inflation_effect_cash,Inflation effect on cash and cash equivalents
+inflation_effect_cash_flows,Inflation effect on the period's cash flows
+intangible_assets,Intangible assets (banks and finance companies: including goodwill)
+interest_adjustments,Interest income and expense adjustments
+interest_expense,Interest expense (participation banks: profit share expense; finance companies: funding expense)
+interest_expense_deposits,Interest on deposits (participation banks: profit share on participation accounts)
+interest_income,Interest income (participation banks: profit share income)
+interest_income_loans,Interest income on loans (participation banks: profit share on loans)
+interest_paid,Interest paid (direct cash flow)
+interest_paid_financing,"Interest paid, under financing activities"
+interest_paid_investing,"Interest paid, under investing activities"
+interest_paid_operating,"Interest paid, under operating activities"
+interest_received,Interest received (direct cash flow)
+interest_received_financing,"Interest received, under financing activities"
+interest_received_investing,"Interest received, under investing activities"
+interest_received_operating,"Interest received, under operating activities"
+inventories,Inventories
+investing_cash_flow,Net cash flow from investing activities
+investment_expenses,Expenses from investing activities
+investment_income,Income from investing activities
+investment_property,Investment property
+issued_securities,Debt securities issued
+lease_income,Leasing income (finance companies)
+lease_liabilities,"Lease liabilities (banks, finance companies)"
+lease_payments,Cash outflows for lease liabilities
+lease_receivables,Lease receivables
+life_technical_expense,Life technical expense
+life_technical_income,Life technical income
+loan_income,Income from financing loans (finance companies)
+loans,Loans (finance companies: financing loans)
+long_term_borrowings,Long-term borrowings
+marketing_expenses,Marketing expenses
+monetary_position_adjustments,Monetary position gain and loss adjustments (TMS 29)
+money_market_liabilities,Money market liabilities
+net_change_cash,Net change in cash and cash equivalents
+net_change_cash_before_fx,Net change in cash and cash equivalents before the exchange rate effect
+net_fee_income,Net fee and commission income
+net_interest_income,Net interest income (participation banks: net profit share income)
+net_monetary_position_gain,Net monetary position gain or loss (TMS 29)
+net_profit,Profit for the period
+net_profit_nci,Profit attributable to non-controlling interests
+net_profit_parent,Profit attributable to owners of the parent
+non_controlling_interests,Non-controlling interests in equity
+non_life_technical_expense,Non-life technical expense
+non_life_technical_income,Non-life technical income
+non_performing_receivables,Non-performing receivables
+operating_cash_flow,Net cash flow from operating activities (S2)
+operating_expenses,Operating expenses (finance companies)
+operating_expenses_life,Life operating expenses
+operating_expenses_non_life,Non-life operating expenses
+operating_expenses_pension,Pension operating expenses
+operating_payables_current,"Payables from main operations, current (insurance)"
+operating_profit,Operating profit (banks and finance companies: net operating profit)
+operating_profit_before_changes,Operating profit before changes in operating assets and liabilities (direct cash flow)
+operating_profit_before_finance,Operating profit before finance income and expense
+operating_receivables_current,"Receivables from main operations, current (insurance)"
+operating_receivables_noncurrent,"Receivables from main operations, non-current (insurance)"
+other_assets,Other assets
+other_comprehensive_income,Other comprehensive income
+other_income_expense_net,Income and expense from other and extraordinary activities (insurance)
+other_liabilities,Other liabilities
+other_operating_expenses,Other operating expenses
+other_operating_income,Other operating income
+other_payables_current,"Other payables, current"
+other_provision_expense,Other provision expense
+other_receivables_current,"Other receivables, current"
+other_receivables_noncurrent,"Other receivables, non-current"
+paid_in_capital,Paid-in capital
+pension_technical_expense,Pension technical expense
+pension_technical_income,Pension technical income
+period_net_profit_equity,Profit for the period as shown within equity
+personnel_expenses,Personnel expenses
+prepaid_expenses_current,"Prepaid expenses, current"
+profit_before_tax,Profit before tax (continuing operations)
+profit_continuing,Profit from continuing operations
+profit_discontinued,Profit from discontinued operations
+property_plant_equipment,"Property, plant and equipment (insurance: tangible assets)"
+provision_adjustments,Provision adjustments
+provision_expense,Provision expense (finance companies)
+provisions,"Provisions (banks, finance companies)"
+provisions_current,Short-term provisions
+provisions_noncurrent,Long-term provisions
+restricted_reserves,Restricted reserves appropriated from profit
+retained_earnings,Retained earnings or accumulated losses
+revenue,Revenue (finance companies: main operating income)
+right_of_use_assets,Right-of-use assets
+rnd_expenses,Research and development expenses
+savings_finance_income,Savings finance income
+savings_finance_receivables,Savings finance receivables
+savings_pool_payables,Payables to the savings fund pool
+share_premium,Share premiums (discounts)
+short_term_borrowings,Short-term borrowings
+subordinated_debt,Subordinated debt
+tax_adjustments,Tax income and expense adjustments
+tax_expense,Tax expense (continuing operations)
+taxes_paid,"Taxes paid, net of refunds"
+technical_balance_life,Life technical balance
+technical_balance_non_life,Non-life technical balance
+technical_balance_pension,Pension technical balance
+technical_balance_total,General technical balance
+technical_provisions_current,"Insurance technical provisions, current"
+technical_provisions_noncurrent,"Insurance technical provisions, non-current"
+total_assets,Total assets
+total_comprehensive_income,Total comprehensive income
+total_comprehensive_income_nci,Total comprehensive income attributable to non-controlling interests
+total_comprehensive_income_parent,Total comprehensive income attributable to owners of the parent
+total_cost,Total cost: commercial plus finance-sector (holding)
+total_current_assets,Total current assets
+total_current_liabilities,Total current liabilities
+total_equity,Total equity
+total_liabilities,Total liabilities
+total_liabilities_and_equity,Total liabilities and equity
+total_noncurrent_assets,Total non-current assets
+total_noncurrent_liabilities,Total non-current liabilities
+total_revenue,Total revenue: commercial plus finance-sector (holding)
+trade_payables_current,"Trade payables, current"
+trade_payables_noncurrent,"Trade payables, non-current"
+trade_receivables_current,"Trade receivables, current"
+trade_receivables_noncurrent,"Trade receivables, non-current"
+trading_income,"Trading profit or loss, net"
+working_capital_change,Changes in working capital
