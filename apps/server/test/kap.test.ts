@@ -134,14 +134,22 @@ describe("KapClient", () => {
   });
 });
 
-test("no server code calls fetch outside kap.ts", () => {
+// KAP is reached only through the polite client (#199). The one other caller is llm.ts, which talks to the model
+// provider the user chose (#253, #42) and never to KAP.
+test("no server code calls fetch outside kap.ts and llm.ts; llm.ts does not reach KAP", () => {
+  expect(readFileSync(join(import.meta.dir, "..", "src", "llm.ts"), "utf8")).not.toMatch(/kap\.org\.tr/i);
   const dir = join(import.meta.dir, "..", "src");
   const offenders: string[] = [];
   const walk = (d: string) => {
     for (const entry of readdirSync(d, { withFileTypes: true })) {
       const path = join(d, entry.name);
       if (entry.isDirectory()) walk(path);
-      else if (entry.name.endsWith(".ts") && entry.name !== "kap.ts" && /\bfetch\s*\(/.test(readFileSync(path, "utf8")))
+      else if (
+        entry.name.endsWith(".ts") &&
+        entry.name !== "kap.ts" &&
+        entry.name !== "llm.ts" &&
+        /\bfetch\s*\(/.test(readFileSync(path, "utf8"))
+      )
         offenders.push(entry.name);
     }
   };

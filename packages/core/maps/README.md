@@ -73,6 +73,9 @@ and insurance rows say so in the label (`(-)`).
 
 ## Changing a map
 
-Every mapping is approved by a person (#42 may suggest, never decide). A PR that changes a map says which rows changed
+Every mapping is approved by a person. `bun run suggest-maps <file.xls>...` lists the rows of those filings that no
+map knows yet, with a suggested item and a confidence, in a review file (`approve` / `map by hand`; add `--llm` to ask
+the model chosen in the settings about the unsure rows). It never writes a map. `bun run suggest-maps --eval` measures
+it on held-out parts of these maps (#42). A PR that changes a map says which rows changed
 and why. `packages/core/test/row-maps.test.ts` checks that every item is defined, no item appears twice in one statement,
 and the labels agree with the hand-checked golden files.

@@ -26,6 +26,7 @@
     "reconcile": "bun apps/server/src/cli/reconcile.ts",
     "archive-check": "bun apps/server/src/cli/archive-check.ts",
     "signals": "bun apps/server/src/cli/signals.ts",
+    "suggest-maps": "bun apps/server/src/cli/suggest-maps.ts",
     "cpi": "bun apps/server/src/cli/cpi.ts",
     "cpi:import": "bun apps/server/src/cli/cpi-import.ts",
     "web": "bun run --cwd apps/web dev"
