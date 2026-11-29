@@ -20,7 +20,14 @@ import {
   reconcile,
   type SignalObject,
 } from "@vigil/core";
-import { CONFIG, fact, katmrFromGolden, periodFromLabel, REPO } from "../../../packages/core/test/helpers.ts";
+import {
+  CONFIG,
+  fact,
+  katmrFromGolden,
+  MANUFACTURING,
+  periodFromLabel,
+  REPO,
+} from "../../../packages/core/test/helpers.ts";
 import { storedConfigVersions } from "../src/config.ts";
 import { close, connect, type Database, loadFiling, rows } from "../src/db.ts";
 import { emit } from "../src/events.ts";
@@ -29,7 +36,13 @@ import { loadInto, processPending } from "../src/processor.ts";
 import { WriteQueue } from "../src/queue.ts";
 import { storeRawFile } from "../src/raw-files.ts";
 import { rebuildDatabase } from "../src/rebuild.ts";
-import { computeAndStoreFindings, computeReportFindings, readLoadedFiling } from "../src/report-findings.ts";
+import {
+  companyClassification,
+  computeAndStoreFindings,
+  computeReportFindings,
+  readLoadedFiling,
+  recomputeCompanyFindings,
+} from "../src/report-findings.ts";
 import { migrateStore } from "../src/store-schema.ts";
 import { memoryStore, type Store } from "../src/zova.ts";
 import { type FixtureFiling, fileName, kapHtml } from "./fixtures/index.ts";
@@ -275,11 +288,24 @@ let db: Database;
 let store: Store;
 let queue: WriteQueue;
 
+/** Give companies a KAP main sector before their reports are loaded: S1 and S2 need it (decision 0017). */
+async function classify(target: Database, codes: readonly string[], mainSector = "İMALAT"): Promise<void> {
+  for (const code of codes) {
+    await rows(
+      target,
+      `INSERT INTO companies (company_code, mkk_member_oid, main_sector_name) VALUES ($1, $2, $3)
+       ON CONFLICT (company_code) DO UPDATE SET mkk_member_oid = excluded.mkk_member_oid, main_sector_name = excluded.main_sector_name`,
+      [code, code.padEnd(32, "0").slice(0, 32), mainSector],
+    );
+  }
+}
+
 beforeEach(async () => {
   db = await connect(":memory:");
   store = memoryStore();
   migrateStore(store);
   queue = new WriteQueue();
+  await classify(db, ["KATMR", "TSTALL", "TSTBLK"]);
 });
 
 afterEach(async () => {
@@ -332,7 +358,7 @@ describe("done when: the KATMR S1 finding appears after processing 2026/2", () =
       config_version: V,
     });
     const example = apiExample();
-    const expectedSig = detectGrossMarginDeviation(katmr, CONFIG) as SignalObject;
+    const expectedSig = detectGrossMarginDeviation(katmr, CONFIG, MANUFACTURING) as SignalObject;
     expect(calc).toEqual(expectedSig.calculation);
     expect(calc?.formula).toBe(example.calculation.formula);
     expect(calc?.definition).toEqual(example.calculation.definition);
@@ -379,11 +405,11 @@ describe("running S1–S3 and storing steps and inputs", () => {
 
     const parsed = parseKapXls(kapHtml(f), fileName(f));
     for (const [rule, detect] of [
-      ["gross_margin_change", detectGrossMarginDeviation],
-      ["profit_cash_divergence", detectCashProfitQualityDivergence],
-      ["restated_comparatives", detectRestatementTripwire],
+      ["gross_margin_change", (p: typeof parsed) => detectGrossMarginDeviation(p, CONFIG, MANUFACTURING)],
+      ["profit_cash_divergence", (p: typeof parsed) => detectCashProfitQualityDivergence(p, CONFIG, MANUFACTURING)],
+      ["restated_comparatives", (p: typeof parsed) => detectRestatementTripwire(p, CONFIG)],
     ] as const) {
-      const expected = detect(parsed, CONFIG) as SignalObject;
+      const expected = detect(parsed) as SignalObject;
       const calc = await readCalculation(db, {
         rule,
         disclosure_id: f.disclosureId,
@@ -434,8 +460,12 @@ describe("no findings for a report that fails a blocking check", () => {
     const loaded = await readLoadedFiling(db, blockedFiling.disclosureId);
     expect(loaded?.blocked).toBe(true);
     // Without the blocking check guard, the filing would produce 3 findings.
-    expect(computeReportFindings(loaded?.filing as ParsedFiling, CONFIG, { blocked: false })).toHaveLength(3);
-    expect(computeReportFindings(loaded?.filing as ParsedFiling, CONFIG, { blocked: true })).toEqual([]);
+    expect(
+      computeReportFindings(loaded?.filing as ParsedFiling, CONFIG, { blocked: false, company: MANUFACTURING }),
+    ).toHaveLength(3);
+    expect(
+      computeReportFindings(loaded?.filing as ParsedFiling, CONFIG, { blocked: true, company: MANUFACTURING }),
+    ).toEqual([]);
 
     const findings = await rows(db, "SELECT * FROM findings WHERE disclosure_id = $1", [
       BigInt(blockedFiling.disclosureId),
@@ -545,6 +575,10 @@ test("rebuildDatabase computes findings for every non-blocked report", async () 
     putHtml(fileName(blocked), kapHtml(blocked));
 
     const dbPath = join(dir, "vigil.duckdb");
+    // The company metadata comes from the old database; the findings need its KAP sectors.
+    const old = await connect(dbPath);
+    await classify(old, ["TSTALL", "TSTBLK"]);
+    close(old);
     const summary = await rebuildDatabase(store, dbPath);
     expect(summary.loaded).toBe(2);
     expect(summary.blocked).toBe(1);
@@ -566,4 +600,37 @@ test("rebuildDatabase computes findings for every non-blocked report", async () 
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+describe("company type (decision 0017, #37)", () => {
+  const rulesOf = async () =>
+    (await rows(db, "SELECT rule FROM findings WHERE company_code = 'TSTOTH' ORDER BY rule")).map((r) => r.rule);
+
+  test("an unclassified company gets only S3; classified as manufacturing, its findings are computed again", async () => {
+    const f = allThreeRulesFiling({ disclosureId: 9_300_001, ticker: "TSTOTH" });
+    putHtml(fileName(f), kapHtml(f));
+    await processPending(store, queue, { handle: loadInto(db) });
+    expect(await companyClassification(db, "TSTOTH")).toBeNull();
+    expect(await rulesOf()).toEqual(["restated_comparatives"]);
+
+    await classify(db, ["TSTOTH"]);
+    expect(await recomputeCompanyFindings(db, ["TSTOTH"])).toBe(1);
+    expect(await rulesOf()).toEqual(["gross_margin_change", "profit_cash_divergence", "restated_comparatives"]);
+
+    // Under MALİ KURULUŞLAR it loses S1 and S2 again.
+    await classify(db, ["TSTOTH"], "MALİ KURULUŞLAR");
+    await recomputeCompanyFindings(db, ["TSTOTH"]);
+    expect(await rulesOf()).toEqual(["restated_comparatives"]);
+  });
+
+  test("a company KAP does not classify takes its reviewed type, by member id", async () => {
+    const f = allThreeRulesFiling({ disclosureId: 9_300_002, ticker: "TSTOTH" });
+    putHtml(fileName(f), kapHtml(f));
+    await processPending(store, queue, { handle: loadInto(db) });
+    await rows(db, "UPDATE companies SET mkk_member_oid = $1 WHERE company_code = 'TSTOTH'", ["e".repeat(32)]);
+    const types = new Map([["e".repeat(32), { type: "real_sector" as const }]]);
+    expect(await companyClassification(db, "TSTOTH", types)).toEqual({ source: "company_types", type: "real_sector" });
+    await recomputeCompanyFindings(db, ["TSTOTH"], { companyTypes: types });
+    expect(await rulesOf()).toEqual(["gross_margin_change", "profit_cash_divergence", "restated_comparatives"]);
+  });
 });

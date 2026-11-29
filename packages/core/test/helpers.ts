@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
+  type CompanyClassification,
   daysBetween,
   MAX_QUARTER_DAYS,
   type ParsedFiling,
@@ -181,3 +182,6 @@ export function katmrFromGolden(): ParsedFiling {
     facts,
   });
 }
+
+/** A manufacturing company by its KAP main sector: eligible for real-sector findings (decision 0017). */
+export const MANUFACTURING: CompanyClassification = { source: "kap_sector", main_sector: "İMALAT" };

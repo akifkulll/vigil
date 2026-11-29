@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DuckDBInstance } from "@duckdb/node-api";
 import { ConfigError, detectGrossMarginDeviation, type SignalObject } from "@vigil/core";
-import { CONFIG, katmrFromGolden } from "../../../packages/core/test/helpers.ts";
+import { CONFIG, katmrFromGolden, MANUFACTURING } from "../../../packages/core/test/helpers.ts";
 import {
   configHash,
   DEFAULT_CONFIG_PATH,
@@ -146,7 +146,7 @@ describe("config_versions (#187)", () => {
       await loadFiling(db, katmrFromGolden());
 
       // 1. Finding computed and stored under initial config version
-      const s1Initial = detectGrossMarginDeviation(katmrFromGolden(), CONFIG) as SignalObject;
+      const s1Initial = detectGrossMarginDeviation(katmrFromGolden(), CONFIG, MANUFACTURING) as SignalObject;
       expect(s1Initial).toBeDefined();
       await writeFindings(db, [KATMR], [s1Initial], { configVersion: CONFIG.version });
 
@@ -170,7 +170,7 @@ describe("config_versions (#187)", () => {
       expect(storeRes.version).toBe(newVersion);
 
       // 3. Finding computed under new config version and stored
-      const s1New = detectGrossMarginDeviation(katmrFromGolden(), newConfig) as SignalObject;
+      const s1New = detectGrossMarginDeviation(katmrFromGolden(), newConfig, MANUFACTURING) as SignalObject;
       await writeFindings(db, [KATMR], [s1New], { configVersion: newVersion });
 
       // 4. Old findings kept; new findings present alongside them

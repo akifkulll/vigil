@@ -213,6 +213,7 @@ describe("company metadata (#399)", () => {
     missing: [],
     without_sector: [],
     sectors_read_at: "2026-11-29T06:00:00.000Z",
+    reclassified: [],
   });
 
   test("off when the collector is off and no refresh is given", async () => {

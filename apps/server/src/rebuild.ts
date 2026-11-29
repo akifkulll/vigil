@@ -8,8 +8,9 @@
  * until then the old database is untouched, and a failed rebuild leaves it as it was.
  *
  * Company metadata (#189) comes from KAP's disclosure list and sector pages, not from the raw files, so it is copied
- * from the old database when there is one; `bun run companies` refreshes it. Metrics (#209) and findings (#210) are
- * computed again for every loaded report once all are loaded, so the TTM metrics find their previous year-end report
+ * from the old database when there is one, before the findings are computed (they need each company's KAP sector,
+ * decision 0017); the server refreshes it (#399). Metrics (#209) and findings (#210) are computed again for every
+ * loaded report once all are loaded, so the TTM metrics find their previous year-end report
  * and reports that fail a blocking check produce no findings.
  */
 import { existsSync, renameSync, rmSync } from "node:fs";
@@ -124,13 +125,14 @@ export async function rebuildDatabase(
       }
       options.onProgress?.(i + 1, ids.length);
     }
+    // Before the findings: S1 and S2 need each company's KAP sector (decision 0017).
+    if (existsSync(dbPath)) out.companies_copied = await copyCompanies(db, dbPath);
     for (const r of await rows(db, "SELECT disclosure_id FROM reports ORDER BY disclosure_id")) {
       const disclosureId = Number(r.disclosure_id);
       if (await computeAndStore(db, disclosureId, { cpi })) out.metric_reports += 1;
       const f = await computeAndStoreFindings(db, disclosureId, { config, storeConfig: false });
       if (f !== null) out.findings += f.added + f.kept;
     }
-    if (existsSync(dbPath)) out.companies_copied = await copyCompanies(db, dbPath);
     await db.con.run("CHECKPOINT");
   } catch (e) {
     close(db);

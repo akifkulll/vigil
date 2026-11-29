@@ -12,12 +12,21 @@
  * - it has values (`facts`) but no rows in `check_results` (it has not been checked).
  * Its findings under the configuration version are still written (as `[]`), so a report that had findings and later
  * becomes blocked (or fails a new threshold) loses them under that version.
+ *
+ * **Company type (decision 0017).** S1 and S2 need the company's classification: its KAP main sector in `companies`
+ * (#399 keeps it current), or else its reviewed entry in `data/company-types.json` (#296). A company with neither gets
+ * no S1 or S2 ("company type not classified"). When a classification changes, the company's findings are computed
+ * again (`recomputeCompanyFindings`).
  */
 import {
+  type CompanyClassification,
+  type CompanyTypeEntry,
+  classifyCompany,
   detectCashProfitQualityDivergence,
   detectGrossMarginDeviation,
   detectRestatementTripwire,
   type IsoDate,
+  loadCompanyTypes,
   type ParsedFiling,
   type ParsedFinancialFact,
   type PeriodType,
@@ -32,12 +41,18 @@ import { type FindingsWrite, writeFindings } from "./findings-store.ts";
 /** A loaded report and its check status, rebuilt from `reports`, `facts` and `check_results`. */
 export interface LoadedReport {
   filing: ParsedFiling;
+  /** The company's classification for the real-sector rule (decision 0017). */
+  company: CompanyClassification;
   /** True when the report fails a blocking check, or has values without any check rows (`docs/SCHEMA.md`). */
   blocked: boolean;
 }
 
 /** Read a loaded report and its blocking status from DuckDB; null when the report is not loaded. */
-export async function readLoadedFiling(db: Database, disclosureId: number): Promise<LoadedReport | null> {
+export async function readLoadedFiling(
+  db: Database,
+  disclosureId: number,
+  types?: ReadonlyMap<string, Pick<CompanyTypeEntry, "type">>,
+): Promise<LoadedReport | null> {
   const id = BigInt(disclosureId);
   const [r] = await rows(
     db,
@@ -143,6 +158,7 @@ export async function readLoadedFiling(db: Database, disclosureId: number): Prom
       titles_without_text: 0,
     },
     blocked,
+    company: await companyClassification(db, company_code, types),
   };
 }
 
@@ -150,25 +166,46 @@ export async function readLoadedFiling(db: Database, disclosureId: number): Prom
 export function computeReportFindings(
   filing: ParsedFiling,
   config: VigilConfig,
-  options: { blocked?: boolean } = {},
+  options: { blocked?: boolean; company: CompanyClassification },
 ): SignalObject[] {
   if (options.blocked) return [];
-  const out: SignalObject[] = [];
-  for (const detect of [
-    detectGrossMarginDeviation,
-    detectCashProfitQualityDivergence,
-    detectRestatementTripwire,
-  ] as const) {
-    const s = detect(filing, config);
-    if (s !== null) out.push(s);
-  }
-  return out;
+  return [
+    detectGrossMarginDeviation(filing, config, options.company),
+    detectCashProfitQualityDivergence(filing, config, options.company),
+    detectRestatementTripwire(filing, config),
+  ].filter((s): s is SignalObject => s !== null);
+}
+
+let reviewedTypes: ReadonlyMap<string, CompanyTypeEntry> | null = null;
+/** The reviewed company types (`data/company-types.json`, #296), read once. */
+export function companyTypes(): ReadonlyMap<string, CompanyTypeEntry> {
+  reviewedTypes ??= loadCompanyTypes();
+  return reviewedTypes;
+}
+
+/** A company's classification from its row in `companies` and the reviewed company types (decision 0017). */
+export async function companyClassification(
+  db: Database,
+  companyCode: string,
+  types: ReadonlyMap<string, Pick<CompanyTypeEntry, "type">> = companyTypes(),
+): Promise<CompanyClassification> {
+  const [c] = await rows(db, "SELECT main_sector_name, mkk_member_oid FROM companies WHERE company_code = $1", [
+    companyCode,
+  ]);
+  if (c === undefined) return null;
+  return classifyCompany(
+    c.main_sector_name === null ? null : String(c.main_sector_name),
+    c.mkk_member_oid === null ? null : String(c.mkk_member_oid),
+    types,
+  );
 }
 
 export interface FindingsRefreshOptions {
   /** Thresholds to run the rules with; defaults to the active configuration file (`config/vigil.json`, #69). */
   config?: VigilConfig;
   now?: Date;
+  /** The reviewed company types; `data/company-types.json` by default (tests replace it). */
+  companyTypes?: ReadonlyMap<string, Pick<CompanyTypeEntry, "type">>;
 }
 
 /**
@@ -200,8 +237,30 @@ export async function computeAndStoreFindings(
     options.config !== undefined && options.storeConfig === false
       ? options.config
       : await prepareFindingsConfig(db, options);
-  const loaded = await readLoadedFiling(db, disclosureId);
+  const loaded = await readLoadedFiling(db, disclosureId, options.companyTypes);
   if (loaded === null) return null;
-  const signals = computeReportFindings(loaded.filing, config, { blocked: loaded.blocked });
+  const signals = computeReportFindings(loaded.filing, config, { blocked: loaded.blocked, company: loaded.company });
   return writeFindings(db, [disclosureId], signals, { configVersion: config.version, now: options.now });
+}
+
+/**
+ * Compute again the findings of every loaded report of these companies, after their classification changed (#37).
+ * Returns the number of reports.
+ */
+export async function recomputeCompanyFindings(
+  db: Database,
+  companyCodes: readonly string[],
+  options: FindingsRefreshOptions = {},
+): Promise<number> {
+  if (companyCodes.length === 0) return 0;
+  const config = await prepareFindingsConfig(db, options);
+  const ids = await rows(
+    db,
+    "SELECT disclosure_id FROM reports WHERE list_contains($1::VARCHAR[], company_code) ORDER BY disclosure_id",
+    [JSON.stringify(companyCodes)],
+  );
+  for (const r of ids) {
+    await computeAndStoreFindings(db, Number(r.disclosure_id), { ...options, config, storeConfig: false });
+  }
+  return ids.length;
 }

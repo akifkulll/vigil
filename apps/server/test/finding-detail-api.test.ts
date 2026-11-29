@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ErrorResponse, FindingDetail } from "@vigil/api-types";
 import { detectGrossMarginDeviation, type SignalObject } from "@vigil/core";
-import { CONFIG, katmrFromGolden } from "../../../packages/core/test/helpers.ts";
+import { CONFIG, katmrFromGolden, MANUFACTURING } from "../../../packages/core/test/helpers.ts";
 import { createApp } from "../src/api/app.ts";
 import { findingRoutes } from "../src/api/findings.ts";
 import { close, connect, type Database, loadFiling, rows } from "../src/db.ts";
@@ -36,7 +36,7 @@ beforeAll(async () => {
   await prepareFindingsConfig(db, { config: CONFIG, now: NOW });
   const katmr = katmrFromGolden();
   await loadFiling(db, katmr);
-  const s1 = detectGrossMarginDeviation(katmr, CONFIG) as SignalObject;
+  const s1 = detectGrossMarginDeviation(katmr, CONFIG, MANUFACTURING) as SignalObject;
   await writeFindings(db, [katmr.disclosure_id], [s1], { configVersion: CONFIG.version, now: NOW });
   app = createApp({
     routes: [findingRoutes(db, { configVersion: CONFIG.version })],
@@ -91,7 +91,7 @@ describe("KATMR 2026/2 S1, the docs/API.md example", () => {
     const changed = { ...CONFIG, version: "2026-12-01" } as typeof CONFIG;
     changed.s1_gross_margin = { ...CONFIG.s1_gross_margin, x_min_abs_delta_bps: 1500 };
     await prepareFindingsConfig(db, { config: changed, now: NOW });
-    const s1 = detectGrossMarginDeviation(katmrFromGolden(), changed) as SignalObject;
+    const s1 = detectGrossMarginDeviation(katmrFromGolden(), changed, MANUFACTURING) as SignalObject;
     await writeFindings(db, [1651411], [s1], { configVersion: changed.version, now: NOW });
     const later = createApp({ routes: [findingRoutes(db, { configVersion: changed.version })] });
     const body = (await (await later.request(`/v1/findings/${ID}`)).json()) as FindingDetail;

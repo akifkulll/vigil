@@ -14,7 +14,7 @@ import {
   parseKapXls,
   pyRound,
 } from "../src/index.ts";
-import { CONFIG, GOLDEN_DIR, RAW_DIR, rawFile, readCsv } from "./helpers.ts";
+import { CONFIG, GOLDEN_DIR, MANUFACTURING, RAW_DIR, rawFile, readCsv } from "./helpers.ts";
 
 /** value_tl (or raw_value) of one hand-copied golden cell. */
 function goldenValue(
@@ -44,14 +44,14 @@ describe.skipIf(!have)("real filings (raw files)", () => {
     ]);
     expect(pf.role_codes).toContain("310003");
     expect(pf.has_tms29_monetary_item).toBe(true);
-    expect(isRealSectorFiling(pf, CONFIG)[0]).toBe(true);
+    expect(isRealSectorFiling(pf, CONFIG, MANUFACTURING)[0]).toBe(true);
 
     const golden = (row: number, col: number) =>
       goldenValue("KATMR_1651411", `general_role_310003-row-${row}`, `col-order-class-${col}`);
     const [revC, revP, gpC, gpP] = [golden(3, 6), golden(3, 7), golden(5, 6), golden(5, 7)];
     const expectedDelta = pyRound((Number(gpC) / Number(revC) - Number(gpP) / Number(revP)) * 10_000);
 
-    const sig = detectGrossMarginDeviation(pf, CONFIG);
+    const sig = detectGrossMarginDeviation(pf, CONFIG, MANUFACTURING);
     expect(sig).not.toBeNull();
     expect(sig?.summary_metrics.current_q_revenue_tl).toBe(revC);
     expect(sig?.summary_metrics.prior_year_q_revenue_restated_tl).toBe(revP);
@@ -62,25 +62,27 @@ describe.skipIf(!have)("real filings (raw files)", () => {
     const pf = load("SANFM_1650384_2026_2.xls");
     expect([pf.company_code, pf.template_family]).toEqual(["SANFM", "general"]);
     expect(pf.role_codes).toEqual(expect.arrayContaining(["310000", "420000"]));
-    expect(isRealSectorFiling(pf, CONFIG)[0]).toBe(true);
+    expect(isRealSectorFiling(pf, CONFIG, MANUFACTURING)[0]).toBe(true);
 
     const golden = (row: number, col: number) =>
       goldenValue("SANFM_1650384", `general_role_310000-row-${row}`, `col-order-class-${col}`);
     const [revC, revP, gpC, gpP] = [golden(3, 6), golden(3, 7), golden(5, 6), golden(5, 7)];
     const expectedDelta = pyRound((Number(gpC) / Number(revC) - Number(gpP) / Number(revP)) * 10_000);
 
-    const sig = detectGrossMarginDeviation(pf, CONFIG);
+    const sig = detectGrossMarginDeviation(pf, CONFIG, MANUFACTURING);
     expect(sig).not.toBeNull();
     expect(sig?.summary_metrics.current_q_revenue_tl).toBe(revC);
     expect(sig?.summary_metrics.prior_year_q_revenue_restated_tl).toBe(revP);
     expect(sig?.summary_metrics.delta_bps).toBe(expectedDelta);
   });
 
-  test("A1CAP: a brokerage is excluded from the real-sector margin finding", () => {
+  test("A1CAP: a brokerage is excluded by its KAP main sector, not by its ticker (decision 0017)", () => {
     const pf = load("A1CAP-ACP_1645514_2026_2.xls");
-    expect([pf.company_code, pf.raw_ticker_group]).toEqual(["A1CAP", "A1CAP-ACP"]);
-    expect(isRealSectorFiling(pf, CONFIG)[0]).toBe(false);
-    expect(detectGrossMarginDeviation(pf, CONFIG)).toBeNull();
+    expect([pf.company_code, pf.raw_ticker_group, pf.template_family]).toEqual(["A1CAP", "A1CAP-ACP", "general"]);
+    // A1 Capital is under MALİ KURULUŞLAR on KAP's Sektörler page.
+    const brokerage = { source: "kap_sector", main_sector: "MALİ KURULUŞLAR" } as const;
+    expect(isRealSectorFiling(pf, CONFIG, brokerage)).toEqual([false, "KAP main sector: MALİ KURULUŞLAR"]);
+    expect(detectGrossMarginDeviation(pf, CONFIG, brokerage)).toBeNull();
   });
 
   test("AKBNK: banks template, million TL scale, TP / YP / Toplam columns, row 4 from the golden file (#27, #130)", () => {
@@ -126,7 +128,7 @@ describe.skipIf(!have)("real filings (raw files)", () => {
   });
 
   test("AKENR: S2 cash-profit divergence, inputs from the golden file (#130)", () => {
-    const sig = detectCashProfitQualityDivergence(load("AKENR_1649474_2026_2.xls"), CONFIG);
+    const sig = detectCashProfitQualityDivergence(load("AKENR_1649474_2026_2.xls"), CONFIG, MANUFACTURING);
     expect(sig).not.toBeNull();
     const golden = (rowId: string) => goldenValue("AKENR_1649474", rowId, "col-order-class-4");
     expect(sig?.summary_metrics.net_profit_ytd_tl).toBe(golden("general_role_310000-row-59"));

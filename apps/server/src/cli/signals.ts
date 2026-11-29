@@ -7,10 +7,14 @@
  * Thresholds come from the configuration file (`config/vigil.json`, or `VIGIL_CONFIG`; #69); an invalid file exits 2.
  * With `--db`, the findings of every file in the folder are stored under its `version`: a rerun replaces
  * them and never adds duplicates; a finding no longer found is removed. Exits 1 if the database cannot be written.
+ *
+ * S1 and S2 need each company's KAP sector or reviewed type (decision 0017), which is in the database (`companies`,
+ * #399): without `--db` every filing counts as "company type not classified" and only S3 is reported.
  */
 import { readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import {
+  type CompanyClassification,
   detectCashProfitQualityDivergence,
   detectGrossMarginDeviation,
   detectRestatementTripwire,
@@ -19,8 +23,9 @@ import {
   type SignalObject,
 } from "@vigil/core";
 import { loadConfig, storeActiveConfig } from "../config.ts";
-import { close, connect, kapFiles } from "../db.ts";
+import { close, connect, type Database, kapFiles } from "../db.ts";
 import { writeFindings } from "../findings-store.ts";
+import { companyClassification } from "../report-findings.ts";
 
 const argv = process.argv.slice(2);
 const dbAt = argv.indexOf("--db");
@@ -45,16 +50,29 @@ const s1: SignalObject[] = [];
 const s2: SignalObject[] = [];
 const s3: SignalObject[] = [];
 
+let db: Database | null = null;
+if (dbPath) {
+  try {
+    db = await connect(dbPath);
+  } catch (e) {
+    console.error(`${(e as Error).name}: ${(e as Error).message}`);
+    process.exit(1);
+  }
+} else {
+  console.log("No --db: company types are not classified, so S1 and S2 find nothing (decision 0017).");
+}
+
 const disclosures: number[] = [];
 for (const path of files) {
   const pf = parseKapXls(readFileSync(path), basename(path));
   disclosures.push(pf.disclosure_id);
-  const [ok, reason] = isRealSectorFiling(pf, config);
+  const company: CompanyClassification = db === null ? null : await companyClassification(db, pf.company_code);
+  const [ok, reason] = isRealSectorFiling(pf, config, company);
   if (ok) realSector += 1;
   else excluded.set(reason, (excluded.get(reason) ?? 0) + 1);
-  const a = detectGrossMarginDeviation(pf, config);
+  const a = detectGrossMarginDeviation(pf, config, company);
   if (a) s1.push(a);
-  const b = detectCashProfitQualityDivergence(pf, config);
+  const b = detectCashProfitQualityDivergence(pf, config, company);
   if (b) s2.push(b);
   const c = detectRestatementTripwire(pf, config);
   if (c) s3.push(c);
@@ -100,8 +118,7 @@ for (const item of s3) {
   );
 }
 
-if (dbPath) {
-  const db = await connect(dbPath);
+if (db !== null) {
   try {
     await storeActiveConfig(db);
     const w = await writeFindings(db, disclosures, [...s1, ...s2, ...s3], { configVersion: config.version });

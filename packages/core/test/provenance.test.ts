@@ -24,7 +24,17 @@ import {
   type Step,
   shownValue,
 } from "../src/index.ts";
-import { CONFIG, fact, filing, katmrFromGolden, periodFromLabel, RAW_DIR, REPO, rawFile } from "./helpers.ts";
+import {
+  CONFIG,
+  fact,
+  filing,
+  katmrFromGolden,
+  MANUFACTURING,
+  periodFromLabel,
+  RAW_DIR,
+  REPO,
+  rawFile,
+} from "./helpers.ts";
 
 /** The finding JSON of `docs/API.md`'s "Example: KATMR 2026/2, gross margin change (S1)". */
 function apiExample() {
@@ -65,7 +75,7 @@ function expectComplete(s: Source) {
 const read = (steps: Step[]) => steps.filter((s): s is Extract<Step, { value: unknown }> => "value" in s);
 
 describe("KATMR 2026/2 S1 (done when)", () => {
-  const sig = detectGrossMarginDeviation(katmrFromGolden(), CONFIG) as SignalObject;
+  const sig = detectGrossMarginDeviation(katmrFromGolden(), CONFIG, MANUFACTURING) as SignalObject;
   const example = apiExample();
 
   test("the calculation is docs/API.md's example: formula, definition, step ids, labels and results", () => {
@@ -150,7 +160,7 @@ describe("S2 and S3 carry their inputs too", () => {
     });
 
   test("S2: profit, cash flow and the net monetary gain with their sources; the bridge redone", () => {
-    const sig = detectCashProfitQualityDivergence(s2Filing(true), CONFIG) as SignalObject;
+    const sig = detectCashProfitQualityDivergence(s2Filing(true), CONFIG, MANUFACTURING) as SignalObject;
     expect(sig.calculation.definition).toEqual({
       id: "profit_cash_divergence",
       version: CONFIG.version,
@@ -179,7 +189,7 @@ describe("S2 and S3 carry their inputs too", () => {
   });
 
   test("S2 without the monetary row has no step for it", () => {
-    const sig = detectCashProfitQualityDivergence(s2Filing(false), CONFIG) as SignalObject;
+    const sig = detectCashProfitQualityDivergence(s2Filing(false), CONFIG, MANUFACTURING) as SignalObject;
     expect(sig.calculation.steps.map((s) => s.id)).toEqual([
       "net_profit_ytd",
       "operating_cash_flow_ytd",
@@ -281,8 +291,8 @@ test.skipIf(!have)("on the 2026/2 files present, every input of every finding ha
   for (const name of readdirSync(dir).filter((n: string) => n.endsWith(".xls"))) {
     const pf: ParsedFiling = parseKapXls(readFileSync(join(dir, name)), name);
     for (const sig of [
-      detectGrossMarginDeviation(pf, CONFIG),
-      detectCashProfitQualityDivergence(pf, CONFIG),
+      detectGrossMarginDeviation(pf, CONFIG, MANUFACTURING),
+      detectCashProfitQualityDivergence(pf, CONFIG, MANUFACTURING),
       detectRestatementTripwire(pf, CONFIG),
     ]) {
       for (const s of read(sig?.calculation.steps ?? [])) {

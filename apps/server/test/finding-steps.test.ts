@@ -12,7 +12,14 @@ import {
   type ParsedFiling,
   type SignalObject,
 } from "@vigil/core";
-import { CONFIG, fact, filing, katmrFromGolden, periodFromLabel } from "../../../packages/core/test/helpers.ts";
+import {
+  CONFIG,
+  fact,
+  filing,
+  katmrFromGolden,
+  MANUFACTURING,
+  periodFromLabel,
+} from "../../../packages/core/test/helpers.ts";
 import { close, connect, type Database, loadFiling, removeReport, rows } from "../src/db.ts";
 import { readCalculation, writeFindings } from "../src/findings-store.ts";
 import { migrate } from "../src/migrate.ts";
@@ -21,7 +28,7 @@ import { MIGRATIONS } from "../src/schema.ts";
 const KATMR = 1651411;
 const V = CONFIG.version;
 const S1_KEY = { rule: "gross_margin_change", disclosure_id: KATMR, config_version: V } as const;
-const s1 = () => detectGrossMarginDeviation(katmrFromGolden(), CONFIG) as SignalObject;
+const s1 = () => detectGrossMarginDeviation(katmrFromGolden(), CONFIG, MANUFACTURING) as SignalObject;
 
 /** A report with S2 (profit 250 mn, operating cash flow -150 mn, monetary gain 300 mn, in thousands) and S3. */
 function otherReport(): ParsedFiling {
@@ -174,7 +181,7 @@ test("a bank's TP / YP column part is kept", async () => {
 describe("S2 and S3", () => {
   test("their calculations round-trip too, with scale, shown text and publication time", async () => {
     const r = otherReport();
-    const s2 = detectCashProfitQualityDivergence(r, CONFIG) as SignalObject;
+    const s2 = detectCashProfitQualityDivergence(r, CONFIG, MANUFACTURING) as SignalObject;
     const s3 = detectRestatementTripwire(r, CONFIG) as SignalObject;
     await write([9_000_001], [s2, s3]);
     const key = { disclosure_id: 9_000_001, config_version: V };
@@ -206,7 +213,11 @@ describe("kept with the finding", () => {
 
   test("another config version keeps its own steps", async () => {
     await write([KATMR], [s1()]);
-    const other = detectGrossMarginDeviation(katmrFromGolden(), { ...CONFIG, version: "2027-01-01" }) as SignalObject;
+    const other = detectGrossMarginDeviation(
+      katmrFromGolden(),
+      { ...CONFIG, version: "2027-01-01" },
+      MANUFACTURING,
+    ) as SignalObject;
     await writeFindings(db, [KATMR], [other], { configVersion: "2027-01-01" });
     await writeFindings(db, [KATMR], [], { configVersion: "2027-01-01" });
     expect(await readCalculation(db, S1_KEY)).toEqual(s1().calculation);

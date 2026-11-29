@@ -188,6 +188,7 @@ export async function startServer(options: ServerOptions): Promise<VigilServer> 
           updated: u.rows.length,
           without_disclosure: u.missing,
           without_sector: u.without_sector.length,
+          reclassified: u.reclassified.length,
           sectors_read_at: u.sectors_read_at,
         });
       })

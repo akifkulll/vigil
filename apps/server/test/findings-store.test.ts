@@ -6,7 +6,7 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { DuckDBInstance } from "@duckdb/node-api";
 import { detectGrossMarginDeviation, type SignalObject } from "@vigil/core";
-import { CONFIG, katmrFromGolden } from "../../../packages/core/test/helpers.ts";
+import { CONFIG, katmrFromGolden, MANUFACTURING } from "../../../packages/core/test/helpers.ts";
 import { close, connect, type Database, loadFiling, removeReport, rows } from "../src/db.ts";
 import { findingRow, writeFindings } from "../src/findings-store.ts";
 import { migrate } from "../src/migrate.ts";
@@ -14,9 +14,10 @@ import { MIGRATIONS } from "../src/schema.ts";
 
 const KATMR = 1651411;
 const V = CONFIG.version;
-const s1 = () => detectGrossMarginDeviation(katmrFromGolden(), CONFIG) as SignalObject;
+const s1 = () => detectGrossMarginDeviation(katmrFromGolden(), CONFIG, MANUFACTURING) as SignalObject;
 /** S1 under a config with another version. */
-const s1At = (version: string) => detectGrossMarginDeviation(katmrFromGolden(), { ...CONFIG, version }) as SignalObject;
+const s1At = (version: string) =>
+  detectGrossMarginDeviation(katmrFromGolden(), { ...CONFIG, version }, MANUFACTURING) as SignalObject;
 
 const RULE_OF = {
   GROSS_MARGIN_DEVIATION: "gross_margin_change",

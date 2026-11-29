@@ -2,48 +2,37 @@
  * Rule-based findings (prototype, docs/VIGIL.md §9). Code names S1-S3; user-facing text calls them findings
  * ("bulgu"), never signals (docs/legal.md). Thresholds are prototype values pending the Phase 2 decisions.
  */
+import type { CompanyType, CompanyTypeEntry } from "./company-types.ts";
 import type { VigilConfig } from "./config.ts";
 import type { ParsedFiling, ParsedFinancialFact } from "./parser.ts";
 import { type Calculation, readValue } from "./provenance.ts";
 import { pyRound } from "./text.ts";
 
-/** Brokerages, investment holdings and similar issuers that file the general template (#37 tracks replacing this). */
-export const KNOWN_NON_REAL_SECTOR_TICKERS: ReadonlySet<string> = new Set([
-  "A1CAP",
-  "AKM",
-  "AKYHO",
-  "ATA",
-  "AVHOL",
-  "BLS",
-  "BRYAT",
-  "GEDIK",
-  "GLBMD",
-  "GLRYH",
-  "GOZDE",
-  "GRM",
-  "GRTHO",
-  "GSDHO",
-  "HEDEF",
-  "HUBVC",
-  "IHLAS",
-  "IHLGM",
-  "INFO",
-  "INVEO",
-  "ISGSY",
-  "ISMEN",
-  "KLRHO",
-  "MEKMD",
-  "MZHLD",
-  "NTHOL",
-  "OMD",
-  "OSMEN",
-  "PRDGS",
-  "RALYH",
-  "TERA",
-  "UNLU",
-  "VERTU",
-  "YKR",
-]);
+/**
+ * KAP's main sector for banks, insurers, brokerages, investment trusts and every holding and investment company
+ * (decision 0017). Its companies get no real-sector findings; holdings wait for their own methodology (#95).
+ */
+export const FINANCIAL_MAIN_SECTOR = "MALİ KURULUŞLAR";
+
+/**
+ * What a company is, for the real-sector rule (decision 0017): its KAP main sector, matched by `mkkMemberOid`; for a
+ * company KAP does not classify, its entry in `data/company-types.json` (#296); null when it has neither.
+ */
+export type CompanyClassification =
+  | { source: "kap_sector"; main_sector: string }
+  | { source: "company_types"; type: CompanyType }
+  | null;
+
+/** The classification of a company from its KAP main sector, or else its reviewed company-types entry. */
+export function classifyCompany(
+  mainSector: string | null,
+  mkkMemberOid: string | null,
+  types: ReadonlyMap<string, Pick<CompanyTypeEntry, "type">>,
+): CompanyClassification {
+  if (mainSector !== null && mainSector.trim() !== "") return { source: "kap_sector", main_sector: mainSector.trim() };
+  const entry = mkkMemberOid === null ? undefined : types.get(mkkMemberOid);
+  return entry === undefined ? null : { source: "company_types", type: entry.type };
+}
 
 export interface EvidenceItem {
   metric: string;
@@ -92,17 +81,23 @@ function indexFacts(filing: ParsedFiling): Map<string, ParsedFinancialFact> {
 const abs = (n: bigint) => (n < 0n ? -n : n);
 
 /**
- * Whether a filing comes from a real-sector (industrial, commercial, service) company rather than a financial
- * company, real estate investment trust or holding.
+ * Whether a filing is eligible for real-sector findings (decision 0017): the general template, a company that is not
+ * financial by its KAP main sector or its reviewed type, and financial-sector revenue (row 6) and cost (row 17) each at
+ * most the configured share of commercial revenue. The reason says why not, for the finding page.
  */
-export function isRealSectorFiling(filing: ParsedFiling, config: VigilConfig): [boolean, string] {
+export function isRealSectorFiling(
+  filing: ParsedFiling,
+  config: VigilConfig,
+  company: CompanyClassification,
+): [boolean, string] {
   if (filing.template_family !== "general") return [false, `template_family=${filing.template_family}`];
-  if (KNOWN_NON_REAL_SECTOR_TICKERS.has(filing.company_code))
-    return [false, "known_financial_or_investment_holding_ticker"];
-  if (filing.raw_ticker_group.includes("-") && filing.raw_ticker_group !== "KRDMA-KRDMB-KRDMD") {
-    return [false, `multi_ticker_financial_issuer=${filing.raw_ticker_group}`];
+  if (company === null) return [false, "company type not classified"];
+  if (company.source === "kap_sector" && company.main_sector === FINANCIAL_MAIN_SECTOR) {
+    return [false, `KAP main sector: ${FINANCIAL_MAIN_SECTOR}`];
   }
-  if (filing.company_code.endsWith("GYO") || filing.company_code.endsWith("GY")) return [false, "gyo_ticker_suffix"];
+  if (company.source === "company_types" && company.type !== "real_sector") {
+    return [false, `company type: ${company.type}`];
+  }
 
   // Financial-sector revenue or cost above the configured share of commercial revenue.
   const maxShare = config.real_sector.max_financial_row_share_of_revenue;
@@ -142,8 +137,12 @@ function evidence(metric: string, f: ParsedFinancialFact): EvidenceItem {
  * S1: 3-month commercial gross margin (row 5 / row 3) against the same quarter of the prior year, restated
  * (col-order-class-6 vs col-order-class-7). Thresholds: X and the revenue floor from the configuration (#69).
  */
-export function detectGrossMarginDeviation(filing: ParsedFiling, config: VigilConfig): SignalObject | null {
-  if (!isRealSectorFiling(filing, config)[0]) return null;
+export function detectGrossMarginDeviation(
+  filing: ParsedFiling,
+  config: VigilConfig,
+  company: CompanyClassification,
+): SignalObject | null {
+  if (!isRealSectorFiling(filing, config, company)[0]) return null;
   const { min_three_month_revenue_tl: minRevenueTl, x_min_abs_delta_bps: minAbsDeltaBps } = config.s1_gross_margin;
   const idx = indexFacts(filing);
   for (const role of INCOME_ROLES) {
@@ -235,8 +234,12 @@ export function detectGrossMarginDeviation(filing: ParsedFiling, config: VigilCo
  * `max_operating_cash_flow_ytd_tl` (the configuration, #69), with the
  * IAS 29 net monetary position (row 52) shown separately.
  */
-export function detectCashProfitQualityDivergence(filing: ParsedFiling, config: VigilConfig): SignalObject | null {
-  if (!isRealSectorFiling(filing, config)[0]) return null;
+export function detectCashProfitQualityDivergence(
+  filing: ParsedFiling,
+  config: VigilConfig,
+  company: CompanyClassification,
+): SignalObject | null {
+  if (!isRealSectorFiling(filing, config, company)[0]) return null;
   const { min_net_profit_ytd_tl: minNetProfitTl, max_operating_cash_flow_ytd_tl: maxOperatingCfTl } =
     config.s2_profit_cash;
   const idx = indexFacts(filing);

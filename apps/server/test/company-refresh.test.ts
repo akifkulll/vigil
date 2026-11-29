@@ -153,3 +153,22 @@ describe("refreshCompanyMetadata", () => {
     expect(u.rows).toEqual([]);
   });
 });
+
+describe("reclassified companies (#37)", () => {
+  const opts = (types = new Map<string, { type: "real_sector" | "financial" }>()) => ({
+    listDisclosures: async () => DISCLOSURES,
+    refreshSectors: async () => ({ reading: READING, fetched: false }),
+    findings: { companyTypes: types },
+  });
+
+  test("the companies whose classification changed are listed, once", async () => {
+    // Before: no company has a sector. After: TSTGN and TSTHD do; TSTBN has none and no reviewed type.
+    expect((await refreshCompanyMetadata(db, store, opts())).reclassified).toEqual(["TSTGN", "TSTHD"]);
+    expect((await refreshCompanyMetadata(db, store, opts())).reclassified).toEqual([]);
+  });
+
+  test("a company KAP does not classify is classified by its reviewed type once its member id is known", async () => {
+    const types = new Map([["c".repeat(32), { type: "financial" as const }]]);
+    expect((await refreshCompanyMetadata(db, store, opts(types))).reclassified).toEqual(["TSTBN", "TSTGN", "TSTHD"]);
+  });
+});

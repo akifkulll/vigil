@@ -12,7 +12,7 @@ import {
   isRealSectorFiling,
   parseConfig,
 } from "../src/index.ts";
-import { CONFIG, fact, filing, katmrFromGolden, periodFromLabel, REPO } from "./helpers.ts";
+import { CONFIG, fact, filing, katmrFromGolden, MANUFACTURING, periodFromLabel, REPO } from "./helpers.ts";
 
 /** A year-to-date column of a 2026/2 report. */
 const YTD = {
@@ -92,11 +92,11 @@ describe("the detectors use the configured values", () => {
   const katmr = katmrFromGolden(); // -2596 bps on 2026/2
 
   test("S1 fires on KATMR at X = 1,000 bps but not at X = 3,000", () => {
-    expect(detectGrossMarginDeviation(katmr, CONFIG)?.summary_metrics.delta_bps).toBe(-2596);
+    expect(detectGrossMarginDeviation(katmr, CONFIG, MANUFACTURING)?.summary_metrics.delta_bps).toBe(-2596);
     const strict = parse({ ...raw(), s1_gross_margin: { ...raw().s1_gross_margin, x_min_abs_delta_bps: 3000 } });
-    expect(detectGrossMarginDeviation(katmr, strict)).toBeNull();
+    expect(detectGrossMarginDeviation(katmr, strict, MANUFACTURING)).toBeNull();
     const at = parse({ ...raw(), s1_gross_margin: { ...raw().s1_gross_margin, x_min_abs_delta_bps: 2596 } });
-    expect(detectGrossMarginDeviation(katmr, at)).not.toBeNull();
+    expect(detectGrossMarginDeviation(katmr, at, MANUFACTURING)).not.toBeNull();
   });
 
   test("S1's revenue floor comes from the config", () => {
@@ -104,7 +104,7 @@ describe("the detectors use the configured values", () => {
       ...raw(),
       s1_gross_margin: { ...raw().s1_gross_margin, min_three_month_revenue_tl: 1_000_000_000_000 },
     });
-    expect(detectGrossMarginDeviation(katmr, high)).toBeNull();
+    expect(detectGrossMarginDeviation(katmr, high, MANUFACTURING)).toBeNull();
   });
 
   test("S2's profit floor and cash flow ceiling come from the config", () => {
@@ -132,18 +132,22 @@ describe("the detectors use the configured values", () => {
         }),
       ],
     });
-    expect(detectCashProfitQualityDivergence(f, CONFIG)?.summary_metrics.profit_minus_ocf_gap_tl).toBe(400_000_000n);
+    expect(detectCashProfitQualityDivergence(f, CONFIG, MANUFACTURING)?.summary_metrics.profit_minus_ocf_gap_tl).toBe(
+      400_000_000n,
+    );
     const s2 = raw().s2_profit_cash;
     expect(
       detectCashProfitQualityDivergence(
         f,
         parse({ ...raw(), s2_profit_cash: { ...s2, min_net_profit_ytd_tl: 300_000_000 } }),
+        MANUFACTURING,
       ),
     ).toBeNull();
     expect(
       detectCashProfitQualityDivergence(
         f,
         parse({ ...raw(), s2_profit_cash: { ...s2, max_operating_cash_flow_ytd_tl: -200_000_000 } }),
+        MANUFACTURING,
       ),
     ).toBeNull();
   });
@@ -168,9 +172,9 @@ describe("the detectors use the configured values", () => {
         }),
       ],
     });
-    expect(isRealSectorFiling(f, CONFIG)).toEqual([false, "material_financial_sector_revenue_row_6"]);
+    expect(isRealSectorFiling(f, CONFIG, MANUFACTURING)).toEqual([false, "material_financial_sector_revenue_row_6"]);
     const loose = parse({ ...raw(), real_sector: { max_financial_row_share_of_revenue: 0.1 } });
-    expect(isRealSectorFiling(f, loose)).toEqual([true, "real_sector"]);
+    expect(isRealSectorFiling(f, loose, MANUFACTURING)).toEqual([true, "real_sector"]);
   });
 });
 
