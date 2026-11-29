@@ -11,6 +11,7 @@ export * from "./parser.ts";
 export * from "./provenance.ts";
 export * from "./quality.ts";
 export * from "./result.ts";
+export * from "./row-map.ts";
 export * from "./signals.ts";
 export * from "./text.ts";
 export * from "./three-month.ts";
