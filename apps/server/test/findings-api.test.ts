@@ -163,7 +163,7 @@ describe("the list", () => {
     expect(rest as unknown).toEqual({
       id: GN2,
       rule: "gross_margin_change",
-      title: "Başlık TSTGN",
+      title: "Brüt kâr marjında çeyreklik değişim",
       company_code: "TSTGN",
       document_id: "9000001",
       year: 2026,

@@ -31,10 +31,15 @@ import {
 } from "./validation.ts";
 
 const SORT_FIELDS = ["size", "date"] as const;
+const FINDING_TITLES: Record<RuleId, string> = {
+  gross_margin_change: "Brüt kâr marjında çeyreklik değişim",
+  profit_cash_divergence: "Net kâr ile işletme nakit akışı arasındaki fark",
+  restated_comparatives: "Bilançoda geçmiş dönem değerlerinin yeniden düzenlenmesi",
+};
 
 const FINDINGS_SQL = `
 SELECT
-    f.id, f.rule, f.title, f.company_code, f.disclosure_id, f.year, f.quarter, f.size_value, f.size_unit,
+    f.id, f.rule, f.company_code, f.disclosure_id, f.year, f.quarter, f.size_value, f.size_unit,
     f.rank_score, f.summary, f.formula, f.config_version, strftime(f.created_at, '%Y-%m-%dT%H:%M:%SZ') AS created_at,
     r.template_family, r.raw_ticker_group, r.published_at
 FROM findings f
@@ -79,7 +84,7 @@ function toFinding(r: Record<string, unknown>): Finding {
   return {
     id: String(r.id),
     rule,
-    title: String(r.title),
+    title: FINDING_TITLES[rule],
     company_code: String(r.company_code),
     document_id: String(r.disclosure_id),
     year: Number(r.year),

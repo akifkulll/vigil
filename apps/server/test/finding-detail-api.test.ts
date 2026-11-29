@@ -62,8 +62,7 @@ describe("KATMR 2026/2 S1, the docs/API.md example", () => {
     expect(r.body).toMatchObject(example);
   });
 
-  // Fails until #392: the API returns the rule's internal title. Remove `.failing` with the fix.
-  test.failing("the title is the example's (#392)", async () => {
+  test("the title is the example's (#392)", async () => {
     expect((await call(`/findings/${ID}`)).body.title).toBe(documentedExample().title as string);
   });
 
