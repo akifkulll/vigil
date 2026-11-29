@@ -21,12 +21,13 @@ import { findingRoutes } from "./api/findings.ts";
 import { metaRoutes } from "./api/meta.ts";
 import { reportRoutes } from "./api/reports.ts";
 import { settingsRoutes } from "./api/settings.ts";
+import { type CompanyRefresh, refreshCompanyMetadata } from "./company-refresh.ts";
 import type { LinkResult } from "./corrections.ts";
 import { close, connect, type Database } from "./db.ts";
 import type { KapClient } from "./kap.ts";
 import { type PollResult, startPolling } from "./poller.ts";
 import { loadInto, type ProcessSummary, processPending } from "./processor.ts";
-import { WriteQueue } from "./queue.ts";
+import { QueueClosedError, WriteQueue } from "./queue.ts";
 import { type Reconciliation, startReconciling } from "./reconcile.ts";
 import type { PendingDownloads } from "./report-downloads.ts";
 import { defaultSettingsPath, readSettings, type StoredSettings } from "./settings.ts";
@@ -35,6 +36,10 @@ import { openStore, type Store, upgradeMessage } from "./zova.ts";
 
 /** How often the processor looks for pending reports besides after collector runs. */
 export const PROCESS_EVERY_MS = 60_000;
+/** How often the company metadata is refreshed when no new reports were loaded (#399). */
+export const COMPANIES_EVERY_MS = 24 * 3_600_000;
+/** How long to wait after a failed company metadata refresh before trying again. */
+export const COMPANIES_RETRY_MS = 3_600_000;
 /** How long shutdown waits for the work in progress before giving up. */
 export const SHUTDOWN_TIMEOUT_MS = 30_000;
 
@@ -56,6 +61,13 @@ export interface ServerOptions {
   collect?: boolean;
   /** Shared by the poller, the downloads and the reconciler, so the polite-access spacing (#199) holds across them. */
   kap?: KapClient;
+  /**
+   * Refreshes the company metadata (#399); `refreshCompanyMetadata` through KAP by default when the collector runs, off
+   * otherwise. Replaceable in tests.
+   */
+  refreshCompanies?: ((db: Database, store: Store, write: WriteQueue["add"]) => Promise<CompanyRefresh>) | null;
+  /** Current time; replaceable in tests. */
+  now?: () => Date;
   /** Extra API routes (#78). */
   routes?: Routes[];
   log?: Log;
@@ -79,6 +91,8 @@ export interface VigilServer {
   queue: WriteQueue;
   /** Resolves when the processor has nothing left to do (tests). */
   processed(): Promise<void>;
+  /** Resolves when no company metadata refresh is running (tests). */
+  companiesRefreshed(): Promise<void>;
   /** Run the processor now (or once more after the run in progress). */
   process(): void;
   stop(options?: { timeoutMs?: number }): Promise<StopResult>;
@@ -131,6 +145,8 @@ export async function startServer(options: ServerOptions): Promise<VigilServer> 
     again = false;
     processing = processPending(store, queue, { handle })
       .then((s: ProcessSummary) => {
+        // Newly loaded reports may be companies without metadata yet, or newer reports of known ones.
+        if (s.processed > 0) companiesDue = true;
         if (s.processed + s.failed + s.errors.length > 0) {
           log(s.errors.length > 0 ? "warn" : "info", "processed reports", {
             processed: s.processed,
@@ -143,13 +159,53 @@ export async function startServer(options: ServerOptions): Promise<VigilServer> 
       .catch((e) => log("error", "processor run failed", { error: describe(e) }))
       .finally(() => {
         processing = null;
+        refreshCompaniesIfDue();
         if (again && !stopping) runProcessor();
         else for (const r of idle.splice(0)) r();
       });
   };
+  // Company metadata (#399): after start-up, after a processor run that loaded reports, and once a day; one run at a
+  // time. The KAP reads run outside the write queue; only the update goes through it.
+  const now = options.now ?? (() => new Date());
+  const refreshCompanies =
+    options.refreshCompanies !== undefined
+      ? options.refreshCompanies
+      : options.collect === false
+        ? null
+        : (d: Database, s: Store, write: WriteQueue["add"]) =>
+            refreshCompanyMetadata(d, s, { kap: options.kap, write });
+  let companiesDue = true;
+  let companiesNextAt = 0;
+  let companiesRun: Promise<void> | null = null;
+  const refreshCompaniesIfDue = (): void => {
+    if (stopping || refreshCompanies === null || companiesRun !== null) return;
+    if (!companiesDue && now().getTime() < companiesNextAt) return;
+    companiesDue = false;
+    companiesRun = refreshCompanies(db, store, (name, fn) => queue.add(name, fn))
+      .then((u) => {
+        companiesNextAt = now().getTime() + COMPANIES_EVERY_MS;
+        log(u.missing.length > 0 ? "warn" : "info", "company metadata refreshed", {
+          updated: u.rows.length,
+          without_disclosure: u.missing,
+          without_sector: u.without_sector.length,
+          sectors_read_at: u.sectors_read_at,
+        });
+      })
+      .catch((e) => {
+        companiesNextAt = now().getTime() + COMPANIES_RETRY_MS;
+        if (!(e instanceof QueueClosedError)) log("warn", "company metadata refresh failed", { error: describe(e) });
+      })
+      .finally(() => {
+        companiesRun = null;
+        // Reports loaded during this run were not in it.
+        if (companiesDue) refreshCompaniesIfDue();
+      });
+  };
+
   let cancelTimer: () => void = () => {};
   const tick = () => {
     runProcessor();
+    refreshCompaniesIfDue();
     if (!stopping) cancelTimer = schedule(tick, PROCESS_EVERY_MS);
   };
 
@@ -230,6 +286,8 @@ export async function startServer(options: ServerOptions): Promise<VigilServer> 
         ["collector", () => Promise.all(collectors.map((c) => c.stop()))],
         // Closing the queue makes the processor's next job fail with QueueClosedError, which ends its run.
         ["processor", () => Promise.all([queue.close(), processing ?? Promise.resolve()])],
+        // It reads the archive (the sector reading); its update finds the queue closed and is dropped.
+        ["company metadata", () => companiesRun ?? Promise.resolve()],
         ["api", () => api.stop()],
       ];
       const pending = new Set(steps.map(([name]) => name));
@@ -269,6 +327,7 @@ export async function startServer(options: ServerOptions): Promise<VigilServer> 
     db,
     queue,
     processed: () => (processing === null && !again ? Promise.resolve() : new Promise<void>((r) => idle.push(r))),
+    companiesRefreshed: () => companiesRun ?? Promise.resolve(),
     process: runProcessor,
     stop,
   };

@@ -4,16 +4,14 @@
  *   bun run companies                         # data/vigil.zova and data/vigil.duckdb
  *   bun run companies data data/vigil.duckdb
  *
- * Asks KAP for the financial-report disclosures of the days the companies' latest reports were published (#163), and
+ * The running server does the same by itself (#399). Asks KAP for the financial-report disclosures of the days the companies' latest reports were published (#163), and
  * uses the sector classification in the archive, read again if it is a day old (#295). Prints the companies updated,
  * those without a disclosure (no member id) and those KAP does not classify. Exits 1 if a company has no member id,
  * KAP cannot be read, or the archive or database cannot be opened; 2 for wrong arguments.
  */
 import { join } from "node:path";
-import { latestReports, publicationRange, updateCompanies } from "../companies.ts";
+import { refreshCompanyMetadata } from "../company-refresh.ts";
 import { close, connect, type Database } from "../db.ts";
-import { listDisclosures } from "../disclosures.ts";
-import { refreshSectors } from "../sectors.ts";
 import { migrateStore } from "../store-schema.ts";
 import { openStore, type Store, upgradeMessage } from "../zova.ts";
 
@@ -37,14 +35,10 @@ let code = 0;
 try {
   migrateStore(store);
   db = await connect(dbPath);
-  const latest = await latestReports(db);
-  const range = publicationRange(latest);
-  const disclosures = range === null ? [] : await listDisclosures({ ...range, classes: ["FR"] });
-  const { reading } = await refreshSectors(store);
-  const u = await updateCompanies(db, disclosures, reading);
+  const u = await refreshCompanyMetadata(db, store);
   console.log(
     `Companies: ${u.rows.length} updated, ${u.missing.length} without a disclosure, ` +
-      `${u.without_sector.length} without a KAP sector (sectors read ${reading.read_at})`,
+      `${u.without_sector.length} without a KAP sector (sectors read ${u.sectors_read_at})`,
   );
   if (u.missing.length > 0) console.log(`  without a disclosure: ${u.missing.join(", ")}`);
   if (u.without_sector.length > 0) console.log(`  without a KAP sector: ${u.without_sector.join(", ")}`);

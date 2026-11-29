@@ -3,11 +3,12 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import type { CompanyRefresh } from "../src/company-refresh.ts";
 import { close, rows } from "../src/db.ts";
 import { emit } from "../src/events.ts";
 import { KapClient } from "../src/kap.ts";
 import { storeRawFile } from "../src/raw-files.ts";
-import { type LogLevel, startServer, type VigilServer } from "../src/server.ts";
+import { COMPANIES_EVERY_MS, COMPANIES_RETRY_MS, type LogLevel, startServer, type VigilServer } from "../src/server.ts";
 import { SettingsError } from "../src/settings.ts";
 import { migrateStore } from "../src/store-schema.ts";
 import { openStore, type Store, StoreError } from "../src/zova.ts";
@@ -203,5 +204,101 @@ describe("graceful shutdown (#198)", () => {
     close(server.db);
     server.store.close();
     server = null;
+  });
+});
+
+describe("company metadata (#399)", () => {
+  const result = (codes: string[]): CompanyRefresh => ({
+    rows: codes.map((c) => ({ company_code: c }) as CompanyRefresh["rows"][number]),
+    missing: [],
+    without_sector: [],
+    sectors_read_at: "2026-11-29T06:00:00.000Z",
+  });
+
+  test("off when the collector is off and no refresh is given", async () => {
+    server = await start();
+    await server.processed();
+    await server.companiesRefreshed();
+    expect(logs.some((l) => l.message.startsWith("company metadata"))).toBe(false);
+  });
+
+  test("at start-up, after a run that loaded reports, then once a day; the update goes through the write queue", async () => {
+    let clock = Date.parse("2026-11-29T08:00:00Z");
+    const calls: { reports: number[]; through: string[] }[] = [];
+    server = await startServer({
+      dataDir,
+      port: 0,
+      collect: false,
+      log,
+      schedule,
+      now: () => new Date(clock),
+      refreshCompanies: async (db, _store, write) => {
+        const through: string[] = [];
+        const reports = await write("update company metadata", async () => {
+          through.push("queue");
+          return (await rows(db, "SELECT disclosure_id FROM reports ORDER BY 1")).map((r) => Number(r.disclosure_id));
+        });
+        calls.push({ reports, through });
+        return result(reports.map(String));
+      },
+    });
+    await server.processed();
+    await server.companiesRefreshed();
+    expect(calls).toEqual([{ reports: [], through: ["queue"] }]);
+
+    putReport(server.store, 1_000_001);
+    server.process();
+    await server.processed();
+    await server.companiesRefreshed();
+    expect(calls.map((c) => c.reports)).toEqual([[], [1_000_001]]);
+    expect(logs.find((l) => l.message === "company metadata refreshed")?.fields.updated).toBe(0);
+
+    // A tick with nothing new before a day has passed does nothing; after a day it refreshes.
+    const tick = () => timers.find((t) => t.ms === 60_000)?.fn();
+    clock += COMPANIES_EVERY_MS - 1;
+    tick();
+    await server.processed();
+    await server.companiesRefreshed();
+    expect(calls).toHaveLength(2);
+    clock += 1;
+    tick();
+    await server.processed();
+    await server.companiesRefreshed();
+    expect(calls).toHaveLength(3);
+  });
+
+  test("a failure is logged, the API keeps serving, and it is tried again an hour later", async () => {
+    let clock = Date.parse("2026-11-29T08:00:00Z");
+    let attempts = 0;
+    server = await startServer({
+      dataDir,
+      port: 0,
+      collect: false,
+      log,
+      schedule,
+      now: () => new Date(clock),
+      refreshCompanies: async () => {
+        attempts += 1;
+        if (attempts === 1) throw new Error("KAP is not answering");
+        return result([]);
+      },
+    });
+    await server.processed();
+    await server.companiesRefreshed();
+    expect(logs.find((l) => l.message === "company metadata refresh failed")?.fields.error).toContain("not answering");
+    expect((await fetch(`${server.url}/v1/ready`)).status).toBe(200);
+
+    const tick = () => timers.find((t) => t.ms === 60_000)?.fn();
+    clock += COMPANIES_RETRY_MS - 1;
+    tick();
+    await server.processed();
+    await server.companiesRefreshed();
+    expect(attempts).toBe(1);
+    clock += 1;
+    tick();
+    await server.processed();
+    await server.companiesRefreshed();
+    expect(attempts).toBe(2);
+    expect(logs.some((l) => l.message === "company metadata refreshed")).toBe(true);
   });
 });
