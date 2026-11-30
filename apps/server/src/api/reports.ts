@@ -21,12 +21,14 @@ import { type Database, rows } from "../db.ts";
 import { ApiError, type Routes } from "./app.ts";
 import { parseDocumentId } from "./validation.ts";
 
-interface StoredFact {
+export interface StoredFact {
   row_id: string;
   column_class: string;
+  role_code: string;
   label_tr: string;
   period_type: string;
   period_label: string;
+  is_comparative: boolean;
   period_start: string | null;
   period_end: string | null;
   raw_value: bigint;
@@ -34,7 +36,7 @@ interface StoredFact {
   normalized_value_tl: bigint;
 }
 
-interface ReportMeta {
+export interface ReportMeta {
   document_id: string;
   company_code: string;
   year: number;
@@ -52,7 +54,7 @@ function apiConsolidation(asFiled: string): Consolidation {
   return consolidation(asFiled) === "consolidated" ? "consolidated" : "solo";
 }
 
-function factPeriod(f: StoredFact): Period | undefined {
+export function factPeriod(f: StoredFact): Period | undefined {
   if (f.period_end === null) return undefined;
   const currency_part: CurrencyPart = f.period_type.endsWith("_TP")
     ? "tp"
@@ -93,7 +95,7 @@ function factSource(meta: ReportMeta, f: StoredFact): Source {
   };
 }
 
-function factValue(meta: ReportMeta, f: StoredFact): Value {
+export function factValue(meta: ReportMeta, f: StoredFact): Value {
   const period = factPeriod(f);
   return {
     status: "ok",
@@ -191,36 +193,71 @@ function reportQuality(factCount: number, checks: readonly Check[]): Quality {
   return "not_checked";
 }
 
+/** The report's metadata; `not_found` when no report has this id. */
+export async function loadReportMeta(db: Database, documentId: string): Promise<ReportMeta> {
+  const [reportRow] = await rows(
+    db,
+    `SELECT disclosure_id, company_code, year, quarter, consolidation_type, template_family, scale_unit,
+            scale_multiplier::VARCHAR AS scale_multiplier, fact_count,
+            strftime(published_at, '%Y-%m-%dT%H:%M:%S') AS published_at
+     FROM reports WHERE disclosure_id = $1`,
+    [BigInt(documentId)],
+  );
+  if (reportRow === undefined) {
+    throw new ApiError("not_found", `Rapor bulunamadı: ${documentId}`, { document_id: documentId });
+  }
+  return {
+    document_id: String(reportRow.disclosure_id),
+    company_code: String(reportRow.company_code),
+    year: Number(reportRow.year),
+    quarter: Number(reportRow.quarter),
+    consolidation: apiConsolidation(String(reportRow.consolidation_type)),
+    template: String(reportRow.template_family) as Template,
+    scale: String(reportRow.scale_unit),
+    scale_multiplier: BigInt(String(reportRow.scale_multiplier)),
+    fact_count: Number(reportRow.fact_count),
+    published_at: reportRow.published_at === null ? null : istanbulToUtc(String(reportRow.published_at)),
+    url: kapUrl(documentId),
+  };
+}
+
+/** The report's facts; `statementTypes` keeps those of some statements only (`facts.statement_type`). */
+export async function loadFacts(db: Database, id: bigint, statementTypes?: readonly string[]): Promise<StoredFact[]> {
+  const types = statementTypes ?? [];
+  const placeholders = types.map((_, i) => `$${i + 2}`).join(", ") || "NULL";
+  const only = statementTypes === undefined ? "" : ` AND statement_type IN (${placeholders})`;
+  const factRows = await rows(
+    db,
+    `SELECT row_id, column_class, role_code, label_tr, period_type, period_label, is_comparative,
+            strftime(period_start, '%Y-%m-%d') AS period_start,
+            strftime(period_end, '%Y-%m-%d') AS period_end,
+            raw_value::VARCHAR AS raw_value, scale_unit,
+            normalized_value_tl::VARCHAR AS normalized_value_tl
+     FROM facts WHERE disclosure_id = $1${only}`,
+    [id, ...types],
+  );
+  return factRows.map((f) => ({
+    row_id: String(f.row_id),
+    column_class: String(f.column_class),
+    role_code: String(f.role_code),
+    label_tr: String(f.label_tr),
+    period_type: String(f.period_type),
+    period_label: String(f.period_label),
+    is_comparative: Boolean(f.is_comparative),
+    period_start: f.period_start === null ? null : String(f.period_start),
+    period_end: f.period_end === null ? null : String(f.period_end),
+    raw_value: BigInt(String(f.raw_value)),
+    scale_unit: String(f.scale_unit),
+    normalized_value_tl: BigInt(String(f.normalized_value_tl)),
+  }));
+}
+
 export function reportRoutes(db: Database): Routes {
   return (v1) => {
     v1.get("/reports/:document_id", async (c) => {
       const documentId = parseDocumentId(c.req.param("document_id"));
       const id = BigInt(documentId);
-      const [reportRow] = await rows(
-        db,
-        `SELECT disclosure_id, company_code, year, quarter, consolidation_type, template_family, scale_unit,
-                scale_multiplier::VARCHAR AS scale_multiplier, fact_count,
-                strftime(published_at, '%Y-%m-%dT%H:%M:%S') AS published_at
-         FROM reports WHERE disclosure_id = $1`,
-        [id],
-      );
-      if (reportRow === undefined) {
-        throw new ApiError("not_found", `Rapor bulunamadı: ${documentId}`, { document_id: documentId });
-      }
-
-      const meta: ReportMeta = {
-        document_id: String(reportRow.disclosure_id),
-        company_code: String(reportRow.company_code),
-        year: Number(reportRow.year),
-        quarter: Number(reportRow.quarter),
-        consolidation: apiConsolidation(String(reportRow.consolidation_type)),
-        template: String(reportRow.template_family) as Template,
-        scale: String(reportRow.scale_unit),
-        scale_multiplier: BigInt(String(reportRow.scale_multiplier)),
-        fact_count: Number(reportRow.fact_count),
-        published_at: reportRow.published_at === null ? null : istanbulToUtc(String(reportRow.published_at)),
-        url: kapUrl(documentId),
-      };
+      const meta = await loadReportMeta(db, documentId);
 
       const checkRows = await rows(
         db,
@@ -233,32 +270,8 @@ export function reportRoutes(db: Database): Routes {
         [id],
       );
 
-      const factRows = await rows(
-        db,
-        `SELECT row_id, column_class, label_tr, period_type, period_label,
-                strftime(period_start, '%Y-%m-%d') AS period_start,
-                strftime(period_end, '%Y-%m-%d') AS period_end,
-                raw_value::VARCHAR AS raw_value, scale_unit,
-                normalized_value_tl::VARCHAR AS normalized_value_tl
-         FROM facts WHERE disclosure_id = $1`,
-        [id],
-      );
       const factMap = new Map<string, StoredFact>();
-      for (const f of factRows) {
-        const stored: StoredFact = {
-          row_id: String(f.row_id),
-          column_class: String(f.column_class),
-          label_tr: String(f.label_tr),
-          period_type: String(f.period_type),
-          period_label: String(f.period_label),
-          period_start: f.period_start === null ? null : String(f.period_start),
-          period_end: f.period_end === null ? null : String(f.period_end),
-          raw_value: BigInt(String(f.raw_value)),
-          scale_unit: String(f.scale_unit),
-          normalized_value_tl: BigInt(String(f.normalized_value_tl)),
-        };
-        factMap.set(`${stored.row_id}|${stored.column_class}`, stored);
-      }
+      for (const f of await loadFacts(db, id)) factMap.set(`${f.row_id}|${f.column_class}`, f);
 
       const checks: Check[] = checkRows.map((r) => {
         const leftSource = r.left_source === null ? null : String(r.left_source);

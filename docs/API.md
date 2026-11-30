@@ -219,7 +219,13 @@ Every error has the same shape and an HTTP status:
 
 ### Statement
 
-`statement` is `balance_sheet`, `income_statement`, `comprehensive_income`, `cash_flow` or `equity_changes`. `view=cumulative` (default) or `three_month` for income and cash flow; 3-month values come from the 3-month columns as filed, never computed in the browser.
+`statement` is `balance_sheet`, `income_statement`, `comprehensive_income`, `cash_flow` or `equity_changes`. `view=cumulative` (default) or `three_month` for income and cash flow; 3-month values come from the 3-month columns as filed, never computed in the browser. `three_month` on the balance sheet or the statement of changes in equity is `invalid_request`. Cash flow is filed cumulative only, so its 3-month view is empty.
+
+- `columns` are the statement's columns that have a value, in filed order; `comparative` marks a prior period's column.
+- `rows` are the rows with at least one value, in row order; a column the row leaves empty is `not_reported`. Every other value has its `source`.
+- The filing has no indentation. Totals and subtotals are written in capitals (`TOPLAM VARLIKLAR`, `BRÜT KAR (ZARAR)`): they are `subtotal`, level 0, and the line items are level 1.
+- `cash_flow` holds the direct and the indirect method roles, whichever the filing has. `equity_changes` is empty until the parser reads that statement.
+- A statement the filing does not have gives empty `columns` and `rows`, not an error.
 
 ```json
 {
