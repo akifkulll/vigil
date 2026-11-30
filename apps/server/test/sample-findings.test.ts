@@ -3,7 +3,11 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+
 import { close, connect } from "../src/db.ts";
+
+/** The CLI under test, found from this file so the tests run from the repository root or from apps/server. */
+const CLI = join(import.meta.dir, "..", "src", "cli", "sample-findings.ts");
 
 // Independent hashing to avoid using production code for verification
 function sha256(data: string | Uint8Array): string {
@@ -116,12 +120,9 @@ describe("sample-findings CLI", () => {
   }
 
   function runCli(args: string[] = []) {
-    const result = Bun.spawnSync(
-      ["bun", "apps/server/src/cli/sample-findings.ts", "--db", dbPath, "--out", outDir, ...args],
-      {
-        env: { ...process.env, VIGIL_CONFIG: configPath },
-      },
-    );
+    const result = Bun.spawnSync(["bun", CLI, "--db", dbPath, "--out", outDir, ...args], {
+      env: { ...process.env, VIGIL_CONFIG: configPath },
+    });
     return result;
   }
 
