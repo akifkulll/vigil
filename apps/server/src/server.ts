@@ -17,6 +17,7 @@
 import { join } from "node:path";
 import { createApp, DEFAULT_PORT, type Routes, type RunningServer, serve } from "./api/app.ts";
 import { companyRoutes } from "./api/companies.ts";
+import { Downloads, downloadRoutes } from "./api/downloads.ts";
 import { findingRoutes } from "./api/findings.ts";
 import { metaRoutes } from "./api/meta.ts";
 import { metricRoutes } from "./api/metrics.ts";
@@ -29,6 +30,7 @@ import { close, connect, type Database } from "./db.ts";
 import type { KapClient } from "./kap.ts";
 import { type PollResult, startPolling } from "./poller.ts";
 import { loadInto, type ProcessSummary, processPending } from "./processor.ts";
+import { quarterDownloads } from "./quarter-downloads.ts";
 import { QueueClosedError, WriteQueue } from "./queue.ts";
 import { type Reconciliation, startReconciling } from "./reconcile.ts";
 import type { PendingDownloads } from "./report-downloads.ts";
@@ -213,6 +215,7 @@ export async function startServer(options: ServerOptions): Promise<VigilServer> 
   };
 
   const collectors: { stop: () => Promise<void> }[] = [];
+  let downloads: Downloads | null = null;
   let api: RunningServer;
   try {
     tick();
@@ -253,9 +256,20 @@ export async function startServer(options: ServerOptions): Promise<VigilServer> 
         }),
       );
     }
+    // The first download of the chosen quarters (#206, #227); the processor loads what it stored.
+    downloads = new Downloads(store, {
+      kap: options.kap,
+      rawDir: join(dataDir, "raw"),
+      now,
+      onFinished: () => runProcessor(),
+      onError: (e) => log("error", "quarter download failed", { error: describe(e) }),
+    });
+    // A download stopped by the last shutdown continues (#206).
+    if (options.collect !== false && quarterDownloads(store).some((q) => q.status !== "done")) downloads.start([]);
     const app = createApp({
       routes: [
         companyRoutes(db, { store }),
+        downloadRoutes(downloads),
         findingRoutes(db),
         metaRoutes({ db }),
         metricRoutes(db),
@@ -289,6 +303,7 @@ export async function startServer(options: ServerOptions): Promise<VigilServer> 
       log("info", "shutting down");
       const steps: [string, () => Promise<unknown>][] = [
         ["collector", () => Promise.all(collectors.map((c) => c.stop()))],
+        ["downloads", () => downloads?.stop() ?? Promise.resolve()],
         // Closing the queue makes the processor's next job fail with QueueClosedError, which ends its run.
         ["processor", () => Promise.all([queue.close(), processing ?? Promise.resolve()])],
         // It reads the archive (the sector reading); its update finds the queue closed and is dropped.

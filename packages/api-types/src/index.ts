@@ -335,6 +335,12 @@ export interface DownloadRequest {
   quarters: string[];
 }
 
+/** The answer to `POST /v1/downloads`: the quarters that were new, and whether a download is running. */
+export interface DownloadStarted {
+  added: string[];
+  running: boolean;
+}
+
 export type DownloadEvent =
   | { type: "progress"; quarter: string; done: number; total: number }
   | { type: "error"; quarter: string; file: string | null; message: string }

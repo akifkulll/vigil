@@ -266,6 +266,28 @@ Every error has the same shape and an HTTP status:
 - **Not computable:** the metric carries its `reason`, with `needs` listing the missing data, and the inputs it had.
 - `period_end` is the latest period end among the metrics, `null` when the report has none.
 
+### Downloads
+
+`POST /v1/downloads` with `{ "quarters": ["2026-1", "2026-2"] }` chooses the quarters and starts their bulk download (#206). The answer is `202` with `{ "added": ["2026-1", "2026-2"], "running": true }`; `added` lists the quarters that were not chosen before.
+
+- Quarters are downloaded oldest first, one at a time.
+- Quarters posted while a download runs are downloaded right after it.
+- A quarter that is not `YYYY-Q`, or is before 2009-1, is `invalid_request`, and nothing is chosen.
+
+`GET /v1/downloads/events` is a server-sent event stream. Each event has an `id`, the event name is its `type`, and the data is a `DownloadEvent`:
+
+```
+id: 3
+event: progress
+data: {"type":"progress","quarter":"2026-1","done":2,"total":2}
+```
+
+- `progress`: files of the quarter stored so far, and its total. While the zip is downloading it is 0 of 0.
+- `error`: why a quarter failed or is incomplete.
+- `done`: the quarter finished, with the files stored and failed (lost included).
+
+A reconnecting client sends `Last-Event-ID` and gets the events after it, then the live ones; `EventSource` does this by itself, and `?after={id}` does the same. The last 1,000 events are kept in memory. A restart keeps the chosen quarters and continues the download, but not the events of the previous process.
+
 ### Finding (list item)
 
 ```json
