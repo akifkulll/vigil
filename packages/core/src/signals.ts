@@ -6,6 +6,7 @@ import type { CompanyType, CompanyTypeEntry } from "./company-types.ts";
 import type { VigilConfig } from "./config.ts";
 import type { ParsedFiling, ParsedFinancialFact } from "./parser.ts";
 import { type Calculation, readValue } from "./provenance.ts";
+import { canonicalFact, defaultRowMaps, resolveRows } from "./row-map.ts";
 import { pyRound } from "./text.ts";
 
 /**
@@ -101,11 +102,13 @@ export function isRealSectorFiling(
 
   // Financial-sector revenue or cost above the configured share of commercial revenue.
   const maxShare = config.real_sector.max_financial_row_share_of_revenue;
-  const idx = indexFacts(filing);
+  // By canonical item, not row number (#408); the reasons keep the 2026/2 row numbers they have always named.
+  const rows = resolveRows(filing, defaultRowMaps());
   for (const role of INCOME_ROLES) {
-    const rev = idx.get(`${role}|3|col-order-class-4`);
-    const finRev = idx.get(`${role}|6|col-order-class-4`);
-    const finCost = idx.get(`${role}|17|col-order-class-4`);
+    const get = (item: string) => canonicalFact(filing, rows, item, "col-order-class-4", [role]);
+    const rev = get("revenue");
+    const finRev = get("finance_sector_revenue");
+    const finCost = get("finance_sector_cost");
     // As in the original implementation: the threshold share * revenue is a double; values stay below 2^53.
     const revVal = rev ? Number(abs(rev.normalized_value_tl)) : 0;
     const material = (f: ParsedFinancialFact) => revVal === 0 || Number(abs(f.normalized_value_tl)) > maxShare * revVal;
@@ -134,7 +137,7 @@ function evidence(metric: string, f: ParsedFinancialFact): EvidenceItem {
 }
 
 /**
- * S1: 3-month commercial gross margin (row 5 / row 3) against the same quarter of the prior year, restated
+ * S1: 3-month commercial gross margin (gross_profit_commercial / revenue; rows 5 and 3 in 2026/2) against the same quarter of the prior year, restated
  * (col-order-class-6 vs col-order-class-7). Thresholds: X and the revenue floor from the configuration (#69).
  */
 export function detectGrossMarginDeviation(
@@ -144,15 +147,16 @@ export function detectGrossMarginDeviation(
 ): SignalObject | null {
   if (!isRealSectorFiling(filing, config, company)[0]) return null;
   const { min_three_month_revenue_tl: minRevenueTl, x_min_abs_delta_bps: minAbsDeltaBps } = config.s1_gross_margin;
-  const idx = indexFacts(filing);
+  // Rows by canonical item, not by number (#408): numbers shift between periods and variants.
+  const rows = resolveRows(filing, defaultRowMaps());
   for (const role of INCOME_ROLES) {
-    const get = (row: string, col: string) => idx.get(`${role}|${row}|${col}`);
-    const revC = get("3", "col-order-class-6");
-    const revP = get("3", "col-order-class-7");
-    const cogsC = get("4", "col-order-class-6");
-    const cogsP = get("4", "col-order-class-7");
-    const gpC = get("5", "col-order-class-6");
-    const gpP = get("5", "col-order-class-7");
+    const get = (item: string, col: string) => canonicalFact(filing, rows, item, col, [role]);
+    const revC = get("revenue", "col-order-class-6");
+    const revP = get("revenue", "col-order-class-7");
+    const cogsC = get("cost_of_sales", "col-order-class-6");
+    const cogsP = get("cost_of_sales", "col-order-class-7");
+    const gpC = get("gross_profit_commercial", "col-order-class-6");
+    const gpP = get("gross_profit_commercial", "col-order-class-7");
     if (!(revC && revP && cogsC && cogsP && gpC && gpP)) continue;
     if (cogsC.normalized_value_tl === 0n || cogsP.normalized_value_tl === 0n) continue;
     if (revC.normalized_value_tl < minRevenueTl || revP.normalized_value_tl < minRevenueTl) continue;

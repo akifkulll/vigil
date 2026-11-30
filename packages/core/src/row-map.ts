@@ -158,6 +158,14 @@ export function loadRowMaps(dir: string | URL = ROW_MAPS_DIR): RowMaps {
   return { entries, items, byRole };
 }
 
+let cached: RowMaps | null = null;
+
+/** The repository's maps, read once. */
+export function defaultRowMaps(): RowMaps {
+  cached ??= loadRowMaps();
+  return cached;
+}
+
 export interface ResolvedRow {
   item: string;
   /** The filing's row id, e.g. `general_role_310003-row-3`. */

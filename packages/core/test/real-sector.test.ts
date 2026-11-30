@@ -28,6 +28,7 @@ const general = (overrides: Partial<Parameters<typeof filing>[0]> = {}, financia
         role_code: "310003",
         statement_type: "INCOME_STATEMENT",
         row_id: "general_role_310003-row-3",
+        label_tr: "Hasılat",
         normalized_value_tl: 1_000n,
       }),
       ...(financialRevenue === 0n
@@ -37,6 +38,7 @@ const general = (overrides: Partial<Parameters<typeof filing>[0]> = {}, financia
               role_code: "310003",
               statement_type: "INCOME_STATEMENT",
               row_id: "general_role_310003-row-6",
+              label_tr: "Finans Sektörü Faaliyetleri Hasılatı",
               normalized_value_tl: financialRevenue,
             }),
           ]),
