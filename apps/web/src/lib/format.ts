@@ -24,8 +24,17 @@ function formatDecimal(coefficient: bigint, fractionDigits: number, prefix = "")
 
 /** Format a whole-TL amount, retaining its precision in the requested scale. */
 export function formatAmount(amount: bigint, scale: AmountScale = "tl"): string {
-  const { fractionDigits, unit } = amountScales[scale];
-  return `${formatDecimal(amount, fractionDigits)} ${unit}`;
+  return `${formatAmountNumber(amount, scale)} ${amountUnit(scale)}`;
+}
+
+/** The number of `formatAmount` without its unit, for tables that show the unit once (#237). */
+export function formatAmountNumber(amount: bigint, scale: AmountScale = "tl"): string {
+  return formatDecimal(amount, amountScales[scale].fractionDigits);
+}
+
+/** The unit of a scale: `TL`, `bin TL`, `milyon TL`. */
+export function amountUnit(scale: AmountScale): string {
+  return amountScales[scale].unit;
 }
 
 /** Format a decimal ratio from the API as a percentage. */

@@ -11,7 +11,7 @@
 import type { Source, Value } from "@vigil/api-types";
 import { useId } from "react";
 import { formatDateRange, formatPeriod } from "../lib/format.ts";
-import { formatValue, statementOfTable } from "../lib/values.ts";
+import { formatValue, statementOfTable, type ValueFormat } from "../lib/values.ts";
 
 /** `2026-08-17T16:05:18Z` -> `17.08.2026 19:05` in Istanbul time, as KAP shows it. */
 function publishedText(at: string): string {
@@ -99,16 +99,18 @@ function Details({ value }: { value: Value }) {
 }
 
 /** A value that opens its source. `label` names it for screen readers, e.g. the row and column. */
-export function SourcedValue({ value, label }: { value: Value; label: string }) {
+export function SourcedValue({ value, label, format }: { value: Value; label: string; format?: ValueFormat }) {
   const id = useId();
-  const text = formatValue(value);
+  const text = formatValue(value, format);
+  // Screen readers get the unit even when the table shows it once.
+  const spoken = formatValue(value, { ...format, bare: false });
   return (
     <>
       <button
         type="button"
         className="sourced-value"
         popoverTarget={id}
-        aria-label={`${label}: ${text}, kaynağı göster`}
+        aria-label={`${label}: ${spoken}, kaynağı göster`}
         data-status={value.status}
       >
         {text}

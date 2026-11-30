@@ -240,6 +240,47 @@ main {
   font-weight: var(--font-weight-heading);
 }
 
+/* Financial statement table (#237): amounts right-aligned, totals bold, line items indented. */
+.statement-table caption {
+  padding: var(--space-3) var(--space-4);
+  font-weight: var(--font-weight-heading);
+  text-align: start;
+}
+
+.statement-scale {
+  color: var(--color-muted);
+  font-weight: normal;
+}
+
+.statement-table .statement-amount {
+  text-align: end;
+  white-space: nowrap;
+}
+
+.statement-period,
+.statement-dates {
+  display: block;
+}
+
+.statement-dates {
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+  font-weight: normal;
+}
+
+.statement-table tbody th {
+  font-weight: normal;
+}
+
+.statement-label[data-level="1"] {
+  padding-inline-start: var(--space-8);
+}
+
+.statement-subtotal th,
+.statement-subtotal td {
+  font-weight: var(--font-weight-heading);
+}
+
 .tabs {
   display: grid;
   gap: var(--space-4);
@@ -282,6 +323,13 @@ main {
 .sourced-value[data-status="not_reported"],
 .sourced-value[data-status="not_computable"] {
   color: var(--color-muted);
+}
+
+/* A popover inside a table cell does not take the cell's alignment, wrapping or weight. */
+.sourced-value + .popover {
+  font-weight: normal;
+  text-align: start;
+  white-space: normal;
 }
 
 .source-details {

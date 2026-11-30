@@ -3,7 +3,13 @@
  * pages can call them directly (a function exported from a "use client" module cannot be called on the server).
  */
 import type { Value } from "@vigil/api-types";
-import { formatAmount, formatPercentage, formatPercentagePoints } from "./format.ts";
+import {
+  type AmountScale,
+  formatAmount,
+  formatAmountNumber,
+  formatPercentage,
+  formatPercentagePoints,
+} from "./format.ts";
 
 /** The statement a KAP table holds, from its role code (`general_role_310003` -> income statement). */
 export function statementOfTable(table: string): string {
@@ -17,13 +23,20 @@ export function statementOfTable(table: string): string {
   return table;
 }
 
+export interface ValueFormat {
+  /** Amounts in TL, thousand or million TL. */
+  scale?: AmountScale;
+  /** Leave the amount's unit out, when a table shows it once. */
+  bare?: boolean;
+}
+
 /** The value as text: amounts in TL, ratios as percentages, basis points as percentage points. */
-export function formatValue(value: Value): string {
+export function formatValue(value: Value, { scale = "tl", bare = false }: ValueFormat = {}): string {
   if (value.status === "not_reported") return "—";
   if (value.status === "not_computable") return "Hesaplanamaz";
   switch (value.unit) {
     case "TRY":
-      return formatAmount(BigInt(value.value));
+      return bare ? formatAmountNumber(BigInt(value.value), scale) : formatAmount(BigInt(value.value), scale);
     case "ratio":
       return formatPercentage(value.value);
     case "bps":
