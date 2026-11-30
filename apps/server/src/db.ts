@@ -163,6 +163,18 @@ export async function connect(dbPath: string): Promise<Database> {
   return { instance, con };
 }
 
+/** Open an existing database without migrations or any other writes. */
+export async function connectReadOnly(dbPath: string): Promise<Database> {
+  const instance = await DuckDBInstance.create(dbPath, { access_mode: "READ_ONLY" });
+  try {
+    const con = await instance.connect();
+    return { instance, con };
+  } catch (error) {
+    instance.closeSync();
+    throw error;
+  }
+}
+
 export function close(db: Database): void {
   db.con.closeSync();
   db.instance.closeSync();

@@ -76,6 +76,46 @@ bun run quality data/raw/2026_2 reports/quality_2026_2.csv
 
 It writes the CSV and a Markdown summary next to it, and exits with an error if any file fails a blocking check or cannot be parsed.
 
+Draw the 50-finding precision sample after the thresholds and the findings population are frozen (decision 0019):
+
+```powershell
+bun run sample-findings
+```
+
+The default seed, `vigil-50-2026-11-01-round-1`, belongs to configuration version `2026-11-01`. The command opens
+`data/vigil.duckdb` read-only and writes `labeler-a.csv`, `labeler-b.csv` and `sample.json` under the ignored local
+directory `reports/labeling/`. The CSVs contain the same 50 findings in different deterministic orders and no
+KAP-derived financial amounts. `sample.json` records the seed, configuration hash, population hash and the sampled
+`finding_id` / `disclosure_id` pairs. Before labeling starts, the coordinator copies only that manifest into the
+round's `docs/validation/round-N/` directory and commits it; the labeler CSVs remain private until decision 0019's
+publishing step. For example, in PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force docs/validation/round-1
+Copy-Item reports/labeling/sample.json docs/validation/round-1/sample.json
+```
+
+For another output directory or database, PowerShell can use one line:
+
+```powershell
+bun run sample-findings --db data/vigil.duckdb --out reports/labeling/round-1 --seed vigil-50-2026-11-01-round-1
+```
+
+Or use PowerShell's backtick continuation:
+
+```powershell
+bun run sample-findings `
+  --db data/vigil.duckdb `
+  --out reports/labeling/round-2 `
+  --seed vigil-50-NEW-CONFIG-round-2
+```
+
+After any threshold or methodology change, the configuration version must change and the **coordinator is responsible
+for choosing and recording a new explicit `--seed`**. The command cannot determine whether an explicitly supplied
+seed was used in an earlier round. It refuses to overwrite an existing output directory. A `finding_id` can identify
+more than one disclosure; the manifest and CSVs keep `disclosure_id` because the current finding-detail API returns
+only the newest disclosure for such an id.
+
 ## Documentation
 
 | Document | Content |
