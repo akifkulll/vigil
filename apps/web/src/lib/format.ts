@@ -63,7 +63,7 @@ export function formatDateRange(start: IsoDate, end: IsoDate): string {
 export function formatPeriod({ start, end, type }: Pick<Period, "start" | "end" | "type">): string {
   if (type === "point_in_time") return `${formatDate(end)} itibarıyla`;
 
-  const label = type === "three_month" ? "3 aylık" : "Kümülatif";
+  const label = type === "three_month" ? "3 aylık" : type === "ttm" ? "Son 12 ay" : "Kümülatif";
   const dates = start === null ? `Dönem sonu ${formatDate(end)}` : formatDateRange(start, end);
   return `${label} · ${dates}`;
 }

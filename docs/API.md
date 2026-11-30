@@ -56,7 +56,7 @@ A value has either `source` (read) or `calculation` (computed), never both.
 |---|---|---|
 | `start` | date or `null` | `null` for a point in time |
 | `end` | date | |
-| `type` | `"point_in_time"`, `"cumulative"`, `"three_month"` | Balance sheet values are points in time; income and cash flow are cumulative from the fiscal year start or the 3 months of the quarter |
+| `type` | `"point_in_time"`, `"cumulative"`, `"three_month"`, `"ttm"` | Balance sheet values are points in time; income and cash flow are cumulative from the fiscal year start or the 3 months of the quarter; `ttm` (the twelve months to `end`) only for computed metrics |
 | `label` | string | The column header as filed, e.g. `"Cari Dönem 3 Aylık 01.04.2026 - 30.06.2026"` |
 | `currency_part` | `"total"`, `"tp"`, `"yp"` | Banks split columns into TL (TP) and foreign currency (YP) parts; others are `total` |
 
@@ -243,6 +243,28 @@ Every error has the same shape and an HTTP status:
   ]
 }
 ```
+
+### Metrics
+
+`GET /v1/companies/{code}/metrics?period=&version=` gives the metrics of one report, as stored by `report-metrics.ts` (#184).
+
+```json
+{
+  "company_code": "KATMR",
+  "document_id": "1651411",
+  "year": 2026,
+  "quarter": 2,
+  "period_end": "2026-06-30",
+  "metrics": [{ "id": "current_ratio", "label": "Cari oran", "value": { "...": "Value with calculation" } }]
+}
+```
+
+- **Choosing the report:** `period` is `YYYY-Q` (the company's latest period by default). With `version=latest` (default) it is the most recent report of that period, with `first` the earliest. `report:{document_id}` takes one report of the company; a `period` that does not match it is `invalid_request`.
+- **Metrics:** one entry per metric and period, so `gross_margin` appears for the cumulative period, the quarter and the same quarter a year earlier. `value.period.type` tells them apart, and is `ttm` for the trailing-twelve-month metrics.
+- **Calculation:** a computed metric has one step per input (a Value with the cell it was read from), then a `result` step with the formula.
+  - A TTM input is CPI-adjusted (#93), so its value can differ from the cell's; the step keeps the cell as its source.
+- **Not computable:** the metric carries its `reason`, with `needs` listing the missing data, and the inputs it had.
+- `period_end` is the latest period end among the metrics, `null` when the report has none.
 
 ### Finding (list item)
 

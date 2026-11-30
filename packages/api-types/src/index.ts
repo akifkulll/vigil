@@ -17,7 +17,8 @@ export type DecimalString = string;
 
 export type Unit = "TRY" | "ratio" | "bps" | "days" | "count";
 export type ValueStatus = "ok" | "not_reported" | "not_computable";
-export type PeriodType = "point_in_time" | "cumulative" | "three_month";
+/** `ttm`: the twelve months to the period end, only for computed values (metrics). */
+export type PeriodType = "point_in_time" | "cumulative" | "three_month" | "ttm";
 export type CurrencyPart = "total" | "tp" | "yp";
 export type Consolidation = "consolidated" | "solo";
 export type Template = "general" | "banks" | "par-banks" | "finance" | "holding" | "insurance";
@@ -220,7 +221,12 @@ export interface Metric {
 
 export interface MetricsResponse {
   company_code: string;
-  period_end: IsoDate;
+  /** The report the metrics were computed from. */
+  document_id: string;
+  year: number;
+  quarter: number;
+  /** The latest period end among the metrics; null when the report has none. */
+  period_end: IsoDate | null;
   metrics: Metric[];
 }
 

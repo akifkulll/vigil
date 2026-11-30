@@ -283,6 +283,9 @@ export const findingDetail: FindingDetail = {
 export const metrics: Record<string, MetricsResponse> = {
   KATMR: {
     company_code: "KATMR",
+    document_id: katmrReport.document_id,
+    year: 2026,
+    quarter: 2,
     period_end: quarter.period.end,
     metrics: [
       {
@@ -294,6 +297,9 @@ export const metrics: Record<string, MetricsResponse> = {
   },
   AKBNK: {
     company_code: "AKBNK",
+    document_id: akbankReport.document_id,
+    year: 2026,
+    quarter: 2,
     period_end: bankBalance.period.end,
     metrics: [
       {

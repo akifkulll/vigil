@@ -116,6 +116,33 @@ function toCompanyReport(r: Record<string, unknown>, store?: Store): CompanyRepo
   };
 }
 
+/** The company that has `code` as any of its codes, as a row of `COMPANIES_SQL`; `not_found` when none does. */
+async function findCompany(db: Database, code: string): Promise<Record<string, unknown>> {
+  const [companyRow] = await rows(
+    db,
+    `SELECT * FROM (${COMPANIES_SQL}) AS co
+     WHERE co.code = $1
+        OR list_contains(string_split(co.raw_ticker_group, '-'), $1)
+        OR (co.stock_codes IS NOT NULL AND list_contains(co.stock_codes, $1))
+        OR EXISTS (
+            SELECT 1 FROM reports r2
+            WHERE r2.company_code = co.code AND list_contains(string_split(r2.raw_ticker_group, '-'), $1)
+        )
+     ORDER BY CASE WHEN co.code = $1 THEN 0 ELSE 1 END, co.code
+     LIMIT 1`,
+    [code],
+  );
+  if (companyRow === undefined) {
+    throw new ApiError("not_found", `Şirket bulunamadı: ${code}`, { code });
+  }
+  return companyRow;
+}
+
+/** The primary code of the company that has `code` as any of its codes; `not_found` when none does. */
+export async function findCompanyCode(db: Database, code: string): Promise<string> {
+  return String((await findCompany(db, code)).code);
+}
+
 export interface CompanyRoutesOptions {
   /** Optional Zova store for looking up report correction links (`corrections`, #204). */
   store?: Store;
@@ -138,25 +165,7 @@ export function companyRoutes(db: Database, options: CompanyRoutesOptions = {}):
     });
 
     v1.get("/companies/:code", async (c) => {
-      const code = parseCompanyCode(c.req.param("code"));
-      const [companyRow] = await rows(
-        db,
-        `SELECT * FROM (${COMPANIES_SQL}) AS co
-         WHERE co.code = $1
-            OR list_contains(string_split(co.raw_ticker_group, '-'), $1)
-            OR (co.stock_codes IS NOT NULL AND list_contains(co.stock_codes, $1))
-            OR EXISTS (
-                SELECT 1 FROM reports r2
-                WHERE r2.company_code = co.code AND list_contains(string_split(r2.raw_ticker_group, '-'), $1)
-            )
-         ORDER BY CASE WHEN co.code = $1 THEN 0 ELSE 1 END, co.code
-         LIMIT 1`,
-        [code],
-      );
-      if (companyRow === undefined) {
-        throw new ApiError("not_found", `Şirket bulunamadı: ${code}`, { code });
-      }
-      const company = toCompany(companyRow);
+      const company = toCompany(await findCompany(db, parseCompanyCode(c.req.param("code"))));
       const reportRows = await rows(db, COMPANY_REPORTS_SQL, [company.code]);
       const detail: CompanyDetail = {
         ...company,
