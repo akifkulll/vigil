@@ -320,9 +320,29 @@ main {
   cursor: pointer;
 }
 
-.sourced-value[data-status="not_reported"],
-.sourced-value[data-status="not_computable"] {
+.sourced-value[data-status="not_reported"] {
   color: var(--color-muted);
+}
+
+.sourced-value[data-status="not_computable"] {
+  padding: 0 var(--space-2);
+  border: 1px dashed var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-subtle);
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+  text-decoration: none;
+}
+
+.not-computable {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: start;
+}
+
+.not-computable-needs {
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
 }
 
 /* A popover inside a table cell does not take the cell's alignment, wrapping or weight. */

@@ -12,6 +12,7 @@ import type { Source, Value } from "@vigil/api-types";
 import { useId } from "react";
 import { formatDateRange, formatPeriod } from "../lib/format.ts";
 import { formatValue, statementOfTable, type ValueFormat } from "../lib/values.ts";
+import { NotComputable } from "./NotComputable.tsx";
 
 /** `2026-08-17T16:05:18Z` -> `17.08.2026 19:05` in Istanbul time, as KAP shows it. */
 function publishedText(at: string): string {
@@ -63,12 +64,7 @@ function SourceDetails({ source, period }: { source: Source; period: Value["peri
 
 function Details({ value }: { value: Value }) {
   if (value.status === "not_computable") {
-    return (
-      <>
-        <p>{value.reason.message}</p>
-        {value.reason.needs.length > 0 && <p>Gereken veri: {value.reason.needs.join(", ")}</p>}
-      </>
-    );
+    return <NotComputable reason={value.reason} showStatus={false} />;
   }
   if (value.status === "not_reported") {
     return <p>Şirket bu hücreyi boş bırakmış.</p>;
