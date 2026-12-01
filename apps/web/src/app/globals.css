@@ -386,6 +386,48 @@ main {
   font-size: var(--font-size-small);
 }
 
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.search-label {
+  font-weight: var(--font-weight-heading);
+}
+
+.search-input {
+  flex: 1 1 16rem;
+  max-inline-size: 28rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.search-count {
+  font-size: var(--font-size-small);
+}
+
+.company-code-cell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.company-alt-codes {
+  font-size: var(--font-size-small);
+}
+
+.company-report-cell {
+  white-space: nowrap;
+}
+
 @media (max-width: 36rem) {
   .site-header nav {
     order: 1;

@@ -1,39 +1,28 @@
+import type { Company } from "@vigil/api-types";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Table } from "../../components/primitives.tsx";
-import { api } from "../../lib/api.ts";
-import { loadPreview } from "../../lib/preview.ts";
+import { CompanyList } from "../../components/CompanyList.tsx";
+import { ApiClientError } from "../../lib/api.ts";
+import { loadAllCompanies } from "../../lib/companies.ts";
 
 export const metadata: Metadata = { title: "Şirketler" };
+export const dynamic = "force-dynamic";
 
-/** Company list (#169). */
+/** Company list page (#169): works with mock data and the real API. */
 export default async function CompaniesPage() {
-  const { data, error } = await loadPreview(() => api.companies());
+  let companies: Company[] | null = null;
+  let error: string | null = null;
+  try {
+    companies = await loadAllCompanies();
+  } catch (cause) {
+    if (!(cause instanceof ApiClientError)) throw cause;
+    error = cause.message;
+  }
+
   return (
     <div className="page-stack">
       <h1>Şirketler</h1>
       {error && <output>{error}</output>}
-      {data?.items.length === 0 && <p>Şirket kaydı bulunamadı.</p>}
-      {data && data.items.length > 0 && (
-        <Table caption="Şirket listesi">
-          <thead>
-            <tr>
-              <th scope="col">Kod</th>
-              <th scope="col">Unvan</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.items.map(({ code, title }) => (
-              <tr key={code}>
-                <td>
-                  <Link href={`/sirketler/${encodeURIComponent(code)}`}>{code}</Link>
-                </td>
-                <td>{title ?? "Unvan bilgisi yok"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </Table>
-      )}
+      {companies && <CompanyList companies={companies} />}
     </div>
   );
 }
