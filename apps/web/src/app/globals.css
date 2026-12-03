@@ -208,6 +208,11 @@ main {
   margin-inline-start: auto;
 }
 
+.table thead .period-label {
+  background: var(--color-surface);
+  font-weight: normal;
+}
+
 .table-scroll {
   overflow: auto;
   border: 1px solid var(--color-line);
