@@ -18,6 +18,7 @@ import { join } from "node:path";
 import { createApp, DEFAULT_PORT, type Routes, type RunningServer, serve } from "./api/app.ts";
 import { companyRoutes } from "./api/companies.ts";
 import { Downloads, downloadRoutes } from "./api/downloads.ts";
+import { factVersionRoutes } from "./api/fact-versions.ts";
 import { findingRoutes } from "./api/findings.ts";
 import { metaRoutes } from "./api/meta.ts";
 import { metricRoutes } from "./api/metrics.ts";
@@ -272,6 +273,7 @@ export async function startServer(options: ServerOptions): Promise<VigilServer> 
       routes: [
         companyRoutes(db, { store }),
         downloadRoutes(downloads),
+        factVersionRoutes(db),
         findingRoutes(db),
         metaRoutes({ db }),
         metricRoutes(db),

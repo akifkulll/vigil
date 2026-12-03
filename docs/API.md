@@ -113,6 +113,8 @@ Every endpoint that returns filed values takes `version`:
 
 Order of versions follows `docs/SCHEMA.md` (report period, then publication time, then document id). Most later versions come from IAS 29 restatement; the API reports them as versions, not as errors.
 
+`GET /v1/companies/{code}/facts/{row}/versions` lists them for one line item (`row` as in [Source](#source), e.g. `general_role_310003-row-3`): `versions` in that order, each a [Value](#value) with its source and the report it comes from (`document_id`, `year`, `quarter`, `published_at`), so a corrected report shows the first reported and the corrected value side by side (decision 0002). Without `period_end` it takes the latest period the item has; `currency_part` defaults to `total`. A row can have two periods ending the same day (cumulative and 3-month) and a company can file both consolidated and solo reports: when the query leaves that open, the answer is `invalid_request` with `details.parameter` (`period_start` or `consolidation`) and `details.choices`, never a guess. A report that carries the item in two columns is one version.
+
 ### Lists
 
 Lists use `limit` (default 50, maximum 200) and an opaque `cursor`:
@@ -157,7 +159,7 @@ Every error has the same shape and an HTTP status:
 | `GET /v1/companies?q=&limit=&cursor=` | #217 | Companies; `q` matches codes and title, Turkish-aware |
 | `GET /v1/companies/{code}` | #218 | Company and its reports; any of its codes works |
 | `GET /v1/companies/{code}/metrics?period=&version=` | #221 | Metrics as Values with calculations |
-| `GET /v1/companies/{code}/facts/{row}/versions?period_end=&currency_part=` | #222 | Every version of one line item for one period |
+| `GET /v1/companies/{code}/facts/{row}/versions?period_end=&period_start=&currency_part=&consolidation=` | #222 | Every version of one line item for one period |
 | `GET /v1/reports/{document_id}` | #219 | Report, its versions and check results |
 | `GET /v1/reports/{document_id}/statements/{statement}?view=` | #220 | One statement as rows of Values |
 | `GET /v1/findings?rule=&template=&quarter=&company=&sort=` | #223 | Findings, without steps |

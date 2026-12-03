@@ -127,8 +127,11 @@ export function createClient(options: ClientOptions = {}) {
     company: (code: string) => get<CompanyDetail>(`/v1/companies/${seg(code)}`),
     metrics: (code: string, q: { period?: string; version?: VersionSelector } = {}) =>
       get<MetricsResponse>(`/v1/companies/${seg(code)}/metrics`, q),
-    factVersions: (code: string, row: string, q: { period_end?: string; currency_part?: string } = {}) =>
-      get<FactVersionsResponse>(`/v1/companies/${seg(code)}/facts/${seg(row)}/versions`, q),
+    factVersions: (
+      code: string,
+      row: string,
+      q: { period_end?: string; period_start?: string; currency_part?: string; consolidation?: string } = {},
+    ) => get<FactVersionsResponse>(`/v1/companies/${seg(code)}/facts/${seg(row)}/versions`, q),
     report: (documentId: string) => get<Report>(`/v1/reports/${seg(documentId)}`),
     statement: (documentId: string, statement: StatementName, q: { view?: "cumulative" | "three_month" } = {}) =>
       get<Statement>(`/v1/reports/${seg(documentId)}/statements/${statement}`, q),
