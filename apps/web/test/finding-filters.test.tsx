@@ -115,8 +115,8 @@ describe("the choices", () => {
 describe("the page keeps the filters of its URL", () => {
   const render = async (params: Record<string, string>) =>
     renderToStaticMarkup(await FindingsPage({ searchParams: Promise.resolve(params) }));
-  const selected = (html: string, id: string) =>
-    new RegExp(`<select id="${id}"[^>]*>(.*?)</select>`, "s")
+  const selected = (html: string, name: string) =>
+    new RegExp(`<select name="${name}"[^>]*>(.*?)</select>`, "s")
       .exec(html)?.[1]
       ?.match(/<option value="([^"]*)" selected="">/)?.[1];
 
@@ -127,10 +127,10 @@ describe("the page keeps the filters of its URL", () => {
       quarter: "2026-2",
       sort: "-date",
     });
-    expect(selected(html, "finding-rule")).toBe("profit_cash_divergence");
-    expect(selected(html, "finding-template")).toBe("general");
-    expect(selected(html, "finding-quarter")).toBe("2026-2");
-    expect(selected(html, "finding-sort")).toBe("-date");
+    expect(selected(html, "rule")).toBe("profit_cash_divergence");
+    expect(selected(html, "template")).toBe("general");
+    expect(selected(html, "quarter")).toBe("2026-2");
+    expect(selected(html, "sort")).toBe("-date");
   });
 
   test("a plain GET form to /bulgular, so filtering works without JavaScript; clearing keeps the sort", async () => {
@@ -146,6 +146,6 @@ describe("the page keeps the filters of its URL", () => {
   test("an API that cannot be reached says so, and the filters stay usable", async () => {
     const html = await render({ quarter: "2026-2" });
     expect(html).toContain('role="alert"');
-    expect(selected(html, "finding-quarter")).toBe("2026-2");
+    expect(selected(html, "quarter")).toBe("2026-2");
   });
 });

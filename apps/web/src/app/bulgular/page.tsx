@@ -56,9 +56,10 @@ export default async function FindingsPage({
       </div>
 
       <form method="get" action="/bulgular" className="filter-form" aria-label="Bulguları süz ve sırala">
-        <div className="form-field">
-          <label htmlFor="finding-rule">Kural</label>
-          <select id="finding-rule" name="rule" className="text-input" defaultValue={query.rule ?? ""}>
+        {/* Each label wraps its select, so no element id is needed (a server component has no useId). */}
+        <label className="form-field">
+          <span className="form-field-label">Kural</span>
+          <select name="rule" className="text-input" defaultValue={query.rule ?? ""}>
             <option value="">Tümü</option>
             {RULE_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>
@@ -66,10 +67,10 @@ export default async function FindingsPage({
               </option>
             ))}
           </select>
-        </div>
-        <div className="form-field">
-          <label htmlFor="finding-template">Şablon</label>
-          <select id="finding-template" name="template" className="text-input" defaultValue={query.template ?? ""}>
+        </label>
+        <label className="form-field">
+          <span className="form-field-label">Şablon</span>
+          <select name="template" className="text-input" defaultValue={query.template ?? ""}>
             <option value="">Tümü</option>
             {TEMPLATE_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>
@@ -77,10 +78,10 @@ export default async function FindingsPage({
               </option>
             ))}
           </select>
-        </div>
-        <div className="form-field">
-          <label htmlFor="finding-quarter">Dönem</label>
-          <select id="finding-quarter" name="quarter" className="text-input" defaultValue={query.quarter ?? ""}>
+        </label>
+        <label className="form-field">
+          <span className="form-field-label">Dönem</span>
+          <select name="quarter" className="text-input" defaultValue={query.quarter ?? ""}>
             <option value="">Tümü</option>
             {quarters.map((q) => (
               <option key={q} value={q}>
@@ -88,17 +89,17 @@ export default async function FindingsPage({
               </option>
             ))}
           </select>
-        </div>
-        <div className="form-field">
-          <label htmlFor="finding-sort">Sıralama</label>
-          <select id="finding-sort" name="sort" className="text-input" defaultValue={query.sort}>
+        </label>
+        <label className="form-field">
+          <span className="form-field-label">Sıralama</span>
+          <select name="sort" className="text-input" defaultValue={query.sort}>
             {SORT_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>
                 {o.label}
               </option>
             ))}
           </select>
-        </div>
+        </label>
         <div className="button-row">
           <button type="submit" className="button button-primary">
             Uygula

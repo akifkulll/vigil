@@ -684,7 +684,8 @@ main {
   gap: var(--space-1);
 }
 
-.form-field label {
+.form-field label,
+.form-field-label {
   font-weight: var(--font-weight-heading);
 }
 
