@@ -21,6 +21,7 @@ import { Downloads, downloadRoutes } from "./api/downloads.ts";
 import { findingRoutes } from "./api/findings.ts";
 import { metaRoutes } from "./api/meta.ts";
 import { metricRoutes } from "./api/metrics.ts";
+import { qualityRoutes } from "./api/quality.ts";
 import { reportRoutes } from "./api/reports.ts";
 import { settingsRoutes } from "./api/settings.ts";
 import { statementRoutes } from "./api/statements.ts";
@@ -273,6 +274,7 @@ export async function startServer(options: ServerOptions): Promise<VigilServer> 
         findingRoutes(db),
         metaRoutes({ db }),
         metricRoutes(db),
+        qualityRoutes(db),
         reportRoutes(db),
         statementRoutes(db),
         settingsRoutes(settingsPath),
