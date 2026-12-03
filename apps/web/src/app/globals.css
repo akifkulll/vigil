@@ -806,3 +806,25 @@ main {
   border-color: var(--color-text);
   font-weight: var(--font-weight-heading);
 }
+
+/* 3-month / cumulative toggle (#245). */
+.view-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  margin-block-end: var(--space-3);
+}
+
+.view-toggle p {
+  margin: 0;
+}
+
+.segmented {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+.segmented .button {
+  text-decoration: none;
+}
