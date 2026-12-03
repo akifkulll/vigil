@@ -7,6 +7,7 @@ import type { ErrorCode, ErrorResponse } from "@vigil/api-types";
 import { ERROR_STATUS } from "@vigil/api-types";
 import { Hono } from "hono";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
+import { openApiDocument } from "./openapi.ts";
 
 /** The interface the API listens on. The local release is not reachable from outside (decision 0008). */
 export const HOST = "127.0.0.1";
@@ -70,6 +71,8 @@ export function createApp(options: AppOptions = {}): Hono {
     return c.json({ status: "ok" }, 200);
   });
   for (const register of options.routes ?? []) register(v1);
+  // Generated from the routes the app has when asked (#228), this one included.
+  v1.get("/openapi.json", (c) => c.json(openApiDocument(app.routes)));
   app.route("/v1", v1);
 
   app.notFound((c) => c.json(errorBody("not_found", `Bulunamadı: ${c.req.path}`), 404));

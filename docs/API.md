@@ -168,8 +168,8 @@ Every error has the same shape and an HTTP status:
 | `GET /v1/settings`, `PUT /v1/settings`, `POST /v1/settings/llm/test` | #226, #253 | Settings, including the optional LLM provider (Anthropic, Gemini, OpenAI-compatible, Ollama; #253); the API key is write-only; test connection without returning the key |
 | `GET /v1/storage`, `DELETE /v1/quarters/{quarter}` | #191, #252 | Disk usage per quarter and free disk space; remove a quarter from Zova and DuckDB (recomputing any remaining reports whose metrics or findings referenced it; returns `409 conflict` while that quarter is `pending` or `running` in downloads) |
 | `POST /v1/rebuild` | #162, #173 | Rebuild derived DuckDB tables in place from the Zova archive |
-| `POST /v1/downloads`, `GET /v1/downloads/events` | #227 | Start a download; progress as server-sent events |
-| `GET /v1/openapi.json` | #228 | Generated description of these routes |
+| `GET /v1/downloads`, `POST /v1/downloads`, `GET /v1/downloads/events` | #227, #250, #251 | Download state per chosen quarter and free disk space; start a download; progress as server-sent events |
+| `GET /v1/openapi.json` | #228 | OpenAPI 3.1 description generated from the routes the server has; a test keeps it equal to this table |
 
 ### Company
 
