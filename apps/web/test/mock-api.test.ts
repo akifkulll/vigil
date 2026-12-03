@@ -42,6 +42,7 @@ describe("every GET route answers", () => {
     "/findings/2026-2-KATMR-gross_margin_change",
     "/quality",
     "/settings",
+    "/downloads",
     "/openapi.json",
   ]) {
     test(path, async () => {
@@ -224,6 +225,7 @@ describe("settings and downloads", () => {
     await expectError("/downloads", "invalid_request", post({ quarters: [] }));
     await expectError("/downloads", "invalid_request", post({ quarters: ["2026-Q2"] }));
     const r = await call("/downloads", post({ quarters: ["2026-2", "2026-2"] }));
-    expect(r.body).toEqual({ started: ["2026-2"] });
+    expect(r.status).toBe(202);
+    expect(r.body).toEqual({ added: ["2026-2"], running: false });
   });
 });

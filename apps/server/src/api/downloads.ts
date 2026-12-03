@@ -7,7 +7,9 @@
  * `Last-Event-ID` (the browser's `EventSource` does this by itself) gets what it missed, then the live events. The
  * download itself survives a restart through `quarter_downloads` (#206); the events of a previous process do not.
  */
-import type { DownloadEvent, DownloadRequest, DownloadStarted } from "@vigil/api-types";
+import { existsSync, statfsSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import type { DownloadEvent, DownloadRequest, DownloadStarted, DownloadState } from "@vigil/api-types";
 import type { Context } from "hono";
 import { streamSSE } from "hono/streaming";
 import {
@@ -26,11 +28,29 @@ import { invalidRequest, parseQuarterParam } from "./validation.ts";
 /** How many events are kept for clients that reconnect. */
 export const EVENT_BUFFER = 1_000;
 
+/** Available disk space in bytes at `dir` (walking up until an existing directory is found), or `null` if unavailable. */
+export function freeDiskBytes(dir: string): number | null {
+  let current = resolve(dir);
+  while (!existsSync(current)) {
+    const parent = dirname(current);
+    if (parent === current) return null;
+    current = parent;
+  }
+  try {
+    const stats = statfsSync(current);
+    return Number(stats.bavail) * Number(stats.bsize);
+  } catch {
+    return null;
+  }
+}
+
 export interface DownloadsOptions extends Omit<RunOptions, "onProgress" | "signal"> {
   /** Called after each run with every chosen quarter; the server runs the processor on the new files. */
   onFinished?: (quarters: QuarterDownload[]) => void;
   /** An error of the store itself, which ends the run (#206). */
   onError?: (error: unknown) => void;
+  /** Available disk bytes on the data volume; defaults to `statfsSync(rawDir)`. Replaceable in tests. */
+  freeBytes?: () => number | null;
 }
 
 export interface NumberedEvent {
@@ -63,6 +83,22 @@ export class Downloads {
 
   get busy(): boolean {
     return this.running !== null;
+  }
+
+  /** Current persisted status per chosen quarter plus available disk space on the data volume (#250, #251). */
+  state(): DownloadState {
+    const free_bytes = this.options.freeBytes ? this.options.freeBytes() : freeDiskBytes(this.options.rawDir ?? "data");
+    return {
+      running: this.busy,
+      free_bytes,
+      quarters: quarterDownloads(this.store).map((q) => ({
+        quarter: label(q),
+        status: q.status,
+        files_stored: q.files_stored,
+        files_failed: q.files_failed + q.files_lost,
+        error: q.error,
+      })),
+    };
   }
 
   /** Resolves when no download is running. */
@@ -164,6 +200,8 @@ function lastSeen(c: Context): number {
 
 export function downloadRoutes(downloads: Downloads): Routes {
   return (v1) => {
+    v1.get("/downloads", (c) => c.json(downloads.state(), 200));
+
     v1.post("/downloads", async (c) => {
       let body: unknown;
       try {

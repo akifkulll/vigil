@@ -268,6 +268,8 @@ Every error has the same shape and an HTTP status:
 
 ### Downloads
 
+`GET /v1/downloads` returns whether a download is currently running, the free disk space in bytes on the data volume (`free_bytes`, or `null` if unavailable), and the persisted status of every chosen quarter (`pending`, `running`, `done`, `incomplete`, `failed`) so the first-run screen restores progress after a reload or restart.
+
 `POST /v1/downloads` with `{ "quarters": ["2026-1", "2026-2"] }` chooses the quarters and starts their bulk download (#206). The answer is `202` with `{ "added": ["2026-1", "2026-2"], "running": true }`; `added` lists the quarters that were not chosen before.
 
 - Quarters are downloaded oldest first, one at a time.

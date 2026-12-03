@@ -11,6 +11,8 @@ import {
   type Company,
   type CompanyDetail,
   type DownloadRequest,
+  type DownloadStarted,
+  type DownloadState,
   type ErrorCode,
   type ErrorResponse,
   type FactVersionsResponse,
@@ -130,7 +132,8 @@ export function createClient(options: ClientOptions = {}) {
     quality: (q: { quarter?: string } = {}) => get<QualityResponse>("/v1/quality", q),
     settings: () => get<Settings>("/v1/settings"),
     updateSettings: (update: SettingsUpdate) => request<Settings>("PUT", "/v1/settings", update),
-    startDownload: (req: DownloadRequest) => request<{ started: string[] }>("POST", "/v1/downloads", req),
+    downloads: () => get<DownloadState>("/v1/downloads"),
+    startDownload: (req: DownloadRequest) => request<DownloadStarted>("POST", "/v1/downloads", req),
     /** URL for the server-sent download events (#227); open it with `EventSource`. */
     downloadEventsUrl: () => `${base}/v1/downloads/events`,
   };

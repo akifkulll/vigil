@@ -341,6 +341,23 @@ export interface DownloadStarted {
   running: boolean;
 }
 
+export type QuarterDownloadStatus = "pending" | "running" | "done" | "incomplete" | "failed";
+
+export interface QuarterDownloadInfo {
+  quarter: string;
+  status: QuarterDownloadStatus;
+  files_stored: number;
+  files_failed: number;
+  error: string | null;
+}
+
+/** Current state of chosen quarter downloads and server free disk space (`GET /v1/downloads`). */
+export interface DownloadState {
+  running: boolean;
+  free_bytes: number | null;
+  quarters: QuarterDownloadInfo[];
+}
+
 export type DownloadEvent =
   | { type: "progress"; quarter: string; done: number; total: number }
   | { type: "error"; quarter: string; file: string | null; message: string }
@@ -365,6 +382,7 @@ export interface GetRoutes {
   "/v1/findings/{id}": FindingDetail;
   "/v1/quality": QualityResponse;
   "/v1/settings": Settings;
+  "/v1/downloads": DownloadState;
 }
 
 // ---- Helpers -------------------------------------------------------------------------------------------------
