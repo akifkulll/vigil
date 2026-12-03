@@ -4,6 +4,7 @@
  */
 import { posix } from "node:path";
 import type { Quality, QualityQuarter, QualityResponse } from "@vigil/api-types";
+import { difference } from "@vigil/core";
 import { type Database, rows } from "../db.ts";
 import type { Routes } from "./app.ts";
 import { parseOptionalQuarterParam } from "./validation.ts";
@@ -22,9 +23,8 @@ function describeFailure(row: Record<string, unknown>): string {
   const left = row.left_value;
   const right = row.right_value;
   if (left !== null && left !== undefined && right !== null && right !== undefined) {
-    const diff = BigInt(String(left)) - BigInt(String(right));
-    const absDiff = diff < 0n ? -diff : diff;
-    return `${name} at ${leftSource}: ${String(left)} vs ${String(right)} (difference ${absDiff.toString()})`;
+    const diff = difference({ left: BigInt(String(left)), right: BigInt(String(right)) });
+    return `${name} at ${leftSource}: ${String(left)} vs ${String(right)} (difference ${String(diff)})`;
   }
   return `${name} at ${leftSource}`;
 }
