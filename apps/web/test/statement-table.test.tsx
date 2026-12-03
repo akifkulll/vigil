@@ -32,7 +32,7 @@ describe("KATMR 2026/2 balance sheet", () => {
     expect(text(/<caption>(.*?)<\/caption>/.exec(html)?.[1] ?? "")).toBe(
       "Finansal durum tablosu (bilanço) · Tutarlar TL",
     );
-    expect(text(/<thead>(.*)<\/thead>/.exec(html)?.[1] ?? "")).toBe("Kalem Cari dönem 30.06.2026");
+    expect(text(/<thead>(.*)<\/thead>/.exec(html)?.[1] ?? "")).toBe("Kalem Cari dönem · Dönem sonu 30.06.2026");
   });
 
   test("rows as filed, totals bold, every value a source button", () => {
@@ -43,7 +43,9 @@ describe("KATMR 2026/2 balance sheet", () => {
     expect(html.match(/class="statement-subtotal"/g)).toHaveLength(2);
     expect(html.match(/popovertarget=/gi)).toHaveLength(2);
     // The unit is named once, but read out with each value.
-    expect(html).toContain('aria-label="TOPLAM VARLIKLAR, Cari dönem 30.06.2026: 14.795.418.421 TL, kaynağı göster"');
+    expect(html).toContain(
+      'aria-label="TOPLAM VARLIKLAR, Cari dönem · Dönem sonu 30.06.2026: 14.795.418.421 TL, kaynağı göster"',
+    );
   });
 
   test("in thousand TL, without losing digits", () => {
@@ -97,6 +99,6 @@ describe("edge cases", () => {
       comparative: false,
       period: { start: null, end: "2026-06-30", type: "point_in_time", label: "Cari Dönem (TP)", currency_part: "tp" },
     };
-    expect(columnHeading(column)).toEqual({ period: "Cari dönem · TP", dates: "30.06.2026" });
+    expect(columnHeading(column)).toEqual({ period: "Cari dönem · Dönem sonu · TP", dates: "30.06.2026" });
   });
 });

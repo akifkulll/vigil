@@ -8,6 +8,7 @@
  */
 import type { Period, Statement, StatementColumn, StatementName } from "@vigil/api-types";
 import { type AmountScale, amountUnit, formatDate, formatDateRange } from "../lib/format.ts";
+import { PERIOD_TYPE_LABELS, PeriodLabel } from "./PeriodLabel.tsx";
 import { SourcedValue } from "./SourcedValue.tsx";
 
 export const STATEMENT_TITLES: Readonly<Record<StatementName, string>> = {
@@ -18,20 +19,14 @@ export const STATEMENT_TITLES: Readonly<Record<StatementName, string>> = {
   equity_changes: "Özkaynak değişim tablosu",
 };
 
-const PERIOD_TYPES: Readonly<Record<Period["type"], string>> = {
-  point_in_time: "",
-  cumulative: "Kümülatif",
-  three_month: "3 aylık",
-  ttm: "Son 12 ay",
-};
-
 const CURRENCY_PARTS: Readonly<Record<Period["currency_part"], string>> = { total: "", tp: "TP", yp: "YP" };
 
 /** The header of a column, in two lines: which period, and its dates. */
 export function columnHeading(column: StatementColumn): { period: string; dates: string } {
   const { period } = column;
   const which = column.comparative ? "Önceki dönem" : "Cari dönem";
-  const parts = [which, PERIOD_TYPES[period.type], CURRENCY_PARTS[period.currency_part]].filter((p) => p !== "");
+  const periodType = PERIOD_TYPE_LABELS[period.type].short;
+  const parts = [which, periodType, CURRENCY_PARTS[period.currency_part]].filter((p) => p !== "");
   const dates =
     period.type === "point_in_time" || period.start === null
       ? formatDate(period.end)
@@ -60,12 +55,21 @@ export function StatementTable({
         <thead>
           <tr>
             <th scope="col">Kalem</th>
-            {statement.columns.map((column, i) => (
-              <th scope="col" key={column.id} className="statement-amount">
-                <span className="statement-period">{headings[i]?.period}</span>
-                <span className="statement-dates">{headings[i]?.dates}</span>
-              </th>
-            ))}
+            {statement.columns.map((column, i) => {
+              const which = column.comparative ? "Önceki dönem" : "Cari dönem";
+              const currency = CURRENCY_PARTS[column.period.currency_part];
+              return (
+                <th scope="col" key={column.id} className="statement-amount">
+                  <span className="statement-period">
+                    {which}
+                    {" · "}
+                    <PeriodLabel period={column.period} form="short" />
+                    {currency !== "" && ` · ${currency}`}
+                  </span>
+                  <span className="statement-dates">{headings[i]?.dates}</span>
+                </th>
+              );
+            })}
           </tr>
         </thead>
         <tbody>
