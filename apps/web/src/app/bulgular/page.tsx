@@ -1,6 +1,7 @@
 import type { Finding, ListResponse, Meta } from "@vigil/api-types";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { EmptyFindings } from "../../components/EmptyFindings.tsx";
 import { Popover } from "../../components/Popover.tsx";
 import { Table } from "../../components/primitives.tsx";
 import { ApiClientError, api } from "../../lib/api.ts";
@@ -118,7 +119,7 @@ export default async function FindingsPage({
         </output>
       )}
       {data && <p className="muted">{data.total} bulgu</p>}
-      {data?.items.length === 0 && <p>Bu dönem için bulgu bulunamadı.</p>}
+      {data?.items.length === 0 && <EmptyFindings query={query} />}
       {data && data.items.length > 0 && (
         <Table caption="Finansal bulgular">
           <thead>
