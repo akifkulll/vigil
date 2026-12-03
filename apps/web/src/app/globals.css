@@ -873,3 +873,29 @@ main {
 .calculation-label {
   color: var(--color-muted);
 }
+
+/* Finding card (#247). */
+.finding-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+
+.finding-facts div {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+
+.finding-facts dt {
+  color: var(--color-muted);
+}
+
+.finding-facts dd {
+  margin: 0;
+}
+
+.finding-thresholds {
+  margin: 0;
+}

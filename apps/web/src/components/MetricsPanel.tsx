@@ -1,31 +1,13 @@
-import type { Calculation, CalculationStep, Metric, MetricsResponse } from "@vigil/api-types";
+import type { Calculation, Metric, MetricsResponse } from "@vigil/api-types";
 import { METRIC_DEFINITIONS } from "../lib/methodology.ts";
 import { formatValue } from "../lib/values.ts";
+import { CalculationSteps } from "./CalculationSteps.tsx";
 import { NotComputable } from "./NotComputable.tsx";
 import { PeriodLabel } from "./PeriodLabel.tsx";
-import { SourcedValue } from "./SourcedValue.tsx";
 
 /** Where a metric is defined: its row of the methodology page, or the metric table when it has no row there. */
 export const metricMethodologyHref = (definitionId: string) =>
   METRIC_DEFINITIONS.some((d) => d.id === definitionId) ? `/metodoloji#${definitionId}` : "/metodoloji#olcutler";
-
-function Step({ step, metric }: { step: CalculationStep; metric: Metric }) {
-  if ("value" in step) {
-    return (
-      <li>
-        <span className="calculation-label">{step.label}</span> <SourcedValue value={step.value} label={step.label} />
-      </li>
-    );
-  }
-  // The result step of a computed metric is the metric's own value; show it formatted next to the raw result.
-  const shown = metric.value.status === "ok" && step.result === metric.value.value ? formatValue(metric.value) : null;
-  return (
-    <li>
-      <span className="calculation-label">{step.label}</span> <code>{step.formula}</code> = {step.result}
-      {shown && ` (${shown})`}
-    </li>
-  );
-}
 
 function Steps({ calculation, metric }: { calculation: Calculation; metric: Metric }) {
   return (
@@ -34,11 +16,7 @@ function Steps({ calculation, metric }: { calculation: Calculation; metric: Metr
         Formül: <code>{calculation.formula}</code> ·{" "}
         <a href={metricMethodologyHref(calculation.definition.id)}>Tanım ({calculation.definition.version})</a>
       </p>
-      <ol className="calculation-steps">
-        {calculation.steps.map((step) => (
-          <Step key={step.id} step={step} metric={metric} />
-        ))}
-      </ol>
+      <CalculationSteps calculation={calculation} result={metric.value} />
     </>
   );
 }

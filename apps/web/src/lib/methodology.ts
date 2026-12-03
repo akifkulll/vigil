@@ -306,3 +306,6 @@ export const DECISION_RECORDS: readonly DecisionRecord[] = [
     title: "Etiketleme protokolü: iki bağımsız değerlendirici ve hakem",
   },
 ];
+
+/** `S1` from `S1 — Brüt marj değişimi`; the rule id itself when the rule has no definition here (#247). */
+export const ruleCode = (rule: string) => FINDING_DEFINITIONS.find((d) => d.id === rule)?.title.split(" — ")[0] ?? rule;
