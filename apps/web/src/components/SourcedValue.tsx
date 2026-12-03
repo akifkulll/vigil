@@ -10,18 +10,9 @@
  */
 import type { Source, Value } from "@vigil/api-types";
 import { useId } from "react";
-import { formatDateRange, formatPeriod } from "../lib/format.ts";
+import { formatDateRange, formatPeriod, formatPublishedAt } from "../lib/format.ts";
 import { formatValue, statementOfTable, type ValueFormat } from "../lib/values.ts";
 import { NotComputable } from "./NotComputable.tsx";
-
-/** `2026-08-17T16:05:18Z` -> `17.08.2026 19:05` in Istanbul time, as KAP shows it. */
-function publishedText(at: string): string {
-  return new Intl.DateTimeFormat("tr-TR", {
-    timeZone: "Europe/Istanbul",
-    dateStyle: "short",
-    timeStyle: "short",
-  }).format(new Date(at));
-}
 
 function SourceDetails({ source, period }: { source: Source; period: Value["period"] }) {
   const consolidation = source.report.consolidation === "consolidated" ? "konsolide" : "solo";
@@ -55,7 +46,7 @@ function SourceDetails({ source, period }: { source: Source; period: Value["peri
       {source.published_at && (
         <>
           <dt>Yayın</dt>
-          <dd>{publishedText(source.published_at)}</dd>
+          <dd>{formatPublishedAt(source.published_at)}</dd>
         </>
       )}
     </dl>

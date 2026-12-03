@@ -5,17 +5,11 @@ import { QualityChart } from "../../components/QualityChart.tsx";
 import { Tabs } from "../../components/Tabs.tsx";
 import { api } from "../../lib/api.ts";
 import { loadPreview } from "../../lib/preview.ts";
+import { QUALITY_LABELS } from "../../lib/quality.ts";
 
 export const metadata: Metadata = { title: "Veri kalitesi" };
 
-const labels: Record<Quality, string> = {
-  pass: "Geçti",
-  fail: "Geçemedi",
-  known_error: "Bilinen hata",
-  not_checked: "Kontrol edilmedi",
-  parse_error: "Okunamadı",
-  no_values: "Değer yok",
-};
+const labels = QUALITY_LABELS;
 
 /** Quality overview preview (#171). */
 export default async function QualityPage() {

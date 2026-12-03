@@ -65,6 +65,15 @@ export function formatDate(date: IsoDate): string {
   return `${date.slice(8, 10)}.${date.slice(5, 7)}.${date.slice(0, 4)}`;
 }
 
+/** `2026-08-17T16:05:18Z` -> `17.08.2026 19:05` in Istanbul time, as KAP shows it. */
+export function formatPublishedAt(at: string): string {
+  return new Intl.DateTimeFormat("tr-TR", {
+    timeZone: "Europe/Istanbul",
+    dateStyle: "short",
+    timeStyle: "short",
+  }).format(new Date(at));
+}
+
 export function formatDateRange(start: IsoDate, end: IsoDate): string {
   return `${formatDate(start)} – ${formatDate(end)}`;
 }
