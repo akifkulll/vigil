@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { api } from "../../../lib/api.ts";
+import { methodologyHref } from "../../../lib/methodology.ts";
 import { loadPreview } from "../../../lib/preview.ts";
 
 export const metadata: Metadata = { title: "Bulgu" };
@@ -32,6 +33,9 @@ export default async function FindingPage({ params }: { params: Promise<{ id: st
           <a href={source.url}>KAP bildirimi · {source.document_id}</a>
         </p>
       )}
+      <p>
+        <Link href={methodologyHref(data?.methodology_url)}>Metodoloji: bu bulgu nasıl hesaplanır?</Link>
+      </p>
     </div>
   );
 }

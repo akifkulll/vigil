@@ -12,6 +12,7 @@ export const NAV = [
   { href: "/bulgular", label: "Bulgular" },
   { href: "/sirketler", label: "Şirketler" },
   { href: "/kalite", label: "Veri kalitesi" },
+  { href: "/metodoloji", label: "Metodoloji" },
   { href: "/ayarlar", label: "Ayarlar" },
 ] as const;
 

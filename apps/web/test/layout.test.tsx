@@ -16,6 +16,7 @@ const ROUTES: [string, string, Record<string, string>][] = [
   ["/sirketler", "sirketler/page.tsx", {}],
   ["/sirketler/[code]", "sirketler/[code]/page.tsx", { code: "katmr" }],
   ["/kalite", "kalite/page.tsx", {}],
+  ["/metodoloji", "metodoloji/page.tsx", {}],
   ["/ayarlar", "ayarlar/page.tsx", {}],
   ["/kurulum", "kurulum/page.tsx", {}],
 ];

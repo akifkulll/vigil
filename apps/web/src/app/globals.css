@@ -428,6 +428,70 @@ main {
   white-space: nowrap;
 }
 
+.methodology h2,
+.methodology h3 {
+  margin: 0;
+  font-weight: var(--font-weight-heading);
+}
+
+.methodology-toc ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  list-style: none;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  font-size: var(--font-size-small);
+}
+
+.methodology-section {
+  display: grid;
+  gap: var(--space-3);
+  scroll-margin-top: var(--space-6);
+}
+
+.methodology-list,
+.methodology-decisions {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-inline-start: var(--space-6);
+}
+
+.methodology-cards {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.methodology-card {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  scroll-margin-top: var(--space-6);
+}
+
+.methodology-dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+
+.methodology-dl dt {
+  color: var(--color-muted);
+  font-weight: var(--font-weight-heading);
+}
+
+.methodology-dl dd {
+  margin: 0;
+}
+
 @media (max-width: 36rem) {
   .site-header nav {
     order: 1;
