@@ -25,7 +25,7 @@ const CURRENCY_PARTS: Readonly<Record<Period["currency_part"], string>> = { tota
 export function columnHeading(column: StatementColumn): { period: string; dates: string } {
   const { period } = column;
   const which = column.comparative ? "Önceki dönem" : "Cari dönem";
-  const periodType = period.type === "point_in_time" ? "" : PERIOD_TYPE_LABELS[period.type].short;
+  const periodType = PERIOD_TYPE_LABELS[period.type].short;
   const parts = [which, periodType, CURRENCY_PARTS[period.currency_part]].filter((p) => p !== "");
   const dates =
     period.type === "point_in_time" || period.start === null
@@ -62,12 +62,8 @@ export function StatementTable({
                 <th scope="col" key={column.id} className="statement-amount">
                   <span className="statement-period">
                     {which}
-                    {column.period.type !== "point_in_time" && (
-                      <>
-                        {" · "}
-                        <PeriodLabel period={column.period} form="short" />
-                      </>
-                    )}
+                    {" · "}
+                    <PeriodLabel period={column.period} form="short" />
                     {currency !== "" && ` · ${currency}`}
                   </span>
                   <span className="statement-dates">{headings[i]?.dates}</span>
