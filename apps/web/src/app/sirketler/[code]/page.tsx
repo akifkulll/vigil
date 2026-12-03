@@ -2,8 +2,9 @@ import type { CompanyDetail, Statement } from "@vigil/api-types";
 import type { Metadata } from "next";
 import { CompanyHeader } from "../../../components/CompanyHeader.tsx";
 import { StatementTable } from "../../../components/StatementTable.tsx";
+import { Tabs } from "../../../components/Tabs.tsx";
 import { ApiClientError, api } from "../../../lib/api.ts";
-import { selectReport } from "../../../lib/company-page.ts";
+import { STATEMENT_TABS, selectReport, statementTab } from "../../../lib/company-page.ts";
 
 export const metadata: Metadata = { title: "Şirket" };
 export const dynamic = "force-dynamic";
@@ -21,7 +22,8 @@ async function load<T>(fn: () => Promise<T>): Promise<{ data: T | null; error: s
 
 /**
  * Company page (#82, #243): the company and its reports, the one chosen in the URL (`?rapor=`, the latest by
- * default) shown below. The statements of that report follow (#237; tabs and the 3-month view come with #244, #245).
+ * default) shown below, its statements in tabs (#244): balance sheet, income statement, cash flow, each in the table of
+ * #237. The open tab is in the URL (`?tablo=`); each statement's error is shown in its own tab.
  */
 export default async function CompanyPage({
   params,
@@ -32,13 +34,16 @@ export default async function CompanyPage({
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { code } = await params;
-  const rapor = first((await searchParams)?.rapor);
+  const query = (await searchParams) ?? {};
+  const rapor = first(query.rapor);
+  const tab = statementTab(first(query.tablo));
   const company = await load<CompanyDetail>(() => api.company(code));
   const { report, unknown } = company.data ? selectReport(company.data, rapor) : { report: null, unknown: null };
-  const balance = report
-    ? await load<Statement>(() => api.statement(report.document_id, "balance_sheet"))
-    : { data: null, error: null };
-
+  const statements = report
+    ? await Promise.all(
+        STATEMENT_TABS.map((t) => load<Statement>(() => api.statement(report.document_id, t.statement))),
+      )
+    : [];
   return (
     <div className="page-stack">
       {company.data ? (
@@ -56,12 +61,27 @@ export default async function CompanyPage({
           {unknown} numaralı bildirim bu şirketin raporları arasında yok; en son rapor gösteriliyor.
         </output>
       )}
-      {balance.error && (
-        <output className="notice notice-error" role="alert">
-          {balance.error}
-        </output>
+      {report && (
+        <Tabs
+          label="Finansal tablolar"
+          initial={tab.id}
+          urlParam="tablo"
+          tabs={STATEMENT_TABS.map((t, i) => {
+            const { data, error } = statements[i] ?? { data: null, error: null };
+            return {
+              id: t.id,
+              label: t.label,
+              content: error ? (
+                <output className="notice notice-error" role="alert">
+                  {t.label} yüklenemedi: {error}
+                </output>
+              ) : data ? (
+                <StatementTable statement={data} />
+              ) : null,
+            };
+          })}
+        />
       )}
-      {balance.data && <StatementTable statement={balance.data} />}
     </div>
   );
 }

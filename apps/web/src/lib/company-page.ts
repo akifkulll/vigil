@@ -3,7 +3,7 @@
  * were corrected by a later filing. The chosen report is in the URL (`?rapor=<document id>`), so a link keeps it and
  * the page works without JavaScript.
  */
-import type { CompanyDetail, CompanyReport, Consolidation } from "@vigil/api-types";
+import type { CompanyDetail, CompanyReport, Consolidation, StatementName } from "@vigil/api-types";
 
 export const CONSOLIDATION_LABELS: Readonly<Record<Consolidation, string>> = {
   consolidated: "Konsolide",
@@ -40,3 +40,14 @@ export function selectReport(
   const chosen = company.reports.find((r) => r.document_id === rapor);
   return chosen ? { report: chosen, unknown: null } : { report: latest, unknown: rapor };
 }
+
+/** The statement tabs of the company page (#244), in KAP's order; `id` is what the URL carries (`?tablo=`). */
+export const STATEMENT_TABS: readonly { id: string; statement: StatementName; label: string }[] = [
+  { id: "bilanco", statement: "balance_sheet", label: "Bilanço" },
+  { id: "gelir", statement: "income_statement", label: "Gelir tablosu" },
+  { id: "nakit", statement: "cash_flow", label: "Nakit akışı" },
+];
+
+/** The tab named in the URL, or the balance sheet. */
+export const statementTab = (tablo?: string) =>
+  STATEMENT_TABS.find((t) => t.id === tablo) ?? (STATEMENT_TABS[0] as (typeof STATEMENT_TABS)[number]);

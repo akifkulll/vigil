@@ -9,11 +9,34 @@ export interface Tab {
   content: ReactNode;
 }
 
-export function Tabs({ label, tabs }: { label: string; tabs: readonly Tab[] }) {
+/**
+ * Accessible tabs. `initial` opens a tab other than the first; with `urlParam`, the selected tab is written to that
+ * query parameter (history.replaceState, no navigation), so a reload or a shared link opens the same tab when the
+ * page passes the parameter back as `initial` (#244).
+ */
+export function Tabs({
+  label,
+  tabs,
+  initial,
+  urlParam,
+}: {
+  label: string;
+  tabs: readonly Tab[];
+  initial?: string;
+  urlParam?: string;
+}) {
   const prefix = useId();
   const tablist = useRef<HTMLDivElement>(null);
-  const [selection, setSelection] = useState(tabs[0]?.id);
+  const [selection, setSelectionState] = useState(initial ?? tabs[0]?.id);
   const selected = tabs.some(({ id }) => id === selection) ? selection : tabs[0]?.id;
+
+  function setSelection(id: string) {
+    setSelectionState(id);
+    if (!urlParam) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set(urlParam, id);
+    window.history.replaceState(window.history.state, "", url);
+  }
 
   function handleKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     let next: number;
