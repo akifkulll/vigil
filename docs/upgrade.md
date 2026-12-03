@@ -46,7 +46,7 @@ Tarayıcınızda `http://127.0.0.1:3000` adresini açın veya sağlık kontrolü
 docker compose ps
 ```
 
-`server` servisi `healthy`, `web` servisi `running` durumuna geçtiğinde güncelleme tamamlanmıştır. Yükseltme sonrası sistemin sorunsuz çalıştığından emin olduktan sonra isterseniz `/data` içindeki eski `.bak` yedeğini silebilirsiniz.
+Her iki servis (`server` ve `web`) `healthy` durumuna geçtiğinde güncelleme tamamlanmıştır. Yükseltme sonrası sistemin sorunsuz çalıştığından emin olduktan sonra isterseniz `/data` içindeki eski `.bak` yedeğini silebilirsiniz.
 
 ### Geri alma (Rollback)
 
@@ -102,7 +102,7 @@ Open `http://127.0.0.1:3000` in your browser or check container health:
 docker compose ps
 ```
 
-Once `server` reports `healthy` and `web` is `running`, the upgrade is complete. After confirming everything works as expected, you may remove the old `.bak` backup file inside `/data` to reclaim disk space.
+Once both `server` and `web` report `healthy`, the upgrade is complete. After confirming everything works as expected, you may remove the old `.bak` backup file inside `/data` to reclaim disk space.
 
 ### Rollback
 

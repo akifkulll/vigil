@@ -180,4 +180,19 @@ describe("the guide", () => {
     expect(commands.indexOf("docker compose pull")).toBeGreaterThanOrEqual(0);
     expect(commands.indexOf("docker compose up -d")).toBeGreaterThan(commands.indexOf("docker compose pull"));
   });
+
+  test("the status it tells the user to wait for is what docker compose ps shows: both services healthy", () => {
+    const root = join(import.meta.dir, "..", "..", "..");
+    const compose = Bun.YAML.parse(readFileSync(join(root, "docker-compose.yml"), "utf8")) as {
+      services: Record<string, { healthcheck?: unknown; build?: { dockerfile?: string } }>;
+    };
+    for (const [name, service] of Object.entries(compose.services)) {
+      // A healthcheck in the compose file, or the one built into the image.
+      const dockerfile = service.build?.dockerfile;
+      const inImage = dockerfile !== undefined && /^HEALTHCHECK /m.test(readFileSync(join(root, dockerfile), "utf8"));
+      expect([name, service.healthcheck !== undefined || inImage]).toEqual([name, true]);
+    }
+    expect(GUIDE).toContain("Once both `server` and `web` report `healthy`");
+    expect(GUIDE).toContain("Her iki servis (`server` ve `web`) `healthy`");
+  });
 });
