@@ -163,7 +163,9 @@ Every error has the same shape and an HTTP status:
 | `GET /v1/findings?rule=&template=&quarter=&company=&sort=` | #223 | Findings, without steps |
 | `GET /v1/findings/{id}` | #224 | One finding with steps and sources |
 | `GET /v1/quality?quarter=` | #225 | Quality summary per quarter and the non-passing files |
-| `GET /v1/settings`, `PUT /v1/settings` | #226 | Settings, including the optional LLM provider (Anthropic, Gemini, OpenAI-compatible, Ollama; #253); the API key is write-only |
+| `GET /v1/settings`, `PUT /v1/settings`, `POST /v1/settings/llm/test` | #226, #253 | Settings, including the optional LLM provider (Anthropic, Gemini, OpenAI-compatible, Ollama; #253); the API key is write-only; test connection without returning the key |
+| `GET /v1/storage`, `DELETE /v1/quarters/{quarter}` | #191, #252 | Disk usage per quarter and free disk space; remove a quarter from Zova and DuckDB (recomputing any remaining reports whose metrics or findings referenced it; returns `409 conflict` while that quarter is `pending` or `running` in downloads) |
+| `POST /v1/rebuild` | #162, #173 | Rebuild derived DuckDB tables in place from the Zova archive |
 | `POST /v1/downloads`, `GET /v1/downloads/events` | #227 | Start a download; progress as server-sent events |
 | `GET /v1/openapi.json` | #228 | Generated description of these routes |
 

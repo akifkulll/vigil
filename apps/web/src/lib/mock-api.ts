@@ -11,10 +11,15 @@ import {
   type Finding,
   type GetRoutes,
   type ListResponse,
+  type LlmSettingsUpdate,
+  type LlmTestResult,
+  type QuarterRemoved,
+  type RebuildResult,
   type Settings,
   type SettingsUpdate,
   type Statement,
   type StatementName,
+  type StorageSummary,
 } from "@vigil/api-types";
 import { Hono } from "hono";
 import { companies, finding, findingDetail, meta, metrics, quality, reports, statements } from "./mock-fixtures.ts";
@@ -240,6 +245,55 @@ app.put("/settings", async (context) => {
   state.settings = { ...settings, quarters: update.quarters ?? settings.quarters, llm: nextLlm };
   return context.json(state.settings);
 });
+app.post("/settings/llm/test", async (context) => {
+  const raw = await context.req.text();
+  const body = raw.trim() ? (JSON.parse(raw) as Partial<LlmSettingsUpdate>) : state.settings.llm;
+  if (!body || !body.provider || !body.model) return invalid("llm");
+  return context.json({
+    ok: true,
+    provider: body.provider,
+    model: body.model,
+    message: "Örnek modda bağlantı testi başarılı.",
+  } satisfies LlmTestResult);
+});
+app.get("/storage", (context) => {
+  const quarters = state.settings.quarters.map((quarter) => {
+    const loaded = meta.quarters.find((item) => item.quarter === quarter);
+    const files = loaded?.files ?? 0;
+    return {
+      quarter,
+      files,
+      reports: files,
+      size_bytes: files > 0 ? 1_050_000_000 : 0,
+    };
+  });
+  return context.json({
+    total_bytes: quarters.reduce((sum, q) => sum + q.size_bytes, 0),
+    free_bytes: 50_000_000_000,
+    quarters,
+  } satisfies StorageSummary);
+});
+app.delete("/quarters/:quarter", (context) => {
+  const quarter = context.req.param("quarter");
+  if (!/^\d{4}-[1-4]$/.test(quarter)) return invalid("quarter");
+  const existed = state.settings.quarters.includes(quarter);
+  state.settings = { ...state.settings, quarters: state.settings.quarters.filter((q) => q !== quarter) };
+  const loaded = meta.quarters.find((item) => item.quarter === quarter);
+  return context.json({
+    quarter,
+    removed_files: existed ? (loaded?.files ?? 0) : 0,
+    removed_reports: existed ? (loaded?.files ?? 0) : 0,
+    freed_bytes: existed && loaded ? 1_050_000_000 : 0,
+  } satisfies QuarterRemoved);
+});
+app.post("/rebuild", (context) =>
+  context.json({
+    disclosures: reports.length,
+    loaded: reports.length,
+    failed: 0,
+    findings: 1,
+  } satisfies RebuildResult),
+);
 app.get("/downloads", (context) => {
   const quarters = [...new Set([...state.settings.quarters, ...meta.quarters.map((q) => q.quarter)])]
     .sort()
@@ -300,10 +354,22 @@ const operations = {
   "/v1/findings/{id}": ["get"],
   "/v1/quality": ["get"],
   "/v1/settings": ["get", "put"],
+  "/v1/settings/llm/test": ["post"],
+  "/v1/storage": ["get"],
+  "/v1/quarters/{quarter}": ["delete"],
+  "/v1/rebuild": ["post"],
   "/v1/downloads": ["get", "post"],
   "/v1/downloads/events": ["get"],
   "/v1/openapi.json": ["get"],
-} satisfies Record<keyof GetRoutes | "/v1/downloads/events" | "/v1/openapi.json", string[]>;
+} satisfies Record<
+  | keyof GetRoutes
+  | "/v1/settings/llm/test"
+  | "/v1/quarters/{quarter}"
+  | "/v1/rebuild"
+  | "/v1/downloads/events"
+  | "/v1/openapi.json",
+  string[]
+>;
 
 app.get("/openapi.json", (context) =>
   context.json({

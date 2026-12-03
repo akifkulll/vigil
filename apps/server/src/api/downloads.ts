@@ -85,6 +85,14 @@ export class Downloads {
     return this.running !== null;
   }
 
+  /** True while `q` is queued (`pending`) or actively downloading (`running`) (#191, #252). */
+  isQuarterActive(q: Quarter): boolean {
+    return quarterDownloads(this.store).some(
+      (row) =>
+        row.year === q.year && row.quarter === q.quarter && (row.status === "pending" || row.status === "running"),
+    );
+  }
+
   /** Current persisted status per chosen quarter plus available disk space on the data volume (#250, #251). */
   state(): DownloadState {
     const free_bytes = this.options.freeBytes ? this.options.freeBytes() : freeDiskBytes(this.options.rawDir ?? "data");

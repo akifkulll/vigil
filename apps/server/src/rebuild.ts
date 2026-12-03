@@ -13,7 +13,9 @@
  * loaded report once all are loaded, so the TTM metrics find their previous year-end report
  * and reports that fail a blocking check produce no findings.
  */
-import { existsSync, renameSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, renameSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import type { VigilConfig } from "@vigil/core";
 import { CPI_FILE, loadCpiSeries, readCpiFile } from "./cpi.ts";
 import { close, connect, type Database, loadFiling, rows } from "./db.ts";
@@ -144,4 +146,155 @@ export async function rebuildDatabase(
   rmSync(`${dbPath}.wal`, { force: true });
   renameSync(tmp, dbPath);
   return out;
+}
+
+const REBUILT_TABLES = [
+  "finding_inputs",
+  "finding_steps",
+  "findings",
+  "metric_inputs",
+  "metrics",
+  "check_results",
+  "facts",
+  "reports",
+  "cpi_monthly",
+  "config_versions",
+  "companies",
+] as const;
+
+/** Copy company metadata rows from an open DuckDB connection into `target`; returns how many companies got metadata. */
+async function copyCompaniesFromLive(live: Database, target: Database): Promise<number> {
+  const existing = await rows(
+    live,
+    `SELECT company_code, ${METADATA.join(", ")} FROM companies WHERE mkk_member_oid IS NOT NULL`,
+  );
+  let copied = 0;
+  for (const row of existing) {
+    const code = String(row.company_code);
+    const [present] = await rows(target, "SELECT 1 AS ok FROM companies WHERE company_code = $1", [code]);
+    if (!present) continue;
+    const stockCodes = Array.isArray(row.stock_codes)
+      ? `[${row.stock_codes.map((s) => `'${String(s).replaceAll("'", "''")}'`).join(", ")}]`
+      : "NULL";
+    const sqlStr = (v: unknown) => (v === null || v === undefined ? "NULL" : `'${String(v).replaceAll("'", "''")}'`);
+    const readAt =
+      row.sectors_read_at === null || row.sectors_read_at === undefined
+        ? "NULL"
+        : `TIMESTAMP '${new Date(row.sectors_read_at as string | Date).toISOString().replace("T", " ").replace("Z", "")}'`;
+    await target.con.run(
+      `UPDATE companies SET
+         mkk_member_oid = ${sqlStr(row.mkk_member_oid)},
+         stock_codes = ${stockCodes},
+         title = ${sqlStr(row.title)},
+         template_family = ${sqlStr(row.template_family)},
+         main_sector_no = ${sqlStr(row.main_sector_no)},
+         main_sector_name = ${sqlStr(row.main_sector_name)},
+         sector_no = ${sqlStr(row.sector_no)},
+         sector_name = ${sqlStr(row.sector_name)},
+         sectors_read_at = ${readAt},
+         search_key = ${sqlStr(row.search_key)}
+       WHERE company_code = ${sqlStr(code)}`,
+    );
+    copied += 1;
+  }
+  return copied;
+}
+
+/**
+ * Rebuild derived tables inside an already-open DuckDB connection without restarting the server (#162, #173).
+ * Builds into a separate temporary DuckDB file first, then attaches it and replaces every derived table inside
+ * one short all-or-nothing transaction so the live database is never served empty and remains unchanged on failure.
+ */
+export async function rebuildInPlace(
+  store: Store,
+  db: Database,
+  options: { onProgress?: (done: number, total: number) => void; cpiFile?: string; config?: VigilConfig } = {},
+): Promise<RebuildSummary> {
+  const tmpDir = mkdtempSync(join(tmpdir(), "vigil-rebuild-"));
+  const tmpPath = join(tmpDir, "rebuilt.duckdb");
+  const ids = store
+    .query("SELECT DISTINCT disclosure_id FROM raw_files ORDER BY disclosure_id")
+    .map((r) => Number(r.disclosure_id));
+
+  const out: RebuildSummary = {
+    disclosures: ids.length,
+    loaded: 0,
+    failed: [],
+    facts: 0,
+    blocked: 0,
+    checks: { passed: 0, failed: 0, not_checked: 0, informational_differences: 0, known_errors: 0 },
+    cpi_months: 0,
+    metric_reports: 0,
+    findings: 0,
+    companies_copied: 0,
+  };
+
+  try {
+    // 1. Build everything into a separate temporary DuckDB file; the live db is untouched if anything fails.
+    const tmpDb = await connect(tmpPath);
+    try {
+      const config = await prepareFindingsConfig(tmpDb, { config: options.config });
+      const cpi = readCpiFile(options.cpiFile ?? CPI_FILE);
+      out.cpi_months = await loadCpiSeries(tmpDb, cpi);
+
+      for (const [i, id] of ids.entries()) {
+        const file = latestFile(store, id);
+        if (file === null) continue;
+        const report = checkStoredFile(store, file);
+        if (report.status === "checked") {
+          await loadFiling(tmpDb, report.filing, { checks: report.checks });
+          out.loaded += 1;
+          out.facts += report.filing.facts.length;
+          if (report.blocking.length > 0) out.blocked += 1;
+          const c = checkSummary(report.checks);
+          for (const k of Object.keys(c) as (keyof typeof c)[]) out.checks[k] += c[k];
+        } else {
+          out.failed.push({ disclosure_id: id, file_name: file.file_name, reason: report.reason });
+        }
+        options.onProgress?.(i + 1, ids.length);
+      }
+
+      // Copy company metadata from the live database before computing findings (decision 0017).
+      out.companies_copied = await copyCompaniesFromLive(db, tmpDb);
+
+      for (const r of await rows(tmpDb, "SELECT disclosure_id FROM reports ORDER BY disclosure_id")) {
+        const disclosureId = Number(r.disclosure_id);
+        if (await computeAndStore(tmpDb, disclosureId, { cpi })) out.metric_reports += 1;
+        const f = await computeAndStoreFindings(tmpDb, disclosureId, { config, storeConfig: false });
+        if (f !== null) out.findings += f.added + f.kept;
+      }
+      await tmpDb.con.run("CHECKPOINT");
+    } finally {
+      close(tmpDb);
+    }
+
+    // 2. Atomic swap into the live database in one short transaction.
+    const quoted = tmpPath.replaceAll("'", "''");
+    await db.con.run(`ATTACH '${quoted}' AS rebuilt (READ_ONLY)`);
+    try {
+      await db.con.run("BEGIN TRANSACTION");
+      try {
+        for (const table of REBUILT_TABLES) {
+          await db.con.run(`DELETE FROM ${table}`);
+          await db.con.run(`INSERT INTO ${table} SELECT * FROM rebuilt.${table}`);
+        }
+        await db.con.run("COMMIT");
+      } catch (e) {
+        await db.con.run("ROLLBACK");
+        throw e;
+      }
+    } finally {
+      await db.con.run("DETACH rebuilt");
+    }
+
+    try {
+      await db.con.run("CHECKPOINT");
+    } catch {
+      // In-memory databases do not support CHECKPOINT.
+    }
+
+    return out;
+  } finally {
+    rmSync(tmpDir, { recursive: true, force: true });
+  }
 }

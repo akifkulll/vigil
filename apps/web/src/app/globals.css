@@ -497,7 +497,7 @@ main {
   margin: 0;
 }
 
-/* First-run setup and interactive panels (#165, #250, #251). */
+/* First-run setup and settings page panels/forms (#165, #173, #250-#253). */
 .button-primary {
   border-color: var(--color-accent);
   background: var(--color-accent);
@@ -509,6 +509,12 @@ main {
 .button-primary:hover:not(:disabled) {
   opacity: 0.92;
   background: var(--color-accent);
+}
+
+.button-danger {
+  border-color: var(--color-text);
+  background: var(--color-text);
+  color: var(--color-surface);
 }
 
 .button-row {
@@ -665,6 +671,56 @@ main {
   margin: 0;
   padding-inline-start: var(--space-6);
   font-size: var(--font-size-small);
+}
+
+.settings-form {
+  display: grid;
+  gap: var(--space-4);
+  max-inline-size: 38rem;
+}
+
+.form-field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.form-field label {
+  font-weight: var(--font-weight-heading);
+}
+
+.field-help {
+  font-size: var(--font-size-small);
+}
+
+.text-input {
+  inline-size: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-page);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.inline-form .text-input {
+  inline-size: auto;
+  min-inline-size: 12rem;
+}
+
+.confirm-box {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-subtle);
 }
 
 @media (max-width: 36rem) {

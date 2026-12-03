@@ -42,6 +42,7 @@ describe("every GET route answers", () => {
     "/findings/2026-2-KATMR-gross_margin_change",
     "/quality",
     "/settings",
+    "/storage",
     "/downloads",
     "/openapi.json",
   ]) {

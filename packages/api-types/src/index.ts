@@ -331,6 +331,45 @@ export interface SettingsUpdate {
   llm?: LlmSettingsUpdate | null;
 }
 
+/** Disk usage of one stored quarter (`GET /v1/storage`, #191, #252). */
+export interface QuarterStorage {
+  quarter: string;
+  files: number;
+  reports: number;
+  size_bytes: number;
+}
+
+/** Disk usage summary across stored quarters and free space on the data volume (`GET /v1/storage`). */
+export interface StorageSummary {
+  total_bytes: number;
+  free_bytes: number | null;
+  quarters: QuarterStorage[];
+}
+
+/** Result of removing a quarter from Zova and DuckDB (`DELETE /v1/quarters/{quarter}`, #191). */
+export interface QuarterRemoved {
+  quarter: string;
+  removed_files: number;
+  removed_reports: number;
+  freed_bytes: number;
+}
+
+/** Result of testing an LLM provider connection (`POST /v1/settings/llm/test`, #253). */
+export interface LlmTestResult {
+  ok: boolean;
+  provider: LlmProvider;
+  model: string;
+  message: string;
+}
+
+/** Result of rebuilding DuckDB from the Zova archive (`POST /v1/rebuild`, #162, #173). */
+export interface RebuildResult {
+  disclosures: number;
+  loaded: number;
+  failed: number;
+  findings: number;
+}
+
 export interface DownloadRequest {
   quarters: string[];
 }
@@ -382,6 +421,7 @@ export interface GetRoutes {
   "/v1/findings/{id}": FindingDetail;
   "/v1/quality": QualityResponse;
   "/v1/settings": Settings;
+  "/v1/storage": StorageSummary;
   "/v1/downloads": DownloadState;
 }
 
