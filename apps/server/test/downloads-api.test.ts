@@ -115,7 +115,10 @@ async function listen(until: (events: Received[]) => boolean, headers: Record<st
           .split("\n")
           .find((l) => l.startsWith(`${name}: `))
           ?.slice(name.length + 2) ?? "";
-      events.push({ id: field("id"), event: field("event"), data: JSON.parse(field("data")) as DownloadEvent });
+      // A block of comment lines only (": vigil") is not an event; EventSource skips it too.
+      if (block.split("\n").some((l) => l.startsWith("data: "))) {
+        events.push({ id: field("id"), event: field("event"), data: JSON.parse(field("data")) as DownloadEvent });
+      }
       end = text.indexOf("\n\n");
     }
   }
@@ -163,6 +166,16 @@ describe("a download followed to the end", () => {
       true,
     ]);
     expect(done).toEqual({ type: "done", quarter: "2025-4", stored: 0, failed: 0 });
+  });
+});
+
+describe("an idle stream (#435)", () => {
+  test("starts with a comment at once, so a client sees the response before any download moves", async () => {
+    const r = await app.fetch(new Request("http://127.0.0.1/v1/downloads/events"));
+    const reader = (r.body as ReadableStream<Uint8Array>).getReader();
+    const first = await Promise.race([reader.read(), Bun.sleep(1_000).then(() => null)]);
+    expect(first === null ? null : new TextDecoder().decode(first.value)).toBe(": vigil\n\n");
+    await reader.cancel();
   });
 });
 

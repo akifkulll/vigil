@@ -142,27 +142,24 @@ export function createClient(options: ClientOptions = {}) {
 export type ApiClient = ReturnType<typeof createClient>;
 
 /**
- * The API's address (#261):
- * - in the browser, `NEXT_PUBLIC_API_URL` (fixed when the app is built) or 127.0.0.1:8787, which the user's computer
- *   reaches through the port docker-compose publishes;
- * - on the web server (server components), `VIGIL_API_URL` if set, read when the server starts: in docker-compose the
- *   server's address on the compose network (`http://server:8787`), because 127.0.0.1 in the web container is the
- *   web container itself.
+ * The API's address (#261, #435):
+ * - in the browser, the web app's own origin: `/v1/...` goes to the route handler in `app/v1/[...path]`, which
+ *   forwards it to the API (`proxyApiRequest`). A page on 127.0.0.1:3000 calling 127.0.0.1:8787 would be cross-origin,
+ *   and the API sends no CORS headers on purpose: only this app may call it from a browser.
+ * - on the web server (server components and the proxy), `VIGIL_API_URL` if set, read at run time: in docker-compose
+ *   the server's address on the compose network (`http://server:8787`), because 127.0.0.1 in the web container is the
+ *   web container itself. Otherwise 127.0.0.1:8787.
  */
-export function pickApiUrl(p: { onServer: boolean; serverUrl?: string; publicUrl?: string }): string {
-  if (p.onServer && p.serverUrl) return p.serverUrl;
-  return p.publicUrl || DEFAULT_API_URL;
+export function pickApiUrl(p: { onServer: boolean; serverUrl?: string }): string {
+  if (!p.onServer) return "";
+  return p.serverUrl || DEFAULT_API_URL;
 }
 
-/** The client the app uses. The env names are written out so Next.js can put `NEXT_PUBLIC_API_URL` in the bundle. */
+/** The client the app uses. */
 export const api: ApiClient = createClient({
   baseUrl: mockApiEnabled
     ? mockApiPath
-    : pickApiUrl({
-        onServer: typeof window === "undefined",
-        serverUrl: process.env.VIGIL_API_URL,
-        publicUrl: process.env.NEXT_PUBLIC_API_URL,
-      }),
+    : pickApiUrl({ onServer: typeof window === "undefined", serverUrl: process.env.VIGIL_API_URL }),
   // The browser uses the Next route handler. Server components call the same mock without an HTTP round trip.
   fetch:
     mockApiEnabled && typeof window === "undefined"
@@ -176,4 +173,70 @@ export const api: ApiClient = createClient({
 /** The one place an amount string becomes a bigint. `null` unless the value is `ok`. */
 export function toBigInt(v: Value): bigint | null {
   return v.status === "ok" ? parseAmount(v.value) : null;
+}
+
+// ---- The same-origin proxy (#435) -------------------------------------------------------------------------------
+
+/** Request headers the API reads. Nothing else is forwarded: no cookies, no browser headers. */
+const FORWARDED_REQUEST_HEADERS = ["accept", "content-type", "last-event-id"] as const;
+/** Response headers passed back. The body is re-streamed, so length and encoding are the proxy's own. */
+const FORWARDED_RESPONSE_HEADERS = ["content-type", "cache-control", "retry-after"] as const;
+
+function proxyError(status: number, code: ErrorCode, message: string): Response {
+  const body: ErrorResponse = { error: { code, message, details: {} } };
+  return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8" } });
+}
+
+/** True when a browser says the request comes from another site. A request without `Origin` is not a browser's. */
+function crossSite(request: Request): boolean {
+  const origin = request.headers.get("origin");
+  if (origin === null) return false;
+  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? new URL(request.url).host;
+  try {
+    return new URL(origin).host !== host;
+  } catch {
+    return true;
+  }
+}
+
+/**
+ * Forward a browser's `/v1/...` request to the API at `apiUrl` and stream the answer back (#435), server-sent events
+ * included. Writes from another site are refused, so a page elsewhere cannot use the browser to change settings or
+ * start downloads. The API being down gives the API's own error shape, `not_ready`.
+ */
+export async function proxyApiRequest(request: Request, apiUrl: string, send: Fetch): Promise<Response> {
+  const method = request.method.toUpperCase();
+  if (method !== "GET" && method !== "HEAD" && crossSite(request)) {
+    return proxyError(403, "invalid_request", "Bu istek başka bir siteden geldiği için reddedildi.");
+  }
+  const url = new URL(request.url);
+  const target = `${apiUrl.replace(/\/+$/, "")}${url.pathname}${url.search}`;
+  const headers = new Headers();
+  for (const name of FORWARDED_REQUEST_HEADERS) {
+    const value = request.headers.get(name);
+    if (value !== null) headers.set(name, value);
+  }
+  let upstream: Response;
+  try {
+    upstream = await send(target, {
+      method,
+      headers,
+      body: method === "GET" || method === "HEAD" ? undefined : await request.arrayBuffer(),
+      // A closed page closes the API's event stream too.
+      signal: request.signal,
+      redirect: "manual",
+      // Next.js's fetch would otherwise try to cache the answer, reading the whole body before returning.
+      cache: "no-store",
+    });
+  } catch {
+    return proxyError(503, "not_ready", "Vigil sunucusuna ulaşılamadı.");
+  }
+  const out = new Headers();
+  for (const name of FORWARDED_RESPONSE_HEADERS) {
+    const value = upstream.headers.get(name);
+    if (value !== null) out.set(name, value);
+  }
+  // Proxies in front of the app must not hold back server-sent events.
+  if (out.get("content-type")?.startsWith("text/event-stream")) out.set("X-Accel-Buffering", "no");
+  return new Response(upstream.body, { status: upstream.status, headers: out });
 }

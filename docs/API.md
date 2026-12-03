@@ -7,6 +7,7 @@ Status: **v1 draft for the local release.** Changes to shapes go through a PR th
 ## Conventions
 
 - **Base path** `/v1`. Served on `127.0.0.1` only (decision 0008). Read-only except settings and downloads.
+- **From a browser, through the web app.** The API sends no CORS headers. The web app serves the same paths under its own origin (`http://127.0.0.1:3000/v1/...`) and forwards them to the API, server-sent events included (#435); it refuses writes whose `Origin` is another site (403, `invalid_request`), and answers 503 `not_ready` when the API cannot be reached.
 - **JSON**, UTF-8. Field names are `snake_case`.
 - **Amounts are strings.** Every TL amount is an integer string (`"189492068"`), because JavaScript numbers lose precision above 2^53 and amounts are `bigint` in the server. Ratios are decimal strings with fixed digits (`"0.215430"`). Counts and basis points are JSON numbers.
 - **Dates** are ISO 8601: `"2026-06-30"`; times are UTC with `Z`: `"2026-08-17T16:05:18Z"`.

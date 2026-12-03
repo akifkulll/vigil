@@ -106,16 +106,14 @@ test("nothing in src calls fetch except the API client", () => {
   expect(offenders).toEqual([]);
 });
 
-describe("the API address (#261)", () => {
-  test("the web server uses VIGIL_API_URL; the browser never does", () => {
-    const urls = { serverUrl: "http://server:8787", publicUrl: "http://127.0.0.1:8787" };
-    expect(pickApiUrl({ onServer: true, ...urls })).toBe("http://server:8787");
-    expect(pickApiUrl({ onServer: false, ...urls })).toBe("http://127.0.0.1:8787");
+describe("the API address (#261, #435)", () => {
+  test("the web server uses VIGIL_API_URL; the browser stays on the page's own origin", () => {
+    expect(pickApiUrl({ onServer: true, serverUrl: "http://server:8787" })).toBe("http://server:8787");
+    expect(pickApiUrl({ onServer: false, serverUrl: "http://server:8787" })).toBe("");
   });
 
-  test("without settings both use 127.0.0.1:8787", () => {
+  test("without settings the web server uses 127.0.0.1:8787", () => {
     expect(pickApiUrl({ onServer: true })).toBe(DEFAULT_API_URL);
-    expect(pickApiUrl({ onServer: false, serverUrl: "http://server:8787" })).toBe(DEFAULT_API_URL);
-    expect(pickApiUrl({ onServer: true, serverUrl: "", publicUrl: "" })).toBe(DEFAULT_API_URL);
+    expect(pickApiUrl({ onServer: true, serverUrl: "" })).toBe(DEFAULT_API_URL);
   });
 });

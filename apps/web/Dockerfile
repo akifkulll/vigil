@@ -4,9 +4,9 @@
 # - Production build with Next.js's standalone output: the image holds the built app and the files it needs only.
 # - Runs as the image's non-root `bun` user and listens on every container interface; docker-compose.yml publishes
 #   the port on 127.0.0.1 only.
-# - The server's address comes from the compose file: `VIGIL_API_URL` (read at run time) for server-side requests,
-#   on the compose network (`http://server:8787`). The browser reaches the API at `NEXT_PUBLIC_API_URL`, set when the
-#   image is built; its default 127.0.0.1:8787 is the port compose publishes on the user's computer.
+# - The server's address comes from the compose file: `VIGIL_API_URL`, read at run time, on the compose network
+#   (`http://server:8787`). The browser never calls the API directly: it calls `/v1/...` on this app, which forwards
+#   to `VIGIL_API_URL` (#435), so nothing about the API is fixed when the image is built.
 
 FROM oven/bun:1.4.4-slim AS build
 WORKDIR /app
@@ -20,9 +20,7 @@ RUN bun install --frozen-lockfile
 COPY tsconfig.json ./
 COPY packages/api-types packages/api-types
 COPY apps/web apps/web
-ARG NEXT_PUBLIC_API_URL=http://127.0.0.1:8787
-ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL \
-    NEXT_TELEMETRY_DISABLED=1
+ENV NEXT_TELEMETRY_DISABLED=1
 RUN cd apps/web && bun run build
 
 FROM oven/bun:1.4.4-slim

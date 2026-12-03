@@ -225,6 +225,10 @@ export function downloadRoutes(downloads: Downloads): Routes {
           wake?.();
         });
         try {
+          // A comment line, ignored by EventSource, so the response starts now (#435): until its first byte, a client
+          // (fetch in Node or Bun, the web app's proxy) does not see the response at all, and nothing else is written
+          // until a download moves.
+          await stream.write(": vigil\n\n");
           while (open) {
             for (const e of downloads.after(seen)) {
               await stream.writeSSE({ id: String(e.id), event: e.event.type, data: JSON.stringify(e.event) });

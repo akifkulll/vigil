@@ -41,7 +41,6 @@ services:
       - "127.0.0.1:3000:3000"
     environment:
       - VIGIL_API_URL=http://server:8787
-      - NEXT_PUBLIC_API_URL=http://127.0.0.1:8787
       - NODE_ENV=production
     depends_on:
       server:

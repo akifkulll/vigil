@@ -137,7 +137,7 @@ Raw and TL values are integers and are held as `bigint`. Ratios are computed wit
 - `docker compose up` starts `server` and `web`; data lives in one Docker volume (the Zova file and the DuckDB file).
 - The images: [`apps/server/Dockerfile`](../apps/server/Dockerfile) (#260) and [`apps/web/Dockerfile`](../apps/web/Dockerfile) (#261), built from the repository root. Both run as a non-root user and report healthy (`/v1/ready` for the server).
   - Inside a container, 127.0.0.1 is the container itself. So the images listen on every container interface (`VIGIL_HOST=0.0.0.0` for the server, the only other value `listenHost` accepts), and `docker-compose.yml` publishes the ports as `127.0.0.1:8787` and `127.0.0.1:3000`. Nothing is reachable from the network (decision 0008).
-  - The web server reaches the API at `VIGIL_API_URL` (`http://server:8787` on the compose network). The browser uses `NEXT_PUBLIC_API_URL`, 127.0.0.1:8787 by default.
+  - The web server reaches the API at `VIGIL_API_URL` (`http://server:8787` on the compose network). The browser calls `/v1/...` on the web app's own origin, which forwards it to `VIGIL_API_URL` and streams the answer back, server-sent events included (#435). The API sends no CORS headers, so no other web page can read it from a browser, and the proxy refuses writes that come from another site.
   - CI builds both images and waits for them to become healthy.
 - Images are published to GitHub Container Registry; users do not build them.
 - A launcher script and an install guide cover Docker Desktop for users who are not developers.
