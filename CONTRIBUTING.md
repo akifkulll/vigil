@@ -41,6 +41,8 @@ git push -u fork HEAD
 
 CI runs lint, type check and tests on every pull request.
 
+Web tests live in `apps/web/test` and run with the rest (`bun test`, or `bun test` inside `apps/web`). Most render a component to a string with `renderToStaticMarkup`. A component that changes when the user clicks or types gets a document for its test file with `withDom()` from `apps/web/test/support/dom.tsx` (happy-dom), and `mount(...)` to render, click and read it; `apps/web/test/component-examples.test.tsx` shows both. The document exists only while that file runs, so other tests still see no `window`, as server components do.
+
 Layout (`docs/ARCHITECTURE.md`): `packages/core` holds the parser, checks, quality report, metrics and findings, with no file or network access; `apps/server` holds the downloader, the DuckDB loader and the command-line tools. Raw and TL amounts are `bigint`, never `number`.
 
 ### Opening a pull request
