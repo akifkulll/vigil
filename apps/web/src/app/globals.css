@@ -733,3 +733,15 @@ main {
     padding-block: var(--space-8);
   }
 }
+
+/* Finding list filters (#241): the fields side by side, wrapping on narrow screens. */
+.filter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: flex-end;
+}
+
+.filter-form .form-field {
+  min-width: 12rem;
+}
