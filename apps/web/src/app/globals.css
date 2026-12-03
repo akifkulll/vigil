@@ -828,3 +828,48 @@ main {
 .segmented .button {
   text-decoration: none;
 }
+
+/* Company page metrics (#246). */
+.metrics-panel {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.metric {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.metric-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.metric summary {
+  cursor: pointer;
+}
+
+.metric-label {
+  font-weight: var(--font-weight-heading);
+}
+
+.metric-value {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.calculation-steps {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+}
+
+.calculation-label {
+  color: var(--color-muted);
+}

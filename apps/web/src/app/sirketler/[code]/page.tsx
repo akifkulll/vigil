@@ -1,6 +1,7 @@
-import type { CompanyDetail, Statement } from "@vigil/api-types";
+import type { CompanyDetail, MetricsResponse, Statement } from "@vigil/api-types";
 import type { Metadata } from "next";
 import { CompanyHeader } from "../../../components/CompanyHeader.tsx";
+import { MetricsPanel } from "../../../components/MetricsPanel.tsx";
 import { StatementTable } from "../../../components/StatementTable.tsx";
 import { Tabs } from "../../../components/Tabs.tsx";
 import { ViewToggle } from "../../../components/ViewToggle.tsx";
@@ -31,7 +32,8 @@ async function load<T>(fn: () => Promise<T>): Promise<{ data: T | null; error: s
  * Company page (#82, #243): the company and its reports, the one chosen in the URL (`?rapor=`, the latest by
  * default) shown below, its statements in tabs (#244): balance sheet, income statement, cash flow, each in the table of
  * #237. The open tab is in the URL (`?tablo=`); each statement's error is shown in its own tab. Income and cash flow
- * have a 3-month / cumulative toggle (#245, `?gosterim=`) that asks the API for the other view.
+ * have a 3-month / cumulative toggle (#245, `?gosterim=`) that asks the API for the other view. The report's metrics
+ * follow (#246), with their calculation steps and the reason of any that cannot be computed.
  */
 export default async function CompanyPage({
   params,
@@ -48,13 +50,18 @@ export default async function CompanyPage({
   const view = statementView(first(query.gosterim));
   const company = await load<CompanyDetail>(() => api.company(code));
   const { report, unknown } = company.data ? selectReport(company.data, rapor) : { report: null, unknown: null };
-  const statements = report
-    ? await Promise.all(
-        STATEMENT_TABS.map((t) =>
-          load<Statement>(() => api.statement(report.document_id, t.statement, t.hasViews ? { view: view.view } : {})),
+  const [statements, metrics] = report
+    ? await Promise.all([
+        Promise.all(
+          STATEMENT_TABS.map((t) =>
+            load<Statement>(() =>
+              api.statement(report.document_id, t.statement, t.hasViews ? { view: view.view } : {}),
+            ),
+          ),
         ),
-      )
-    : [];
+        load<MetricsResponse>(() => api.metrics(code, { version: `report:${report.document_id}` })),
+      ])
+    : [[], null];
   return (
     <div className="page-stack">
       {company.data ? (
@@ -109,6 +116,17 @@ export default async function CompanyPage({
             };
           })}
         />
+      )}
+      {metrics && (
+        <section className="page-stack" aria-label="Ölçütler">
+          <h2>Ölçütler</h2>
+          {metrics.error && (
+            <output className="notice notice-error" role="alert">
+              Ölçütler yüklenemedi: {metrics.error}
+            </output>
+          )}
+          {metrics.data && <MetricsPanel metrics={metrics.data} />}
+        </section>
       )}
     </div>
   );

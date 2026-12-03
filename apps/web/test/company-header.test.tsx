@@ -137,6 +137,10 @@ describe("the page", () => {
     fetchSpy = spyOn(globalThis, "fetch").mockImplementation((async (input: string | URL | Request) => {
       const url = new URL(String(input));
       requested.push(url.pathname);
+      if (url.pathname.endsWith("/metrics")) {
+        const error = { error: { code: "not_found", message: "Ölçüt yok.", details: {} } };
+        return new Response(JSON.stringify(error), { status: 404, headers: { "Content-Type": "application/json" } });
+      }
       const body = url.pathname.endsWith("/companies/KATMR")
         ? COMPANY
         : statement(/\/reports\/(\w+)\//.exec(url.pathname)?.[1] ?? "");
