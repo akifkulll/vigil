@@ -137,7 +137,7 @@ describe("S2 and S3 carry their inputs too", () => {
         fact({
           role_code: cf,
           row_id: `general_role_${cf}-row-2`,
-          label_tr: "İşletme Faaliyetlerinden Nakit Akışları",
+          label_tr: "İŞLETME FAALİYETLERİNDEN NAKİT AKIŞLARI",
           raw_value: -150_000n,
           scale_unit: "BİN TL",
           normalized_value_tl: -150_000_000n,
