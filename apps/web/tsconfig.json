@@ -28,10 +28,10 @@
     "next-env.d.ts",
     "src",
     "test",
-    "e2e",
+    "e2e/*.e2e.ts",
     "playwright.config.ts",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules", "e2e/fixture-server.ts"]
 }
