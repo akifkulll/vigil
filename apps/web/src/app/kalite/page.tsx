@@ -1,5 +1,6 @@
 import type { Quality } from "@vigil/api-types";
 import type { Metadata } from "next";
+import { DataQualityBadge } from "../../components/DataQualityBadge.tsx";
 import { Table } from "../../components/primitives.tsx";
 import { QualityChart } from "../../components/QualityChart.tsx";
 import { Tabs } from "../../components/Tabs.tsx";
@@ -63,10 +64,12 @@ export default async function QualityPage() {
                       </tr>
                     </thead>
                     <tbody>
-                      {quarter.files.map(({ file, status }) => (
+                      {quarter.files.map(({ file, status, reason }) => (
                         <tr key={file}>
                           <td>{file}</td>
-                          <td>{labels[status]}</td>
+                          <td>
+                            <DataQualityBadge quality={status} reason={reason} />
+                          </td>
                         </tr>
                       ))}
                     </tbody>
