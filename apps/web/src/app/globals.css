@@ -271,7 +271,14 @@ main {
 }
 
 .header-search-status {
+  position: absolute;
+  z-index: 10;
+  inset-block-start: calc(100% + var(--space-1));
+  inset-inline: 0;
   padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
   font-size: var(--font-size-small);
 }
 

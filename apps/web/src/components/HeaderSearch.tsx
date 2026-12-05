@@ -27,21 +27,25 @@ export function HeaderSearch({ client = api, onNavigate, debounceMs = DEFAULT_DE
   const optionPrefix = useId();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<Company[]>([]);
+  const [resolvedQuery, setResolvedQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const requestIdRef = useRef(0);
+  const optionRefs = useRef<(HTMLAnchorElement | null)[]>([]);
 
   const trimmed = query.trim();
 
   useEffect(() => {
+    setResults([]);
+    setResolvedQuery("");
+    setActiveIndex(-1);
+
     if (trimmed === "") {
       requestIdRef.current += 1;
-      setResults([]);
       setLoading(false);
       setFailed(false);
-      setActiveIndex(-1);
       return;
     }
 
@@ -56,10 +60,12 @@ export function HeaderSearch({ client = api, onNavigate, debounceMs = DEFAULT_DE
         const deduped = dedupeCompanies(res.items);
         const filtered = filterCompanies(deduped, trimmed);
         setResults(filtered.length > 0 ? filtered : deduped);
+        setResolvedQuery(trimmed);
         setActiveIndex(-1);
       } catch {
         if (requestIdRef.current !== requestId) return;
         setResults([]);
+        setResolvedQuery(trimmed);
         setFailed(true);
         setActiveIndex(-1);
       } finally {
@@ -76,14 +82,29 @@ export function HeaderSearch({ client = api, onNavigate, debounceMs = DEFAULT_DE
     return () => clearTimeout(timer);
   }, [client, debounceMs, trimmed]);
 
-  const goTo = (company: Company) => {
-    const href = companyPath(company.code);
+  const closeAndReset = () => {
     setOpen(false);
     setActiveIndex(-1);
     setQuery("");
-    if (onNavigate) onNavigate(href);
-    else window.location.assign(href);
   };
+
+  const goTo = (company: Company, index?: number) => {
+    const href = companyPath(company.code);
+    if (onNavigate) {
+      closeAndReset();
+      onNavigate(href);
+      return;
+    }
+    const link = index !== undefined ? optionRefs.current[index] : null;
+    if (link) {
+      link.click();
+      return;
+    }
+    closeAndReset();
+    window.location.assign(href);
+  };
+
+  const currentResults = !loading && !failed && resolvedQuery === trimmed ? results : [];
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Escape") {
@@ -97,26 +118,39 @@ export function HeaderSearch({ client = api, onNavigate, debounceMs = DEFAULT_DE
     if (e.key === "ArrowDown") {
       e.preventDefault();
       if (!open && trimmed !== "") setOpen(true);
-      if (results.length > 0) setActiveIndex((i) => (i + 1) % results.length);
+      if (currentResults.length > 0) setActiveIndex((i) => (i + 1) % currentResults.length);
       return;
     }
     if (e.key === "ArrowUp") {
       e.preventDefault();
       if (!open && trimmed !== "") setOpen(true);
-      if (results.length > 0) setActiveIndex((i) => (i <= 0 ? results.length - 1 : i - 1));
+      if (currentResults.length > 0) setActiveIndex((i) => (i <= 0 ? currentResults.length - 1 : i - 1));
       return;
     }
     if (e.key === "Enter" && trimmed !== "") {
-      const chosen = activeIndex >= 0 ? results[activeIndex] : results[0];
+      if (currentResults.length === 0) return;
+      const chosenIndex = activeIndex >= 0 ? activeIndex : 0;
+      const chosen = currentResults[chosenIndex];
       if (chosen) {
         e.preventDefault();
-        goTo(chosen);
+        goTo(chosen, chosenIndex);
       }
     }
   };
 
-  const showList = open && trimmed !== "";
-  const activeOptionId = activeIndex >= 0 && results[activeIndex] ? `${optionPrefix}-${activeIndex}` : undefined;
+  const showDropdown = open && trimmed !== "";
+  const showListbox = showDropdown && currentResults.length > 0;
+  const statusMessage = !showDropdown
+    ? ""
+    : loading
+      ? "Aranıyor…"
+      : failed
+        ? "Arama şu an yapılamıyor."
+        : resolvedQuery === trimmed && currentResults.length === 0
+          ? "Eşleşen şirket bulunamadı."
+          : "";
+  const activeOptionId =
+    showListbox && activeIndex >= 0 && currentResults[activeIndex] ? `${optionPrefix}-${activeIndex}` : undefined;
 
   return (
     <div className="header-search">
@@ -128,8 +162,8 @@ export function HeaderSearch({ client = api, onNavigate, debounceMs = DEFAULT_DE
         type="search"
         role="combobox"
         aria-autocomplete="list"
-        aria-expanded={showList}
-        aria-controls={listboxId}
+        aria-expanded={showListbox}
+        aria-controls={showListbox ? listboxId : undefined}
         aria-activedescendant={activeOptionId}
         className="header-search-input"
         value={query}
@@ -147,43 +181,40 @@ export function HeaderSearch({ client = api, onNavigate, debounceMs = DEFAULT_DE
         }}
         onKeyDown={handleKeyDown}
       />
-      {showList && (
+      <output className={statusMessage ? "header-search-status muted" : "sr-only"} aria-live="polite">
+        {statusMessage}
+      </output>
+      {showListbox && (
         <div id={listboxId} role="listbox" aria-label="Şirket arama sonuçları" className="header-search-results">
-          {loading && <p className="header-search-status muted">Aranıyor…</p>}
-          {!loading && failed && <p className="header-search-status muted">Arama şu an yapılamıyor.</p>}
-          {!loading && !failed && results.length === 0 && (
-            <p className="header-search-status muted">Eşleşen şirket bulunamadı.</p>
-          )}
-          {!loading &&
-            !failed &&
-            results.map((company, index) => {
-              const selected = index === activeIndex;
-              return (
-                <Link
-                  key={company.code}
-                  id={`${optionPrefix}-${index}`}
-                  href={companyPath(company.code)}
-                  role="option"
-                  tabIndex={-1}
-                  aria-selected={selected}
-                  className="header-search-option header-search-link"
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={(e) => {
-                    if (onNavigate) {
-                      e.preventDefault();
-                      goTo(company);
-                    } else {
-                      setOpen(false);
-                      setActiveIndex(-1);
-                      setQuery("");
-                    }
-                  }}
-                >
-                  <span className="header-search-code">{company.code}</span>
-                  <span className="header-search-title muted">{company.title ?? "Unvan bilgisi yok"}</span>
-                </Link>
-              );
-            })}
+          {currentResults.map((company, index) => {
+            const selected = index === activeIndex;
+            return (
+              <Link
+                key={company.code}
+                ref={(el) => {
+                  optionRefs.current[index] = el;
+                }}
+                id={`${optionPrefix}-${index}`}
+                href={companyPath(company.code)}
+                role="option"
+                tabIndex={-1}
+                aria-selected={selected}
+                className="header-search-option header-search-link"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={(e) => {
+                  if (onNavigate) {
+                    e.preventDefault();
+                    goTo(company, index);
+                  } else {
+                    closeAndReset();
+                  }
+                }}
+              >
+                <span className="header-search-code">{company.code}</span>
+                <span className="header-search-title muted">{company.title ?? "Unvan bilgisi yok"}</span>
+              </Link>
+            );
+          })}
         </div>
       )}
     </div>
