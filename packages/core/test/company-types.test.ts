@@ -61,7 +61,7 @@ describe("data/company-types.json", () => {
   const types = loadCompanyTypes();
 
   test("passes the loader's rules", () => {
-    expect(types.size).toBe(61);
+    expect(types.size).toBe(64);
   });
 
   test("lease certificate issuers are financial (decision 0017)", () => {
@@ -73,7 +73,7 @@ describe("data/company-types.json", () => {
   test("every entry cites KAP and the date it was read", () => {
     for (const e of types.values()) {
       expect(e.source).toContain(`https://www.kap.org.tr/tr/sirket-bilgileri/genel/${e.mkkMemberOid}`);
-      expect(e.source).toContain("read 2026-11-22");
+      expect(e.source).toMatch(/read \d{4}-\d{2}-\d{2}/);
     }
   });
 

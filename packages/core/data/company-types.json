@@ -90,6 +90,15 @@
     "source": "KAP general information page, 'Şirketin Faaliyet Konusu' (disclosure 1208089), read 2026-11-22: https://www.kap.org.tr/tr/sirket-bilgileri/genel/4028e4a1415f4d9b01416002f6573cff"
   },
   {
+    "mkkMemberOid": "8acae2c4998f24d8019ad909b0f14c09",
+    "ticker": "CMSAN",
+    "title": "ÇAMSAN ENTEGRE AĞAÇ SANAYİ VE TİCARET A.Ş.",
+    "type": "real_sector",
+    "reason": "Industrial, trade or service company by its activity.",
+    "activity": "Orman ürünleri ve ağaç sanayii ürünleri (MDF, MDFLAM, laminat parke vb.) üretimi, işlenmesi, pazarlanması, alım satımı, ithalatı ve ihracatı",
+    "source": "KAP general information page and 2026/2 financial report (disclosure 1664840), read 2026-12-05: https://www.kap.org.tr/tr/sirket-bilgileri/genel/8acae2c4998f24d8019ad909b0f14c09"
+  },
+  {
     "mkkMemberOid": "8acae2c575a1b5b60176707955d239ff",
     "ticker": "DGRVK",
     "title": "DEĞER VARLIK KİRALAMA A.Ş.",
@@ -369,6 +378,15 @@
     "source": "KAP general information page, 'Şirketin Faaliyet Konusu' (disclosure 545124), read 2026-11-22: https://www.kap.org.tr/tr/sirket-bilgileri/genel/4028e4a24184e9e50141981faaf249d3"
   },
   {
+    "mkkMemberOid": "8acae2c59b85fa03019beb0e0c8b5999",
+    "ticker": "MILKS",
+    "title": "MİLK ACADEMY SÜT ÜRÜNLERİ SANAYİ VE TİCARET A.Ş.",
+    "type": "real_sector",
+    "reason": "Industrial, trade or service company by its activity.",
+    "activity": "Süt ve süt ürünleri imalatı ve ticareti (süt işleme, sürülebilir peynir ve süt bazlı gıda/dondurma ürünleri üretimi)",
+    "source": "KAP general information page and 2026/2 financial report (disclosure 1683354), read 2026-12-05: https://www.kap.org.tr/tr/sirket-bilgileri/genel/8acae2c59b85fa03019beb0e0c8b5999"
+  },
+  {
     "mkkMemberOid": "4028e4a140f2ed7101413af95c8c047c",
     "ticker": "MRBAS",
     "title": "MARBAŞ MENKUL DEĞERLER A.Ş.",
@@ -448,6 +466,15 @@
     "reason": "Brokerage (aracı kurum) licensed under the Capital Markets Law.",
     "activity": "3794 SAYILI KANUN'LA DEĞİŞİK 2499 SAYILI SERMAYE PİYASASI KANUNU VE İLGİLİ MEVZUAT HÜKÜMLERİNE UYGUN OLARAK SERMAYE PİYASASI FAALİYETLERİNDE BULUNMAKTADIR. ŞİRKET BU AMACI GERÇEKLEŞTİRMEK İÇİN SERMAYE PİYASASI ARAÇLARININ SERMAYE PİYASASI MEVZUATI ÇERÇEVESİNDE KENDİ NAM VE HESABINA BAŞKASI NAM VE...",
     "source": "KAP general information page, 'Şirketin Faaliyet Konusu' (disclosure 545878), read 2026-11-22: https://www.kap.org.tr/tr/sirket-bilgileri/genel/4028e4a14184e9cf01419c00c2a65a7e"
+  },
+  {
+    "mkkMemberOid": "8acae2c59145e00e0192764b21c25052",
+    "ticker": "TARFN",
+    "title": "TARFİN TARIM A.Ş.",
+    "type": "real_sector",
+    "reason": "Agricultural inputs retail and trade (fertilizer, seed, feed sold to farmers on deferred payment terms; not a licensed bank, brokerage or financing company, like OTOSR).",
+    "activity": "Tarımsal ürünlerin ve girdilerin (gübre, tohum, yem vb.) çiftçilere ve perakendecilere vadeli satışı ve ticareti",
+    "source": "KAP general information page and 2026/2 financial report (disclosure 1652722), read 2026-12-05: https://www.kap.org.tr/tr/sirket-bilgileri/genel/8acae2c59145e00e0192764b21c25052"
   },
   {
     "mkkMemberOid": "8acae2c49b85f8cf019c2d1ef34e1606",
