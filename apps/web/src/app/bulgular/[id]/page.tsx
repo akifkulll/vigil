@@ -2,6 +2,7 @@ import type { FindingDetail } from "@vigil/api-types";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CalculationSteps } from "../../../components/CalculationSteps.tsx";
+import { FindingInputs } from "../../../components/FindingInputs.tsx";
 import { ApiClientError, api } from "../../../lib/api.ts";
 import { methodologyHref, ruleCode } from "../../../lib/methodology.ts";
 import { formatValue } from "../../../lib/values.ts";
@@ -16,7 +17,8 @@ const thresholdText = (value: string | number) =>
 /**
  * Finding card (#83, #247): what changed, and the calculation step by step so anyone can redo it: each input with
  * its value (which opens its KAP cell), then each formula with its result, under the rule code and the version of
- * the thresholds it was computed with. Worded as a change ("değişim"), never as a warning or advice.
+ * the thresholds it was computed with. The inputs follow in a table, each with its KAP cell and disclosure (#248).
+ * Worded as a change ("değişim"), never as a warning or advice.
  */
 export default async function FindingPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -71,6 +73,11 @@ export default async function FindingPage({ params }: { params: Promise<{ id: st
               Formül: <code>{data.calculation.formula}</code>
             </p>
             <CalculationSteps calculation={data.calculation} result={data.size} />
+          </section>
+
+          <section className="page-stack" aria-label="Girdiler">
+            <h2>Girdiler</h2>
+            <FindingInputs calculation={data.calculation} />
           </section>
 
           <section className="page-stack" aria-label="Eşikler">
