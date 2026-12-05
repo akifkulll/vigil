@@ -26,6 +26,7 @@ function cell(row: number, column: string, label: string, value: bigint): Parsed
     role_code: ROLE,
     statement_type: "INCOME_STATEMENT",
     row_id: `general_role_${ROLE}-row-${row}`,
+    label_tr: row === 3 ? "Hasılat" : row === 31 ? "BRÜT KAR (ZARAR)" : "",
     column_class: column,
     period_label: label,
     ...periodFromLabel(label),
