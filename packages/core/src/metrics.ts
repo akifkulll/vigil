@@ -6,10 +6,10 @@
  * Input names in reasons are glossary codes (`docs/glossary.md`): `financial_debt` for borrowings, `cash` for cash
  * and cash equivalents.
  */
-import { rowValues } from "./cashflow.ts";
 import { INCOME_STATEMENT_ROLES } from "./formulas.ts";
 import type { ParsedFiling } from "./parser.ts";
 import { collect, type Input, notComputable, notReported, ok, type Result, zeroDenominator } from "./result.ts";
+import { canonicalFact, defaultRowMaps, resolveRows } from "./row-map.ts";
 
 export type Amount = number | bigint;
 
@@ -267,31 +267,28 @@ export interface ThreeMonthGrossMargin {
   columns: { current: string | null; prior_year: string | null };
 }
 
-const GROSS_PROFIT_ROW = 31;
-const REVENUE_ROW = 3;
-
 /**
  * Three-month gross margin of a report and of the same quarter a year earlier, from the report's own 3-month columns
  * (#61): columns 6 and 7 in the 2nd and 3rd quarter, 4 and 5 in the 1st, whose cumulative columns are three months.
- * A report without them (a year-end report) gives "not computable"; deriving the quarter from the previous report is
- * #48. Templates other than `general` have no gross profit: "not applicable".
+ * Rows (`gross_profit`, `revenue`) are resolved through the row maps (#410). A report without 3-month columns (a
+ * year-end report) gives "not computable"; deriving the quarter from the previous report is #48. Templates other than
+ * `general` have no gross profit: "not applicable".
  */
 export function threeMonthGrossMargin(filing: ParsedFiling): ThreeMonthGrossMargin {
   if (filing.template_family !== "general") {
     const na = notComputable("not_applicable", `Brüt marj ${filing.template_family} şablonunda tanımlı değil.`);
     return { current: na, prior_year: na, change_points: na, columns: { current: null, prior_year: null } };
   }
+  const resolved = resolveRows(filing, defaultRowMaps());
   const role = INCOME_STATEMENT_ROLES.find((r) => filing.role_codes.includes(r));
+  const revenueRow = role === undefined ? undefined : resolved.items.get("revenue")?.find((r) => r.role_code === role);
   const end = filing.period_end;
   const priorEnd = end === null ? null : `${Number(end.slice(0, 4)) - 1}${end.slice(4)}`;
   // The 3-month column ending at a date: its revenue cell says which column it is and what period it covers.
   const column = (periodEnd: string | null): string | null => {
+    if (revenueRow === undefined) return null;
     const cells = filing.facts.filter(
-      (f) =>
-        f.role_code === role &&
-        f.row_id.endsWith(`-row-${REVENUE_ROW}`) &&
-        f.period_type === "Q_STANDALONE" &&
-        f.period_end === periodEnd,
+      (f) => f.row_id === revenueRow.row_id && f.period_type === "Q_STANDALONE" && f.period_end === periodEnd,
     );
     // In the 1st quarter columns 4 and 6 can both cover the quarter; they hold the same numbers.
     return cells.map((f) => f.column_class).sort()[0] ?? null;
@@ -304,12 +301,11 @@ export function threeMonthGrossMargin(filing: ParsedFiling): ThreeMonthGrossMarg
         ["gross_profit:three_month", "revenue:three_month"],
       );
     }
-    const rows = rowValues(filing, role as string, col);
-    const value = (row: number): Result<bigint> => {
-      const v = rows.get(row);
-      return v === undefined ? notReported() : ok(v);
+    const value = (item: string): Result<bigint> => {
+      const fact = canonicalFact(filing, resolved, item, col, [role as string]);
+      return fact === undefined ? notReported() : ok(fact.normalized_value_tl);
     };
-    return grossMargin(value(GROSS_PROFIT_ROW), value(REVENUE_ROW));
+    return grossMargin(value("gross_profit"), value("revenue"));
   };
   const columns = { current: role ? column(end) : null, prior_year: role ? column(priorEnd) : null };
   const current = margin(columns.current);
