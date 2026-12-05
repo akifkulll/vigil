@@ -58,7 +58,7 @@ function otherReport(): ParsedFiling {
         role_code: cf,
         statement_type: "CASH_FLOW_INDIRECT",
         row_id: `general_role_${cf}-row-2`,
-        label_tr: "İşletme Faaliyetlerinden Nakit Akışları",
+        label_tr: "İŞLETME FAALİYETLERİNDEN NAKİT AKIŞLARI",
         raw_value: -150_000n,
         normalized_value_tl: -150_000_000n,
         ...at(ytd),

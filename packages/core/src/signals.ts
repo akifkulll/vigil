@@ -71,13 +71,7 @@ function definition(id: string, config: VigilConfig): Calculation["definition"] 
 
 const LLM_CONSTRAINTS = { allow_price_commentary: false, allow_external_causal_claims: false } as const;
 const INCOME_ROLES = ["310003", "310000", "310002"] as const;
-
-/** Facts indexed by `${role_code}|${row number}|${column_class}`. */
-function indexFacts(filing: ParsedFiling): Map<string, ParsedFinancialFact> {
-  const out = new Map<string, ParsedFinancialFact>();
-  for (const f of filing.facts) out.set(`${f.role_code}|${f.row_id.split("-").pop()}|${f.column_class}`, f);
-  return out;
-}
+const CASH_FLOW_ROLES = ["520003", "510011"] as const;
 
 const abs = (n: bigint) => (n < 0n ? -n : n);
 
@@ -234,9 +228,9 @@ export function detectGrossMarginDeviation(
 }
 
 /**
- * S2: year-to-date net profit at least `min_net_profit_ytd_tl` while operating cash flow is at most
- * `max_operating_cash_flow_ytd_tl` (the configuration, #69), with the
- * IAS 29 net monetary position (row 52) shown separately.
+ * S2: year-to-date net profit (`net_profit`, row 59 in 2026/2) at least `min_net_profit_ytd_tl` while operating cash
+ * flow (`operating_cash_flow`, row 2 in 2026/2) is at most `max_operating_cash_flow_ytd_tl` (the configuration, #69),
+ * with the IAS 29 net monetary position (`net_monetary_position_gain`, row 52 in 2026/2) shown separately.
  */
 export function detectCashProfitQualityDivergence(
   filing: ParsedFiling,
@@ -246,15 +240,14 @@ export function detectCashProfitQualityDivergence(
   if (!isRealSectorFiling(filing, config, company)[0]) return null;
   const { min_net_profit_ytd_tl: minNetProfitTl, max_operating_cash_flow_ytd_tl: maxOperatingCfTl } =
     config.s2_profit_cash;
-  const idx = indexFacts(filing);
-  const incRole = INCOME_ROLES.find((r) => filing.role_codes.includes(r));
-  const cfRole = (["520003", "510011"] as const).find((r) => filing.role_codes.includes(r));
-  if (!incRole || !cfRole) return null;
-
-  const netProfit = idx.get(`${incRole}|59|col-order-class-4`);
-  const monetaryPos = idx.get(`${incRole}|52|col-order-class-4`);
-  const opCf = idx.get(`${cfRole}|2|col-order-class-4`);
+  // Rows by canonical item, not by number (#409): numbers shift between periods and variants.
+  const rows = resolveRows(filing, defaultRowMaps());
+  const netProfit = canonicalFact(filing, rows, "net_profit", "col-order-class-4", INCOME_ROLES);
+  const opCf = canonicalFact(filing, rows, "operating_cash_flow", "col-order-class-4", CASH_FLOW_ROLES);
   if (!netProfit || !opCf) return null;
+  const monetaryPos = canonicalFact(filing, rows, "net_monetary_position_gain", "col-order-class-4", [
+    netProfit.role_code,
+  ]);
 
   const np = netProfit.normalized_value_tl;
   const ocf = opCf.normalized_value_tl;
@@ -334,7 +327,13 @@ export function detectRestatementTripwire(filing: ParsedFiling, config: VigilCon
   const first = col6[0];
   if (first === undefined) return null;
 
-  const assetsC6 = col6.find((f) => f.row_id.endsWith("-row-129")) ?? first;
+  // Total assets by canonical item, not by row number (#409); fall back to the first col-6 line if absent.
+  const rows = resolveRows(filing, defaultRowMaps());
+  const resolvedAssets = canonicalFact(filing, rows, "total_assets", "col-order-class-6");
+  const assetsC6 =
+    resolvedAssets !== undefined && resolvedAssets.statement_type === "BALANCE_SHEET" && resolvedAssets.raw_value !== 0n
+      ? resolvedAssets
+      : first;
   const assetsC5 = filing.facts.find((f) => f.row_id === assetsC6.row_id && f.column_class === "col-order-class-5");
   const chain = [evidence("restated_opening_balance_sheet_col6", assetsC6)];
   if (assetsC5) chain.push(evidence("restated_prior_period_balance_sheet_col5", assetsC5));
