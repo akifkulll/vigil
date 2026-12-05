@@ -3,7 +3,7 @@ import Link from "next/link";
 import { TEMPLATE_LABELS } from "../lib/companies.ts";
 import { companyReportHref, correctedBy, reportLabel } from "../lib/company-page.ts";
 import { formatPublishedAt } from "../lib/format.ts";
-import { needsAttention, QUALITY_LABELS } from "../lib/quality.ts";
+import { DataQualityBadge } from "./DataQualityBadge.tsx";
 import { Badge } from "./primitives.tsx";
 
 /**
@@ -52,9 +52,7 @@ export function CompanyHeader({ company, selected }: { company: CompanyDetail; s
                     className={current ? "report-option report-option-current" : "report-option"}
                   >
                     <span className="report-option-period">{reportLabel(r)}</span>
-                    <span className={needsAttention(r.quality) ? "badge badge-attention" : "badge"}>
-                      Kalite: {QUALITY_LABELS[r.quality]}
-                    </span>
+                    <DataQualityBadge quality={r.quality} prefix="Kalite: " />
                     {r.corrects && <span className="badge">Düzeltme · {r.corrects} yerine</span>}
                     {replacement && <span className="badge badge-attention">Düzeltildi · yerine {replacement}</span>}
                     <span className="muted">
