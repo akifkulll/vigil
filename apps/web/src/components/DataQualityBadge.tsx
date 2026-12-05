@@ -8,8 +8,9 @@ import { needsAttention, QUALITY_LABELS } from "../lib/quality.ts";
 
 export const QUALITY_REASONS: Readonly<Record<Quality, string>> = {
   pass: "Tüm zorunlu tutarlılık kontrolleri geçti.",
-  known_error: "Bilinen bir KAP dosyalama hatası içeriyor.",
-  not_checked: "Tutarlılık kontrolleri henüz çalıştırılmadı.",
+  known_error: "Kayıtlı bir KAP dosyalama hatası içeriyor (bilinen hata).",
+  not_checked:
+    "Bu rapor için tutarlılık kontrolleri tanımlı değil: yalnızca genel şablon kontrol edilir ya da gereken satırlar dosyada yok.",
   fail: "Zorunlu tutarlılık kontrollerinden en az biri geçemedi.",
   parse_error: "Dosya ayrıştırılamadığı için değerler okunamadı.",
   no_values: "Dosyada okunabilir finansal değer bulunamadı.",
@@ -31,6 +32,7 @@ export function DataQualityBadge({ quality, reason, prefix }: DataQualityBadgePr
   return (
     <span data-quality={quality} title={tooltip} className={className}>
       {prefix ? `${prefix}${label}` : label}
+      <span className="sr-only">: {tooltip}</span>
     </span>
   );
 }
