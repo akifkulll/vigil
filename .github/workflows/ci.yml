@@ -22,6 +22,22 @@ jobs:
       - name: Build apps/web
         run: bun run --cwd apps/web build
 
+  # End-to-end browser tests (#259): Playwright against the real server on fixtures and built web app.
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - run: bun install --frozen-lockfile
+      - name: Build apps/web
+        run: bun run --cwd apps/web build
+      - name: Install Playwright Chromium
+        run: bun x --cwd apps/web playwright install --with-deps chromium
+      - name: Run Playwright E2E tests
+        run: bun run test:e2e
+
   # Golden dataset and other raw-file tests (#128, decision 0007). The raw KAP files are not in the
   # repository: the files listed in tests/raw_files.txt are downloaded from KAP and cached, so KAP is
   # only contacted when the list changes or the cache expires.

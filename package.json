@@ -13,6 +13,7 @@
     "format": "biome format --write .",
     "typecheck": "tsc -p . && tsc -p apps/web",
     "test": "bun test",
+    "test:e2e": "bun run --cwd apps/web test:e2e",
     "start": "bun apps/server/src/cli/start.ts",
     "download": "bun apps/server/src/cli/download.ts",
     "disclosures": "bun apps/server/src/cli/disclosures.ts",

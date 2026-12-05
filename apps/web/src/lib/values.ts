@@ -39,8 +39,10 @@ export function formatValue(value: Value, { scale = "tl", bare = false }: ValueF
       return bare ? formatAmountNumber(BigInt(value.value), scale) : formatAmount(BigInt(value.value), scale);
     case "ratio":
       return formatPercentage(value.value);
-    case "bps":
-      return formatPercentagePoints(BigInt(value.value));
+    case "bps": {
+      const bps = /^-?\d+$/.test(value.value) ? BigInt(value.value) : BigInt(Math.round(Number(value.value)));
+      return formatPercentagePoints(bps);
+    }
     case "days":
       return `${value.value} gün`;
     default:
