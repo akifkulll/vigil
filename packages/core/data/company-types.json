@@ -94,9 +94,9 @@
     "ticker": "CMSAN",
     "title": "ÇAMSAN ENTEGRE AĞAÇ SANAYİ VE TİCARET A.Ş.",
     "type": "real_sector",
-    "reason": "Industrial, trade or service company by its activity.",
-    "activity": "Orman ürünleri ve ağaç sanayii ürünleri (MDF, MDFLAM, laminat parke vb.) üretimi, işlenmesi, pazarlanması, alım satımı, ithalatı ve ihracatı",
-    "source": "KAP general information page and 2026/2 financial report (disclosure 1664840), read 2026-12-05: https://www.kap.org.tr/tr/sirket-bilgileri/genel/8acae2c4998f24d8019ad909b0f14c09"
+    "reason": "General-template 2026/2 filing (disclosure 1664840) reports commercial revenue, cost of sales and gross profit with empty finance-sector rows; KAP general information page has no activity text.",
+    "activity": null,
+    "source": "KAP 2026/2 financial report (disclosure 1664840: https://www.kap.org.tr/tr/Bildirim/1664840) and general information page (no activity text), read 2026-12-07: https://www.kap.org.tr/tr/sirket-bilgileri/genel/8acae2c4998f24d8019ad909b0f14c09"
   },
   {
     "mkkMemberOid": "8acae2c575a1b5b60176707955d239ff",
@@ -382,9 +382,9 @@
     "ticker": "MILKS",
     "title": "MİLK ACADEMY SÜT ÜRÜNLERİ SANAYİ VE TİCARET A.Ş.",
     "type": "real_sector",
-    "reason": "Industrial, trade or service company by its activity.",
-    "activity": "Süt ve süt ürünleri imalatı ve ticareti (süt işleme, sürülebilir peynir ve süt bazlı gıda/dondurma ürünleri üretimi)",
-    "source": "KAP general information page and 2026/2 financial report (disclosure 1683354), read 2026-12-05: https://www.kap.org.tr/tr/sirket-bilgileri/genel/8acae2c59b85fa03019beb0e0c8b5999"
+    "reason": "General-template 2026/2 filing (disclosure 1683354) reports commercial revenue, cost of sales and gross profit with empty finance-sector rows; KAP general information page has no activity text.",
+    "activity": null,
+    "source": "KAP 2026/2 financial report (disclosure 1683354: https://www.kap.org.tr/tr/Bildirim/1683354) and general information page (no activity text), read 2026-12-07: https://www.kap.org.tr/tr/sirket-bilgileri/genel/8acae2c59b85fa03019beb0e0c8b5999"
   },
   {
     "mkkMemberOid": "4028e4a140f2ed7101413af95c8c047c",
@@ -472,9 +472,9 @@
     "ticker": "TARFN",
     "title": "TARFİN TARIM A.Ş.",
     "type": "real_sector",
-    "reason": "Agricultural inputs retail and trade (fertilizer, seed, feed sold to farmers on deferred payment terms; not a licensed bank, brokerage or financing company, like OTOSR).",
-    "activity": "Tarımsal ürünlerin ve girdilerin (gübre, tohum, yem vb.) çiftçilere ve perakendecilere vadeli satışı ve ticareti",
-    "source": "KAP general information page and 2026/2 financial report (disclosure 1652722), read 2026-12-05: https://www.kap.org.tr/tr/sirket-bilgileri/genel/8acae2c59145e00e0192764b21c25052"
+    "reason": "General-template 2026/2 filing (disclosure 1652722) reports commercial revenue, cost of sales and gross profit with empty finance-sector rows; KAP general information page has no activity text.",
+    "activity": null,
+    "source": "KAP 2026/2 financial report (disclosure 1652722: https://www.kap.org.tr/tr/Bildirim/1652722) and general information page (no activity text), read 2026-12-07: https://www.kap.org.tr/tr/sirket-bilgileri/genel/8acae2c59145e00e0192764b21c25052"
   },
   {
     "mkkMemberOid": "8acae2c49b85f8cf019c2d1ef34e1606",
