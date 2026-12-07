@@ -124,6 +124,9 @@ describe("helpers", () => {
 
   test("units", () => {
     expect(formatValue({ status: "ok", value: "-2596", unit: "bps" })).toBe("-25,96 yüzde puan");
+    expect(formatValue({ status: "ok", value: "-2596.05457859836", unit: "bps" })).toBe("-25,96 yüzde puan");
+    expect(formatValue({ status: "ok", value: "abc", unit: "bps" })).toBe("abc");
+    expect(formatValue({ status: "ok", value: "", unit: "bps" })).toBe("");
     expect(formatValue({ status: "ok", value: "45", unit: "days" })).toBe("45 gün");
     expect(formatValue({ status: "ok", value: "12", unit: "count" })).toBe("12");
   });

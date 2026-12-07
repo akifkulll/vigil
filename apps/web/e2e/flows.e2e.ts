@@ -40,9 +40,12 @@ test.describe("Vigil E2E flows", () => {
     await expect(page.getByText("OTOMOTİV")).toBeVisible();
     await expect(page.getByRole("rowheader", { name: "TOPLAM VARLIKLAR" })).toBeVisible();
 
-    // Switch to income statement tab and verify 3-month and cumulative toggle.
+    // Switch to income statement tab (retry click until Tabs hydrates) and verify 3-month and cumulative toggle.
     const incomeTab = page.getByRole("tab", { name: "Gelir tablosu" });
-    await incomeTab.click();
+    await expect(async () => {
+      await incomeTab.click();
+      await expect(incomeTab).toHaveAttribute("aria-selected", "true");
+    }).toPass();
     await expect(page.getByRole("rowheader", { name: "Hasılat" })).toBeVisible();
 
     const cumulativeLink = page.getByRole("link", { name: "Kümülatif" });
